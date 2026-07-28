@@ -1,24 +1,24 @@
 # AI-Powered Furniture Search
 
-An AI-powered furniture search and recommendation engine using **CLIP** and **SigLIP** models.
+A project for processing furniture image datasets and generating visual vector embeddings using **CLIP** and **SigLIP** models.
 
-## Repository Structure
+##  Repository Structure
 
 ```text
 AI-powered-furniture-search/
 ├── config/             # Configuration files
 ├── data/               # Raw, processed data & embeddings
-├── docker/             # Docker deployment files
-├── docs/               # Project documentation
-├── logs/               # Execution logs
-├── models/             # Pretrained models & checkpoints
+├── docker/             # Docker deployment configs
+├── docs/               # Documentation
+├── logs/               # Application execution logs
+├── models/             # Pretrained model weights & checkpoints
 ├── notebooks/          # Jupyter notebooks for experiments & EDA
-├── outputs/            # Predictions, reports & visualizations
-├── scripts/            # Automation & setup scripts
-├── src/                # Source code (preprocessing, models, retrieval, api, etc.)
+├── outputs/            # Generated predictions, reports & figures
+├── scripts/            # Setup and utility scripts
+├── src/                # Source code modules
 ├── tests/              # Unit tests
 ├── .gitignore          # Git ignore rules
-├── environment.yml     # Conda environment
+├── data_preprocessing.ipynb  # Data cleaning & embedding benchmark notebook
 ├── README.md           # Project documentation
 └── requirements.txt    # Python dependencies
 ```
@@ -30,12 +30,5 @@ AI-powered-furniture-search/
    pip install -r requirements.txt
    ```
 
-2. **Run Data Preprocessing & Embedding Generation**:
-   ```bash
-   python scripts/build_embeddings.py
-   ```
-
-3. **Start the API Server**:
-   ```bash
-   uvicorn src.api.app:app --reload
-   ```
+2. **Run Notebook**:
+   Open and run [`data_preprocessing.ipynb`](data_preprocessing.ipynb) to preprocess furniture image data and test CLIP vs SigLIP embeddings.
