@@ -2,7 +2,7 @@
 
 An AI-powered furniture search and recommendation engine using **CLIP** and **SigLIP** models.
 
-## 📁 Repository Structure
+## Repository Structure
 
 ```text
 AI-powered-furniture-search/
@@ -23,7 +23,7 @@ AI-powered-furniture-search/
 └── requirements.txt    # Python dependencies
 ```
 
-## 🚀 Quick Start
+## Quick Start
 
 1. **Install Dependencies**:
    ```bash
