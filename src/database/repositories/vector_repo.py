@@ -13,10 +13,16 @@ class VectorRepo(ABC):
     async def search_vectors(self, query_vector: list, top_k: int):
         pass
 
-    
-    #Create a new collection in the vector database
     @abstractmethod
-    async def create_collection(self, collection_name: str, vector_size: int):
+    async def update_vector(self, vector_id: str, vector_data: list, payload: dict):
+        pass    
+
+    @abstractmethod
+    async def delete_vector(self, vector_id: str):
         pass
+
+    @abstractmethod
+    async def retrieve_vector(self, vector_id: str):
+        pass   
 
    

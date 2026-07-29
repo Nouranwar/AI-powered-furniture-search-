@@ -6,7 +6,7 @@ class CollectionManager:
 
     async def create_collection(self, collection_name: str, vector_size: int):
          exists = await self.client.collection_exists(
-            name=collection_name
+            collection_name=collection_name
         )
 
          if exists:
@@ -19,3 +19,17 @@ class CollectionManager:
 
     async def delete_collection(self, collection_name: str):
         await self.client.delete_collection(collection_name=collection_name)
+
+    async def get_collection_info(self, collection_name: str) -> CollectionInfo:
+        collection_info = await self.client.get_collection(collection_name=collection_name)
+        return collection_info
+
+    async def list_collections(self) -> list:   
+        collections = await self.client.get_collections()
+        return collections.collections
+
+    async def collection_exists(self, collection_name: str) -> bool:    
+        exists = await self.client.collection_exists(collection_name=collection_name)
+        return exists
+
+    
