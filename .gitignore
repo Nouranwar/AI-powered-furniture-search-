@@ -14,8 +14,32 @@ env/
 # Notebook checkpoints
 .ipynb_checkpoints/
 
-# Local data and outputs
+# Local raw datasets
 cleaned_furniture_data.csv
 furniture data/
-logs/
-outputs/
+
+# Data directories (untrack large datasets/embeddings, keep .gitkeep)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/external/*
+!data/external/.gitkeep
+data/embeddings/*
+!data/embeddings/.gitkeep
+data/images/*
+!data/images/.gitkeep
+
+# Models & Checkpoints
+models/checkpoints/*
+!models/checkpoints/.gitkeep
+models/pretrained/*
+!models/pretrained/.gitkeep
+models/exported/*
+!models/exported/.gitkeep
+
+# Logs & Outputs
+logs/*
+!logs/.gitkeep
+outputs/*
+!outputs/**/.gitkeep
