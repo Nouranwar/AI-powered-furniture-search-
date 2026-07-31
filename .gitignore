@@ -43,3 +43,4 @@ logs/*
 !logs/.gitkeep
 outputs/*
 !outputs/**/.gitkeep
+app.log
