@@ -13,3 +13,4 @@ bitsandbytes>=0.39.0
 accelerate>=0.21.0
 qdrant-client
 pydantic-settings
+sqlalchemy
