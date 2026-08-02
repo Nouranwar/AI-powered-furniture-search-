@@ -39,8 +39,8 @@ AMD64 does **not** mean only AMD processors.
 
 It supports:
 
-- Intel Core CPUs ✅
-- AMD Ryzen CPUs ✅
+- Intel Core CPUs 
+- AMD Ryzen CPUs 
 
 Do not install ARM64 unless your device uses an ARM processor (for example Snapdragon-based laptops).
 
@@ -158,8 +158,10 @@ This message shows that your installation appears to be working correctly.
 
 ## Pull Qdrant Docker Image
 
+We use **Qdrant v1.18.3** to keep the environment consistent across all team members.
+
 ```bash
-docker pull qdrant/qdrant
+docker pull qdrant/qdrant:v1.18.3
 ```
 
 ---
