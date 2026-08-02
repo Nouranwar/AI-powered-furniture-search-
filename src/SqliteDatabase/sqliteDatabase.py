@@ -1,33 +1,64 @@
-from base import furniture , session
+from .base import furniture , session 
+from ..config.logs import logger
 
 class furnitureCRUD:
     
     def create_furniture(self, name, category, width, height, depth, material, price, style, processed, product_image):
-        new_furniture = furniture(name=name, category=category, width=width, height=height, depth=depth,
-                                  material=material, price=price, style=style, processed=processed, product_image=product_image)
-        session.add(new_furniture)
-        session.commit()
-        return new_furniture
+        try:
+            logger.info("Add new furniture to the database. %s", name)
+            new_furniture = furniture(name=name, category=category, width=width, height=height, depth=depth,
+                                    material=material, price=price, style=style, processed=processed, product_image=product_image)
+            session.add(new_furniture)
+            session.commit()
+            return new_furniture
+        except Exception as e:
+            logger.error("Error occurred while adding new furniture: %s", e)
+            session.rollback()
+            return None
 
     def get_all_furniture(self):
-        return session.query(furniture).all()
+        try:
+            logger.info("Retrieve all furniture from the database.")
+            return session.query(furniture).all()
+        except Exception as e:
+            logger.error("Error occurred while retrieving furniture: %s", e)
+            return []
 
     def get_furniture_by_id(self, furniture_id):
-        return session.query(furniture).filter_by(id=furniture_id).first()
+        try:
+            logger.info("Retrieve furniture with ID: %s", furniture_id)
+            return session.query(furniture).filter_by(id=furniture_id).first()
+        except Exception as e:  
+            logger.error("Error occurred while retrieving furniture by ID: %s", e)
+            return None
 
     def update_furniture(self, furniture_id, **kwargs):
-        furniture_to_update = self.get_furniture_by_id(furniture_id)
-        if furniture_to_update:
-            for key, value in kwargs.items():
-                setattr(furniture_to_update, key, value)
-            session.commit()
-            return furniture_to_update
-        return None
+        try:
+            furniture_to_update = self.get_furniture_by_id(furniture_id)
+            logger.info("Update furniture with ID: %s", furniture_id)
+            
+            if furniture_to_update:
+                for key, value in kwargs.items():
+                    setattr(furniture_to_update, key, value)
+                session.commit()
+                return furniture_to_update
+            return None
+        except Exception as e:
+            logger.error("Error occurred while updating furniture: %s", e)
+            session.rollback()
+            return None
 
     def delete_furniture(self, furniture_id):
-        furniture_to_delete = self.get_furniture_by_id(furniture_id)
-        if furniture_to_delete:
-            session.delete(furniture_to_delete)
-            session.commit()
-            return True
-        return False
+        try:
+            furniture_to_delete = self.get_furniture_by_id(furniture_id)
+            logger.info("Delete furniture with ID: %s", furniture_id)
+            
+            if furniture_to_delete:
+                session.delete(furniture_to_delete)
+                session.commit()
+                return True
+            return False
+        except Exception as e:
+            logger.error("Error occurred while deleting furniture: %s", e)
+            session.rollback()
+            return False
