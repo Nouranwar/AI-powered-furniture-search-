@@ -7,7 +7,7 @@ main_dir = os.path.dirname(src_dir)
 
 log_file = os.path.join(main_dir, "logs", "log.log")
 
-logger = logging.getLogger(__name__)
+logger = logging.getLogger()  
 logger.setLevel(logging.INFO)
 
 if not logger.handlers:  # Prevent adding multiple handlers
