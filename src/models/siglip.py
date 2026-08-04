@@ -30,17 +30,19 @@ class SigLIPEmbedder(ImageEmbeddingModel):
             self.model.eval()
             logging.info("SigLIP loaded!")
         except Exception as e:
-            logging.error(f"Error loading SigLIP model: {e}")
+            logging.exception(f"Error loading SigLIP model: {e}")
+            raise
 
     def get_image_embedding(self, image: Image.Image) -> np.ndarray:
         inputs = self.processor(images=image, return_tensors="pt").to(self.device)
         try:
             with torch.no_grad():
                 vision_outputs = self.model.vision_model(pixel_values=inputs["pixel_values"])
-                pooled = vision_outputs.pooler_output
-                image_features = self.model.visual_projection(pooled)
+                image_features = vision_outputs.pooler_output
+                image_features = torch.nn.functional.normalize(image_features, p=2, dim=-1)
         except Exception as e:
-            logging.error(f"Error during embedding extraction: {e}")        
-        return image_features.cpu().numpy().flatten()
+            logging.exception(f"Error during embedding extraction: {e}")
+            raise
+        return image_features.squeeze(0).detach().cpu().numpy().astype(np.float32)
 
 

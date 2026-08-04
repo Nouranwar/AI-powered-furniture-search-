@@ -7,33 +7,39 @@ from pathlib import Path
 import logging
 logger = logging.getLogger()
 
-def build_database_embeddings(model, df, image_col="image_path"):
-    """
-    Extracts embeddings for all images in our database so we can search against them later.
-    """
-    logger.info("Extracting database embeddings for search...")
-    embeddings_list = []
-    image_paths = df[image_col].tolist()
+def get_image_paths_from_dataframe(df, image_col="image_path"):
+    return df[image_col].tolist()
 
+
+def embed_image_paths(model, image_paths):
+    embeddings_list = []
+    valid_image_paths = []
+
+    logger.info("Extracting database embeddings for search...")
     for img_path in tqdm(image_paths):
         try:
             img = Image.open(img_path).convert("RGB")
-            
-            with torch.no_grad():
-                vector = model.get_image_embedding(img)
-            if isinstance(vector, torch.Tensor):
-                vector = vector.view(-1).to(model.device).float()
-            else:
-                vector = torch.tensor(vector).view(-1).to(model.device).float()
-        except Exception as e:
-            logger.error(f"Error processing image {img_path}: {e}")
-        embeddings_list.append(vector)
+            vector = model.get_image_embedding(img)
+            if not isinstance(vector, torch.Tensor):
+                vector = torch.tensor(vector)
 
-    # Combine into a single matrix and normalize for cosine similarity
+            vector = vector.view(-1).to(model.device).float()
+            embeddings_list.append(vector)
+            valid_image_paths.append(img_path)
+        except Exception as exc:
+            logger.error("Error processing image %s: %s", img_path, exc)
+
+    if not embeddings_list:
+        raise ValueError("No valid image embeddings were generated from the input dataframe.")
+
     database_embeddings = torch.stack(embeddings_list)
     database_embeddings = F.normalize(database_embeddings, p=2, dim=1)
-    
-    return database_embeddings, image_paths
+    return database_embeddings, valid_image_paths
+
+
+def build_database_embeddings(model, df, image_col="image_path"):
+    image_paths = get_image_paths_from_dataframe(df, image_col=image_col)
+    return embed_image_paths(model, image_paths)
 
 
 def search_and_display(query_image_names, model, db_embeddings, db_paths, images_dir, top_k=5):
