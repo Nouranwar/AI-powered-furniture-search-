@@ -62,3 +62,47 @@ class furnitureCRUD:
             logger.error("Error occurred while deleting furniture: %s", e)
             session.rollback()
             return False
+
+    def get_unprocessed_furniture(self):
+        try:
+            logger.info("Retrieve unprocessed furniture.")
+
+            return (
+                session.query(furniture)
+                .filter_by(processed=False)
+                .all()
+            )
+
+        except Exception as e:
+            logger.error(
+                "Error occurred while retrieving unprocessed furniture: %s",
+                e
+            )
+            return []
+
+    def mark_as_processed(self, furniture_id):
+        return self.update_processed_status(furniture_id, True)
+
+    def update_processed_status(self, furniture_id, status):
+        try:
+            logger.info(
+                "Updating processed status for id %s",
+                furniture_id
+            )
+
+            product = self.get_furniture_by_id(furniture_id)
+
+            if product:
+                product.processed = status
+                session.commit()
+                return True
+
+            return False
+
+        except Exception as e:
+            logger.error(
+                "Error updating processed status: %s",
+                e
+            )
+            session.rollback()
+            return False
