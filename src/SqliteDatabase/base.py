@@ -18,7 +18,7 @@ db_dir = os.path.join(data_dir, 'database')
 
 try:
     logger.info("Engine is created successfully")
-    engine = create_engine(f'sqlite:///{db_dir}/furniture.db', echo=True) #used to create the database engine
+    engine = create_engine(f'sqlite:///{db_dir}/furniture.db', echo=False) #used to create the database engine
 except Exception as e:
     logger.error("Error occurred while creating the engine: %s", e)
 try:

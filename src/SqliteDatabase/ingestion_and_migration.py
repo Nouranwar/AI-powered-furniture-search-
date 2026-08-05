@@ -44,10 +44,10 @@ try:
                         row["material"].lower().strip(),
                         row["style"].lower().strip(),
                         row["product_image"].lower().strip(),
-                        row["width"].lower().strip(),
-                        row["height"].lower().strip(),
-                        row["depth"].lower().strip(),
-                        row["price"].lower().strip()
+                        float(row["width"]),
+                        float(row["height"]),
+                        float(row["depth"]),
+                        float(row["price"])
                     )
                     #check if the furniture already exists in the database, if it does, skip it
                     if furniture_key in existing_furniture:
