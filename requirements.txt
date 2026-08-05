@@ -15,12 +15,10 @@ pydantic-settings>=2.0
 sqlalchemy>=2.0.51
 qdrant-client>=1.9
 sentencepiece 
-<<<<<<< HEAD
 blinker>=1.9.0 
 flask>=3.1.3 
 itsdangerous>=2.2.0 
 werkzeug>=3.1.8
-=======
 
 #Aya's part requirements 
 blinker==1.9.0
@@ -52,4 +50,4 @@ SQLAlchemy==2.0.51
 typing_extensions==4.16.0
 tzdata==2025.2
 Werkzeug==3.1.8
->>>>>>> 2875c341fa67f60fc06f0a66379c8e3aeba1c4a0
+
