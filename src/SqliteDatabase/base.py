@@ -75,6 +75,19 @@ try:
         @abstractmethod
         def delete_furniture(self, furniture_id):
             pass
+
+        @abstractmethod
+        def get_unprocessed_furniture(self):
+            pass
+
+        @abstractmethod
+        def mark_as_processed(self, furniture_id):
+            pass
+
+        @abstractmethod
+        def update_processed_status(self, furniture_id, status):
+            pass
+
         
 except Exception as e:
     logger.error("Error occurred while creating the FurnitureCRUD functions: %s", e)
