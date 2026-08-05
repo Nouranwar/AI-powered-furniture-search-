@@ -8,7 +8,8 @@ try:
     def get_csv_paths():
         curr_dir = os.path.dirname(os.path.abspath(__file__))
         src_dir = os.path.dirname(curr_dir)
-        data_dir = os.path.join(src_dir, 'data')
+        base_dir = os.path.dirname(src_dir)
+        data_dir = os.path.join(base_dir, 'data')
         raw_data_dir = os.path.join(data_dir, 'raw')
         manzzeli_file_path = os.path.join(raw_data_dir, 'manzzeli_clean.csv')
         pre_manzzeli_file_path = os.path.join(raw_data_dir, 'preprocessed_manzzeli.csv')
@@ -34,10 +35,10 @@ try:
                 item.material.lower().strip(),
                 item.style.lower().strip(),
                 item.product_image.lower().strip(),
-                item.width.lower().strip(),
-                item.height.lower().strip(),
-                item.depth.lower().strip(),
-                item.price.lower().strip()
+                float(item.width),
+                float(item.height),
+                float(item.depth),
+                float(item.price)
             )
             for item in crud.get_all_furniture()
         }

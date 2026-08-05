@@ -18,7 +18,7 @@ db_dir = os.path.join(data_dir, 'database')
 
 try:
     logger.info("Engine is created successfully")
-    engine = create_engine(f'sqlite:///{db_dir}/furniture.db', echo=True) #used to create the database engine
+    engine = create_engine(f'sqlite:///{db_dir}/furniture.db', echo=False) #used to create the database engine
 except Exception as e:
     logger.error("Error occurred while creating the engine: %s", e)
 try:
@@ -48,7 +48,7 @@ try:
         material = Column(String , nullable=False)
         price = Column(Float, nullable=False)
         style = Column(String , nullable=False)
-        processed = Column(Boolean, nullable=False)  #is used to indicate whether the product has been processed or not
+        processed = Column(Boolean, nullable=False , default=False)  #is used to indicate whether the product has been processed or not
         product_image= Column(String , nullable=False) #is the path to the image of the product
 except Exception as e:
     logger.error("Error occurred while creating the furniture table: %s", e)
@@ -61,7 +61,7 @@ try:
     class furnitureCRUD(ABC):
         
         @abstractmethod
-        def create_furniture(self, name, category, width, height, depth, material, price, style, processed, product_image):
+        def create_furniture(self, name, category, width, height, depth, material, price, style, product_image):
             pass
 
         @abstractmethod

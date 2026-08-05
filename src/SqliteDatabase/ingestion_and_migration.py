@@ -1,6 +1,6 @@
 import csv
 from .sqliteDatabase import furnitureCRUD
-from flask import Flask
+from flask import Flask, request
 from ..config.logs import logger
 from .get_csvFiles_and_existing_data import get_exising_furniture, get_csv_files
 
@@ -44,10 +44,10 @@ try:
                         row["material"].lower().strip(),
                         row["style"].lower().strip(),
                         row["product_image"].lower().strip(),
-                        row["width"].lower().strip(),
-                        row["height"].lower().strip(),
-                        row["depth"].lower().strip(),
-                        row["price"].lower().strip()
+                        float(row["width"]),
+                        float(row["height"]),
+                        float(row["depth"]),
+                        float(row["price"])
                     )
                     #check if the furniture already exists in the database, if it does, skip it
                     if furniture_key in existing_furniture:
@@ -78,6 +78,27 @@ try:
 except Exception as e:
     logger.error("Error occurred while defining migrate route: %s", e)
 
+try:
+    logger.info("Ingest furniture route is defined successfully")
+
+    @app.route("/ingestFurniture", methods=["POST"])
+
+    def ingest_furniture():
+        data = request.get_json()
+        crud.create_furniture(
+            name=data["name"],
+            category=data["category"],
+            width=data["width"],
+            height=data["height"],
+            depth=data["depth"],
+            material=data["material"],
+            price=data["price"],
+            style=data["style"],
+            product_image=data["product_image"]
+        )
+        return {"message": "Furniture added successfully"}, 201
+except Exception as e:
+    logger.error("Error occurred while defining ingestFurniture route: %s", e)
 #run server
 try:
     logger.info("Flask app is running successfully")
