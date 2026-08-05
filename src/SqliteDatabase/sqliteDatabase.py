@@ -3,11 +3,11 @@ from ..config.logs import logger
 
 class furnitureCRUD:
     
-    def create_furniture(self, name, category, width, height, depth, material, price, style, processed, product_image):
+    def create_furniture(self, name, category, width, height, depth, material, price, style, product_image):
         try:
             logger.info("Add new furniture to the database. %s", name)
             new_furniture = furniture(name=name, category=category, width=width, height=height, depth=depth,
-                                    material=material, price=price, style=style, processed=processed, product_image=product_image)
+                                    material=material, price=price, style=style, product_image=product_image)
             session.add(new_furniture)
             session.commit()
             return new_furniture
