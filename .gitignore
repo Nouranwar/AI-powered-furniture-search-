@@ -44,3 +44,5 @@ logs/*
 outputs/*
 !outputs/**/.gitkeep
 app.log
+
+data/*

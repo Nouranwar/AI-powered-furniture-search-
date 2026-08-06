@@ -1,8 +1,8 @@
 import csv
-from .sqliteDatabase import furnitureCRUD
+from ..SqliteDatabase.sqliteDatabase import furnitureCRUD
 from flask import Flask, request
 from ..config.logs import logger
-from .get_csvFiles_and_existing_data import get_exising_furniture, get_csv_files
+from ..SqliteDatabase.get_csvFiles_and_existing_data import get_csv_files, get_exising_furniture
 
 
 try:
@@ -80,7 +80,9 @@ except Exception as e:
 
 try:
     logger.info("Ingest furniture route is defined successfully")
-
+    #check types "Validation"
+    #return message describes the problem 
+    
     @app.route("/ingestFurniture", methods=["POST"])
 
     def ingest_furniture():
