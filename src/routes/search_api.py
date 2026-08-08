@@ -1,0 +1,98 @@
+﻿import torch
+import io
+import asyncio
+from flask import  jsonify, request, Blueprint
+from PIL import Image
+from werkzeug.utils import secure_filename
+from src.api.app import device, model, qdrant_repo, crud
+from src.config import api_config as config
+from src.config.logs import logger
+search_route = Blueprint("search_route", __name__)
+
+def load_uploaded_image(file_storage):
+    filename = secure_filename(file_storage.filename or "")
+    if not filename:
+        return None, None
+    try:
+        image = Image.open(io.BytesIO(file_storage.read())).convert("RGB")
+        return filename, image
+    except Exception as e:
+        logger.error("Failed to load image %s", filename)
+        return None, None
+
+
+
+@search_route.route("/health", methods=["GET"])
+def health_check():
+    return jsonify(
+        {
+            "status": "healthy",
+            "model": getattr(model, "model_name", "SigLIP"),
+            "device": device,
+            "qdrant": "connected",
+            "sqlite": "connected",
+        }
+    )
+
+
+@search_route.route("/search", methods=["POST"])
+def search():
+    try:
+        raw = request.form.get("top_k") or request.args.get("top_k") or config.DEFAULT_TOP_K
+        top_k = int(raw)
+    except Exception:
+        return jsonify({"error": "top_k must be an integer"}), 400
+
+    file = request.files.get("image")
+    if not file:
+        return jsonify({"error": "No 'image' field found."}), 400
+
+    filename, image = load_uploaded_image(file)
+    if image is None:
+        return jsonify({"error": f"Invalid image. Supported: {', '.join(config.SUPPORTED_EXTENSIONS)}"}), 400
+
+    try:
+        query_embedding = model.get_image_embedding(image)
+        if isinstance(query_embedding, torch.Tensor):
+            query_embedding = query_embedding.view(-1).tolist()
+        elif hasattr(query_embedding, "tolist"):
+            query_embedding = query_embedding.tolist()
+
+        search_results = asyncio.run(qdrant_repo.search_vectors(query_embedding, top_k))
+        
+        results = []
+        for i, point in enumerate(search_results, start=1):
+            furniture_id = point.payload.get("external_id")
+            if not furniture_id:
+                continue
+                
+            product = crud.get_furniture_by_id(int(furniture_id))
+            if product:
+                results.append({
+                    "rank": i,
+                    "id": product.id,
+                    "name": product.name,
+                    "category": product.category,
+                    "material": product.material,
+                    "style": product.style,
+                    "price": product.price,
+                    "width": product.width,
+                    "height": product.height,
+                    "depth": product.depth,
+                    "image_path": str(config.IMAGES_DIR / product.product_image),
+                    "similarity": point.score
+                })
+
+        return jsonify(
+            {
+                "status": "success",
+                "filename": filename,
+                "top_k": top_k,
+                "results": results,
+            }
+        )
+    except Exception as exc:
+        logger.exception("Search failed for %s", filename)
+        return jsonify({"error": "Failed to process image.", "details": str(exc)}), 500
+
+

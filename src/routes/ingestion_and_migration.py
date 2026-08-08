@@ -1,29 +1,25 @@
 import csv
-from ..SqliteDatabase.sqliteDatabase import furnitureCRUD
-from flask import Flask, request
-from ..config.logs import logger
-from ..SqliteDatabase.get_csvFiles_and_existing_data import get_csv_files, get_exising_furniture
+from flask import Blueprint, request
+from src.config.logs import logger
+from src.SqliteDatabase.get_csvFiles_and_existing_data import get_csv_files, get_exising_furniture
+from src.api.app import crud 
 
 
 try:
     logger.info("Flask app is created successfully")
-    app = Flask(__name__)
+    ingestion_route = Blueprint("ingestion_route", __name__)
 except Exception as e:
     logger.error("Error occurred while creating Flask app: %s", e)
 
-try:
-    logger.info("furnitureCRUD instance is created successfully")
-    crud = furnitureCRUD()
-except Exception as e:
-    logger.error("Error occurred while creating furnitureCRUD instance: %s", e)
+
 
 
 try:
     logger.info("Ingest route is defined successfully")
-    files = get_csv_files()
+    files = get_csv_files() 
     existing_furniture = get_exising_furniture()
 
-    @app.route("/migrate", methods=["POST"])
+    @ingestion_route.route("/migrate", methods=["POST"])
     #migrate function to read the csv files and insert the data into the database
     def migrate():
 
@@ -83,7 +79,7 @@ try:
     #check types "Validation"
     #return message describes the problem 
     
-    @app.route("/ingestFurniture", methods=["POST"])
+    @ingestion_route.route("/ingestFurniture", methods=["POST"])
 
     def ingest_furniture():
         data = request.get_json()
@@ -101,12 +97,5 @@ try:
         return {"message": "Furniture added successfully"}, 201
 except Exception as e:
     logger.error("Error occurred while defining ingestFurniture route: %s", e)
-#run server
-try:
-    logger.info("Flask app is running successfully")
-    if __name__ == "__main__":
-        app.run(debug=True)
-except Exception as e:
-    logger.error("Error occurred while running Flask app: %s", e)
 
 

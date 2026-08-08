@@ -4,10 +4,10 @@ from flask import Blueprint, jsonify
 from src.vectorization.furniture_index import run as run_indexing_pipeline
 
 logger = logging.getLogger(__name__)
-fur_index_pipeline = Blueprint("fur_index_pipeline", __name__)
+fur_index_pipeline_route = Blueprint("fur_index_pipeline_route", __name__)
 
 
-@fur_index_pipeline.route("/pipeline/furniture-index", methods=["GET"])
+@fur_index_pipeline_route.route("/pipeline/furniture-index", methods=["GET"])
 def furniture_index_page():
     return """
     <html>
@@ -23,7 +23,7 @@ def furniture_index_page():
         </body>
     </html>
     """
-@fur_index_pipeline.route("/pipeline/furniture-index", methods=["POST"])
+@fur_index_pipeline_route.route("/pipeline/furniture-index", methods=["POST"])
 def trigger_furniture_index():
     try:
         result = asyncio.run(run_indexing_pipeline())
