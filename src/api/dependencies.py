@@ -25,7 +25,6 @@ try:
     logger.info("furnitureCRUD instance created successfully")
 except Exception as e:
     logger.error("Error occurred while creating furnitureCRUD instance: %s", e)
-    crud = None
 
 # Qdrant
 try:
@@ -36,4 +35,3 @@ try:
     logger.info("Qdrant connection and repo initialized successfully.")
 except Exception as e:
     logger.exception("Failed to initialize database connections: %s", e)
-    qdrant_repo = None
