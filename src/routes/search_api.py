@@ -1,10 +1,10 @@
-﻿import torch
+import torch
 import io
 import asyncio
 from flask import  jsonify, request, Blueprint
 from PIL import Image
 from werkzeug.utils import secure_filename
-from src.api.app import device, model, qdrant_repo, crud
+from src.api.dependencies import device, model, qdrant_repo, crud
 from src.config import api_config as config
 from src.config.logs import logger
 search_route = Blueprint("search_route", __name__)
@@ -52,7 +52,12 @@ def search():
         return jsonify({"error": f"Invalid image. Supported: {', '.join(config.SUPPORTED_EXTENSIONS)}"}), 400
 
     try:
+        import time
+        t0 = time.time()
         query_embedding = model.get_image_embedding(image)
+        t1 = time.time()
+        logger.info("Embedding took %.3fs on device=%s", t1 - t0, device)
+
         if isinstance(query_embedding, torch.Tensor):
             query_embedding = query_embedding.view(-1).tolist()
         elif hasattr(query_embedding, "tolist"):

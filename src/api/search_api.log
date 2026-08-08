@@ -1,0 +1,316 @@
+2026-08-05 22:53:08,938 [INFO] __main__: Loading SigLIP model on device: cpu
+2026-08-05 22:53:09,746 [INFO] httpx: HTTP Request: GET https://huggingface.co/api/agent-harnesses "HTTP/1.1 200 OK"
+2026-08-05 22:53:09,904 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+2026-08-05 22:53:10,069 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/preprocessor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-05 22:53:10,111 [WARNING] huggingface_hub.utils._http: Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-08-05 22:53:10,128 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google/siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/preprocessor_config.json "HTTP/1.1 200 OK"
+2026-08-05 22:53:10,286 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+2026-08-05 22:53:10,446 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/preprocessor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-05 22:53:10,463 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google/siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/preprocessor_config.json "HTTP/1.1 200 OK"
+2026-08-05 22:53:10,628 [INFO] httpx: HTTP Request: GET https://huggingface.co/api/models/google/siglip-base-patch16-224/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-08-05 22:53:10,798 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+2026-08-05 22:53:10,955 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/chat_template.json "HTTP/1.1 404 Not Found"
+2026-08-05 22:53:11,113 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/chat_template.jinja "HTTP/1.1 404 Not Found"
+2026-08-05 22:53:11,271 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/audio_tokenizer_config.json "HTTP/1.1 404 Not Found"
+2026-08-05 22:53:11,440 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+2026-08-05 22:53:11,594 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/preprocessor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-05 22:53:11,612 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google/siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/preprocessor_config.json "HTTP/1.1 200 OK"
+2026-08-05 22:53:11,777 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+2026-08-05 22:53:11,939 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/preprocessor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-05 22:53:11,958 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google/siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/preprocessor_config.json "HTTP/1.1 200 OK"
+2026-08-05 22:53:12,116 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-05 22:53:12,134 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google/siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/config.json "HTTP/1.1 200 OK"
+2026-08-05 22:53:12,315 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-05 22:53:12,333 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google/siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/tokenizer_config.json "HTTP/1.1 200 OK"
+2026-08-05 22:53:12,503 [INFO] httpx: HTTP Request: GET https://huggingface.co/api/models/google/siglip-base-patch16-224/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-08-05 22:53:12,666 [INFO] httpx: HTTP Request: GET https://huggingface.co/api/models/google/siglip-base-patch16-224/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-08-05 22:53:12,909 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-05 22:53:12,927 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google/siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/config.json "HTTP/1.1 200 OK"
+2026-08-05 22:53:13,631 [INFO] root: SigLIP loaded!
+2026-08-05 22:53:13,670 [INFO] werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-08-05 22:53:13,671 [INFO] werkzeug: [33mPress CTRL+C to quit[0m
+2026-08-05 22:53:13,692 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-08-05 22:53:35,629 [INFO] __main__: Loading SigLIP model on device: cpu
+2026-08-05 22:53:36,361 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+2026-08-05 22:53:36,532 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/preprocessor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-05 22:53:36,533 [WARNING] huggingface_hub.utils._http: Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-08-05 22:53:36,549 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google/siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/preprocessor_config.json "HTTP/1.1 200 OK"
+2026-08-05 22:53:36,704 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+2026-08-05 22:53:36,868 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/preprocessor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-05 22:53:36,885 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google/siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/preprocessor_config.json "HTTP/1.1 200 OK"
+2026-08-05 22:53:37,049 [INFO] httpx: HTTP Request: GET https://huggingface.co/api/models/google/siglip-base-patch16-224/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-08-05 22:53:37,203 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+2026-08-05 22:53:37,358 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/chat_template.json "HTTP/1.1 404 Not Found"
+2026-08-05 22:53:37,514 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/chat_template.jinja "HTTP/1.1 404 Not Found"
+2026-08-05 22:53:37,673 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/audio_tokenizer_config.json "HTTP/1.1 404 Not Found"
+2026-08-05 22:53:37,833 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+2026-08-05 22:53:37,988 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/preprocessor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-05 22:53:38,006 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google/siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/preprocessor_config.json "HTTP/1.1 200 OK"
+2026-08-05 22:53:38,166 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+2026-08-05 22:53:38,320 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/preprocessor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-05 22:53:38,338 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google/siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/preprocessor_config.json "HTTP/1.1 200 OK"
+2026-08-05 22:53:38,497 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-05 22:53:38,515 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google/siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/config.json "HTTP/1.1 200 OK"
+2026-08-05 22:53:38,711 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-05 22:53:38,729 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google/siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/tokenizer_config.json "HTTP/1.1 200 OK"
+2026-08-05 22:53:38,886 [INFO] httpx: HTTP Request: GET https://huggingface.co/api/models/google/siglip-base-patch16-224/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-08-05 22:53:39,046 [INFO] httpx: HTTP Request: GET https://huggingface.co/api/models/google/siglip-base-patch16-224/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-08-05 22:53:39,326 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-05 22:53:39,343 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google/siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/config.json "HTTP/1.1 200 OK"
+2026-08-05 22:53:40,012 [INFO] root: SigLIP loaded!
+2026-08-05 22:53:40,027 [WARNING] werkzeug:  * Debugger is active!
+2026-08-05 22:53:40,032 [INFO] werkzeug:  * Debugger PIN: 358-653-341
+2026-08-05 22:55:56,255 [INFO] werkzeug:  * Detected change in 'C:\\Users\\yymra\\anaconda3\\envs\\aienv\\Lib\\site-packages\\torch\\distributed\\config.py', reloading
+2026-08-05 22:55:56,626 [INFO] werkzeug:  * Detected change in 'C:\\Users\\yymra\\anaconda3\\envs\\aienv\\Lib\\site-packages\\torch\\nn\\modules\\rnn.py', reloading
+2026-08-05 22:55:57,029 [INFO] werkzeug:  * Detected change in 'C:\\Users\\yymra\\anaconda3\\envs\\aienv\\Lib\\site-packages\\torch\\fx\\experimental\\_config.py', reloading
+2026-08-05 22:55:59,043 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-08-05 22:56:26,012 [INFO] __main__: Loading SigLIP model on device: cpu
+2026-08-05 22:56:27,234 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+2026-08-05 22:56:27,234 [WARNING] huggingface_hub.utils._http: Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-08-05 22:56:27,392 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/preprocessor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-05 22:56:27,414 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google/siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/preprocessor_config.json "HTTP/1.1 200 OK"
+2026-08-05 22:56:27,621 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+2026-08-05 22:56:27,776 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/preprocessor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-05 22:56:27,795 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google/siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/preprocessor_config.json "HTTP/1.1 200 OK"
+2026-08-05 22:56:27,962 [INFO] httpx: HTTP Request: GET https://huggingface.co/api/models/google/siglip-base-patch16-224/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-08-05 22:56:28,118 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+2026-08-05 22:56:28,277 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/chat_template.json "HTTP/1.1 404 Not Found"
+2026-08-05 22:56:28,451 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/chat_template.jinja "HTTP/1.1 404 Not Found"
+2026-08-05 22:56:28,615 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/audio_tokenizer_config.json "HTTP/1.1 404 Not Found"
+2026-08-05 22:56:28,773 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+2026-08-05 22:56:28,933 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/preprocessor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-05 22:56:28,951 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google/siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/preprocessor_config.json "HTTP/1.1 200 OK"
+2026-08-05 22:56:29,118 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+2026-08-05 22:56:29,308 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/preprocessor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-05 22:56:29,326 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google/siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/preprocessor_config.json "HTTP/1.1 200 OK"
+2026-08-05 22:56:29,482 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-05 22:56:29,502 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google/siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/config.json "HTTP/1.1 200 OK"
+2026-08-05 22:56:29,686 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-05 22:56:29,703 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google/siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/tokenizer_config.json "HTTP/1.1 200 OK"
+2026-08-05 22:56:29,868 [INFO] httpx: HTTP Request: GET https://huggingface.co/api/models/google/siglip-base-patch16-224/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-08-05 22:56:30,026 [INFO] httpx: HTTP Request: GET https://huggingface.co/api/models/google/siglip-base-patch16-224/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-08-05 22:56:30,265 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-05 22:56:30,285 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google/siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/config.json "HTTP/1.1 200 OK"
+2026-08-05 22:56:31,076 [INFO] root: SigLIP loaded!
+2026-08-05 22:56:31,099 [WARNING] werkzeug:  * Debugger is active!
+2026-08-05 22:56:31,111 [INFO] werkzeug:  * Debugger PIN: 358-653-341
+2026-08-05 22:57:59,449 [INFO] werkzeug:  * Detected change in 'C:\\Users\\yymra\\anaconda3\\envs\\aienv\\Lib\\os.py', reloading
+2026-08-05 22:58:01,941 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-08-05 22:58:37,698 [INFO] __main__: Loading SigLIP model on device: cpu
+2026-08-05 22:58:38,965 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+2026-08-05 22:58:39,123 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/preprocessor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-05 22:58:39,124 [WARNING] huggingface_hub.utils._http: Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-08-05 22:58:39,141 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google/siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/preprocessor_config.json "HTTP/1.1 200 OK"
+2026-08-05 22:58:39,301 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+2026-08-05 22:58:39,457 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/preprocessor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-05 22:58:39,474 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google/siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/preprocessor_config.json "HTTP/1.1 200 OK"
+2026-08-05 22:58:39,641 [INFO] httpx: HTTP Request: GET https://huggingface.co/api/models/google/siglip-base-patch16-224/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-08-05 22:58:39,802 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+2026-08-05 22:58:39,961 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/chat_template.json "HTTP/1.1 404 Not Found"
+2026-08-05 22:58:40,122 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/chat_template.jinja "HTTP/1.1 404 Not Found"
+2026-08-05 22:58:40,278 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/audio_tokenizer_config.json "HTTP/1.1 404 Not Found"
+2026-08-05 22:58:40,438 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+2026-08-05 22:58:40,596 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/preprocessor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-05 22:58:40,613 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google/siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/preprocessor_config.json "HTTP/1.1 200 OK"
+2026-08-05 22:58:40,773 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+2026-08-05 22:58:40,928 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/preprocessor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-05 22:58:40,946 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google/siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/preprocessor_config.json "HTTP/1.1 200 OK"
+2026-08-05 22:58:41,103 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-05 22:58:41,121 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google/siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/config.json "HTTP/1.1 200 OK"
+2026-08-05 22:58:41,310 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-05 22:58:41,331 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google/siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/tokenizer_config.json "HTTP/1.1 200 OK"
+2026-08-05 22:58:41,503 [INFO] httpx: HTTP Request: GET https://huggingface.co/api/models/google/siglip-base-patch16-224/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-08-05 22:58:41,667 [INFO] httpx: HTTP Request: GET https://huggingface.co/api/models/google/siglip-base-patch16-224/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-08-05 22:58:41,913 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-05 22:58:41,931 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google/siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/config.json "HTTP/1.1 200 OK"
+2026-08-05 22:58:42,642 [INFO] root: SigLIP loaded!
+2026-08-05 22:58:42,669 [WARNING] werkzeug:  * Debugger is active!
+2026-08-05 22:58:42,678 [INFO] werkzeug:  * Debugger PIN: 358-653-341
+2026-08-06 01:07:49,739 [INFO] httpx: HTTP Request: GET http://localhost:6333 "HTTP/1.1 200 OK"
+2026-08-06 01:07:49,756 [INFO] __main__: Loading SigLIP model on device: cpu
+2026-08-06 01:07:50,625 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+2026-08-06 01:07:50,782 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/preprocessor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-06 01:07:50,803 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google/siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/preprocessor_config.json "HTTP/1.1 200 OK"
+2026-08-06 01:07:50,962 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+2026-08-06 01:07:50,963 [WARNING] huggingface_hub.utils._http: Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-08-06 01:07:51,127 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/preprocessor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-06 01:07:51,157 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google/siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/preprocessor_config.json "HTTP/1.1 200 OK"
+2026-08-06 01:07:51,329 [INFO] httpx: HTTP Request: GET https://huggingface.co/api/models/google/siglip-base-patch16-224/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-08-06 01:07:51,503 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+2026-08-06 01:07:51,663 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/chat_template.json "HTTP/1.1 404 Not Found"
+2026-08-06 01:07:51,817 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/chat_template.jinja "HTTP/1.1 404 Not Found"
+2026-08-06 01:07:52,014 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/audio_tokenizer_config.json "HTTP/1.1 404 Not Found"
+2026-08-06 01:07:52,219 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+2026-08-06 01:07:52,423 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/preprocessor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-06 01:07:52,440 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google/siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/preprocessor_config.json "HTTP/1.1 200 OK"
+2026-08-06 01:07:52,606 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+2026-08-06 01:07:52,834 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/preprocessor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-06 01:07:52,851 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google/siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/preprocessor_config.json "HTTP/1.1 200 OK"
+2026-08-06 01:07:53,007 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-06 01:07:53,025 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google/siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/config.json "HTTP/1.1 200 OK"
+2026-08-06 01:07:53,214 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-06 01:07:53,266 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google/siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/tokenizer_config.json "HTTP/1.1 200 OK"
+2026-08-06 01:07:53,438 [INFO] httpx: HTTP Request: GET https://huggingface.co/api/models/google/siglip-base-patch16-224/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-08-06 01:07:53,600 [INFO] httpx: HTTP Request: GET https://huggingface.co/api/models/google/siglip-base-patch16-224/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-08-06 01:07:53,857 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-06 01:07:53,879 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google/siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/config.json "HTTP/1.1 200 OK"
+2026-08-06 01:07:54,632 [INFO] root: SigLIP loaded!
+2026-08-06 01:07:54,660 [INFO] werkzeug: [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-08-06 01:07:54,660 [INFO] werkzeug: [33mPress CTRL+C to quit[0m
+2026-08-06 01:07:54,680 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-08-06 01:08:12,653 [INFO] httpx: HTTP Request: GET http://localhost:6333 "HTTP/1.1 200 OK"
+2026-08-06 01:08:12,667 [INFO] __main__: Loading SigLIP model on device: cpu
+2026-08-06 01:08:13,461 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+2026-08-06 01:08:13,462 [WARNING] huggingface_hub.utils._http: Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-08-06 01:08:13,623 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/preprocessor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-06 01:08:13,641 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google/siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/preprocessor_config.json "HTTP/1.1 200 OK"
+2026-08-06 01:08:13,799 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+2026-08-06 01:08:13,956 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/preprocessor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-06 01:08:13,974 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google/siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/preprocessor_config.json "HTTP/1.1 200 OK"
+2026-08-06 01:08:14,136 [INFO] httpx: HTTP Request: GET https://huggingface.co/api/models/google/siglip-base-patch16-224/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-08-06 01:08:14,295 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+2026-08-06 01:08:14,455 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/chat_template.json "HTTP/1.1 404 Not Found"
+2026-08-06 01:08:14,612 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/chat_template.jinja "HTTP/1.1 404 Not Found"
+2026-08-06 01:08:14,771 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/audio_tokenizer_config.json "HTTP/1.1 404 Not Found"
+2026-08-06 01:08:14,929 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+2026-08-06 01:08:15,087 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/preprocessor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-06 01:08:15,104 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google/siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/preprocessor_config.json "HTTP/1.1 200 OK"
+2026-08-06 01:08:15,274 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+2026-08-06 01:08:15,464 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/preprocessor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-06 01:08:15,484 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google/siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/preprocessor_config.json "HTTP/1.1 200 OK"
+2026-08-06 01:08:15,669 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-06 01:08:15,687 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google/siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/config.json "HTTP/1.1 200 OK"
+2026-08-06 01:08:15,869 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-06 01:08:15,886 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google/siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/tokenizer_config.json "HTTP/1.1 200 OK"
+2026-08-06 01:08:16,044 [INFO] httpx: HTTP Request: GET https://huggingface.co/api/models/google/siglip-base-patch16-224/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-08-06 01:08:16,205 [INFO] httpx: HTTP Request: GET https://huggingface.co/api/models/google/siglip-base-patch16-224/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-08-06 01:08:16,488 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-06 01:08:16,507 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google/siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/config.json "HTTP/1.1 200 OK"
+2026-08-06 01:08:17,143 [INFO] root: SigLIP loaded!
+2026-08-06 01:08:17,165 [WARNING] werkzeug:  * Debugger is active!
+2026-08-06 01:08:17,172 [INFO] werkzeug:  * Debugger PIN: 358-653-341
+2026-08-06 01:08:24,952 [INFO] werkzeug:  * Detected change in 'E:\\projects\\AI-powered-furniture-search-\\src\\api\\search_api.py', reloading
+2026-08-06 01:08:24,953 [INFO] werkzeug:  * Detected change in 'E:\\projects\\AI-powered-furniture-search-\\src\\api\\search_api.py', reloading
+2026-08-06 01:08:24,954 [INFO] werkzeug:  * Detected change in 'E:\\projects\\AI-powered-furniture-search-\\src\\api\\search_api.py', reloading
+2026-08-06 01:08:26,837 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-08-06 01:08:44,539 [INFO] httpx: HTTP Request: GET http://localhost:6333 "HTTP/1.1 200 OK"
+2026-08-06 01:08:44,551 [INFO] __main__: Loading SigLIP model on device: cpu
+2026-08-06 01:08:45,328 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+2026-08-06 01:08:45,328 [WARNING] huggingface_hub.utils._http: Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-08-06 01:08:45,484 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/preprocessor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-06 01:08:45,502 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google/siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/preprocessor_config.json "HTTP/1.1 200 OK"
+2026-08-06 01:08:45,662 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+2026-08-06 01:08:45,821 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/preprocessor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-06 01:08:45,839 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google/siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/preprocessor_config.json "HTTP/1.1 200 OK"
+2026-08-06 01:08:46,002 [INFO] httpx: HTTP Request: GET https://huggingface.co/api/models/google/siglip-base-patch16-224/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-08-06 01:08:46,170 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+2026-08-06 01:08:46,326 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/chat_template.json "HTTP/1.1 404 Not Found"
+2026-08-06 01:08:46,483 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/chat_template.jinja "HTTP/1.1 404 Not Found"
+2026-08-06 01:08:46,696 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/audio_tokenizer_config.json "HTTP/1.1 404 Not Found"
+2026-08-06 01:08:46,903 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+2026-08-06 01:08:47,059 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/preprocessor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-06 01:08:47,076 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google/siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/preprocessor_config.json "HTTP/1.1 200 OK"
+2026-08-06 01:08:47,236 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+2026-08-06 01:08:47,392 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/preprocessor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-06 01:08:47,414 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google/siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/preprocessor_config.json "HTTP/1.1 200 OK"
+2026-08-06 01:08:47,589 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-06 01:08:47,607 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google/siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/config.json "HTTP/1.1 200 OK"
+2026-08-06 01:08:47,789 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-06 01:08:47,806 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google/siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/tokenizer_config.json "HTTP/1.1 200 OK"
+2026-08-06 01:08:47,967 [INFO] httpx: HTTP Request: GET https://huggingface.co/api/models/google/siglip-base-patch16-224/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-08-06 01:08:48,155 [INFO] httpx: HTTP Request: GET https://huggingface.co/api/models/google/siglip-base-patch16-224/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-08-06 01:08:48,437 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-06 01:08:48,455 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google/siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/config.json "HTTP/1.1 200 OK"
+2026-08-06 01:08:49,076 [INFO] root: SigLIP loaded!
+2026-08-06 01:08:49,092 [WARNING] werkzeug:  * Debugger is active!
+2026-08-06 01:08:49,098 [INFO] werkzeug:  * Debugger PIN: 358-653-341
+2026-08-06 01:11:50,647 [INFO] werkzeug:  * Detected change in 'E:\\projects\\AI-powered-furniture-search-\\src\\api\\search_api.py', reloading
+2026-08-06 01:11:50,687 [INFO] werkzeug:  * Detected change in 'E:\\projects\\AI-powered-furniture-search-\\src\\api\\search_api.py', reloading
+2026-08-06 01:11:53,073 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-08-06 01:12:11,458 [INFO] httpx: HTTP Request: GET http://localhost:6333 "HTTP/1.1 200 OK"
+2026-08-06 01:12:11,472 [INFO] __main__: Loading SigLIP model on device: cpu
+2026-08-06 01:12:12,259 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+2026-08-06 01:12:12,412 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/preprocessor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-06 01:12:12,413 [WARNING] huggingface_hub.utils._http: Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-08-06 01:12:12,430 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google/siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/preprocessor_config.json "HTTP/1.1 200 OK"
+2026-08-06 01:12:12,587 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+2026-08-06 01:12:12,747 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/preprocessor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-06 01:12:12,766 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google/siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/preprocessor_config.json "HTTP/1.1 200 OK"
+2026-08-06 01:12:12,928 [INFO] httpx: HTTP Request: GET https://huggingface.co/api/models/google/siglip-base-patch16-224/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-08-06 01:12:13,082 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+2026-08-06 01:12:13,240 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/chat_template.json "HTTP/1.1 404 Not Found"
+2026-08-06 01:12:13,397 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/chat_template.jinja "HTTP/1.1 404 Not Found"
+2026-08-06 01:12:13,636 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/audio_tokenizer_config.json "HTTP/1.1 404 Not Found"
+2026-08-06 01:12:13,795 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+2026-08-06 01:12:13,962 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/preprocessor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-06 01:12:13,983 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google/siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/preprocessor_config.json "HTTP/1.1 200 OK"
+2026-08-06 01:12:14,163 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/processor_config.json "HTTP/1.1 404 Not Found"
+2026-08-06 01:12:14,368 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/preprocessor_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-06 01:12:14,387 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google/siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/preprocessor_config.json "HTTP/1.1 200 OK"
+2026-08-06 01:12:14,553 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-06 01:12:14,581 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google/siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/config.json "HTTP/1.1 200 OK"
+2026-08-06 01:12:14,767 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-06 01:12:14,789 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google/siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/tokenizer_config.json "HTTP/1.1 200 OK"
+2026-08-06 01:12:14,966 [INFO] httpx: HTTP Request: GET https://huggingface.co/api/models/google/siglip-base-patch16-224/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-08-06 01:12:15,138 [INFO] httpx: HTTP Request: GET https://huggingface.co/api/models/google/siglip-base-patch16-224/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-08-06 01:12:15,495 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/google/siglip-base-patch16-224/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-06 01:12:15,520 [INFO] httpx: HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/google/siglip-base-patch16-224/7fd15f0689c79d79e38b1c2e2e2370a7bf2761ed/config.json "HTTP/1.1 200 OK"
+2026-08-06 01:12:16,290 [INFO] root: SigLIP loaded!
+2026-08-06 01:12:16,316 [WARNING] werkzeug:  * Debugger is active!
+2026-08-06 01:12:16,326 [INFO] werkzeug:  * Debugger PIN: 358-653-341
+2026-08-06 01:12:59,100 [INFO] werkzeug:  * Detected change in 'E:\\projects\\AI-powered-furniture-search-\\src\\api\\search_api.py', reloading
+2026-08-06 01:12:59,101 [INFO] werkzeug:  * Detected change in 'E:\\projects\\AI-powered-furniture-search-\\src\\api\\search_api.py', reloading
+2026-08-06 01:12:59,102 [INFO] werkzeug:  * Detected change in 'E:\\projects\\AI-powered-furniture-search-\\src\\api\\search_api.py', reloading
+2026-08-06 01:13:01,310 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-08-06 01:18:53,089 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-08-06 01:42:11,860 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-08-06 02:19:45,876 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-08-06 02:28:11,371 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-08-06 02:29:48,608 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-08-06 02:31:03,983 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-08-06 02:32:30,079 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-08-06 02:32:55,279 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-08-06 02:36:14,488 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-08-06 02:40:14,925 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-08-06 02:40:55,906 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-08-06 02:42:12,003 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-08-06 02:43:18,934 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-08-06 02:48:07,693 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-08-06 02:49:35,393 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-08-06 02:56:25,179 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-08-06 02:57:54,794 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-08-06 03:15:21,155 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-08-06 03:19:07,452 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-08-06 03:21:30,275 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-08-06 03:22:20,631 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-08-06 06:36:59,804 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-08-06 10:45:33,659 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-08-06 10:56:08,146 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-08-06 10:58:16,978 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-08-06 10:58:56,644 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-08-06 10:59:39,049 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-08-06 11:00:42,185 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-08-06 12:25:58,078 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-08-06 12:52:21,360 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-08-06 12:53:30,196 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-08-06 13:26:00,691 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-08-06 14:13:35,601 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-08-06 14:15:28,963 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-08-06 14:17:15,349 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-08-06 14:19:39,676 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-08-06 14:20:13,575 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-08-06 14:21:18,730 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-08-06 14:21:51,981 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-08-06 14:26:11,572 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-08-06 15:13:43,528 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-08-06 15:14:24,984 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-08-06 15:20:15,029 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-08-06 15:25:03,939 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-08-06 15:26:12,325 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-08-06 15:27:42,264 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-08-06 16:26:13,933 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-08-06 17:49:21,504 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-08-06 18:49:22,897 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)
+2026-08-06 18:53:33,338 [INFO] werkzeug:  * Restarting with watchdog (windowsapi)

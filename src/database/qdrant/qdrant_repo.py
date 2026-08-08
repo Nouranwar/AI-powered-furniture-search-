@@ -32,7 +32,7 @@ class QdrantRepo(VectorRepo):
         logger.info("vector id=%s added successfully", vector_id)
 
     async def search_vectors(self, query_vector: list, top_k: int):
-        logger.info("searching top_k=%d vectors", top_k, self.collection_name)
+        logger.info("searching top_k=%d vectors in collection '%s'", top_k, self.collection_name)
         try:
             search_result = await self.client.query_points(collection_name=self.collection_name, query=query_vector, limit=top_k)
         except Exception:

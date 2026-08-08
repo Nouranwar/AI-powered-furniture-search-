@@ -5,6 +5,7 @@ import logging
 from pathlib import Path
 import traceback
 from typing import Optional
+import torch
  
 from PIL import Image
  
@@ -24,7 +25,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 IMAGES_BASE_DIR = PROJECT_ROOT / "data" / "raw" / "furniture data" / "database_images"
 COLLECTION_NAME = "furniture-test"
 SIGLIP_VECTOR_SIZE = 768  
-DEVICE = "cpu" 
+DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
  
  
 def resolve_image_path(product_image: str) -> Optional[Path]:

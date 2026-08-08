@@ -1,4 +1,3 @@
-from src.models import embedders
 import asyncio
 import io
 import os
@@ -10,7 +9,7 @@ sys.path.insert(0, BASE_DIR)
 from dotenv import load_dotenv
 from flask import Blueprint, request, jsonify
 from PIL import Image
-from src.api.app import crud, model as embedder, qdrant_repo as vector_repo, device
+from src.api.dependencies import crud, model as embedder, qdrant_repo as vector_repo, device
 
 load_dotenv()  # reads QDRANT_HOST / QDRANT_PORT from the .env file
 
