@@ -1,7 +1,7 @@
 import csv
 
 from flask import Blueprint, request
-
+from src.SqliteDatabase.validation import validate_furniture
 from src.api.dependencies import crud
 from src.config.logs import logger
 from src.SqliteDatabase.get_csvFiles_and_existing_data import (
@@ -12,6 +12,7 @@ from src.SqliteDatabase.get_csvFiles_and_existing_data import (
 try:
     logger.info("Flask app is created successfully")
     ingestion_route = Blueprint("ingestion_route", __name__)
+    ingestion_route_bulk = Blueprint("ingestion_route_bulk", __name__)
 except Exception as e:
     logger.error("Error occurred while creating Flask app: %s", e)
 
@@ -87,19 +88,79 @@ try:
 
     def ingest_furniture():
         data = request.get_json()
-        crud.create_furniture(
-            name=data["name"],
-            category=data["category"],
-            width=data["width"],
-            height=data["height"],
-            depth=data["depth"],
-            material=data["material"],
-            price=data["price"],
-            style=data["style"],
-            product_image=data["product_image"]
-        )
+        error = validate_furniture(data)
+        if error:
+            return {"message": "Validation failed", "error": error}, 400
+        try:
+            logger.info("Ingest furniture successfully")
+            crud.create_furniture(
+                name=data["name"],
+                category=data["category"],
+                width=data["width"],
+                height=data["height"],
+                depth=data["depth"],
+                material=data["material"],
+                price=data["price"],
+                style=data["style"],
+                product_image=data["product_image"]
+            )
+        except Exception as e:
+            logger.error("Error occurred while ingesting furniture: %s", e)
         return {"message": "Furniture added successfully"}, 201
 except Exception as e:
     logger.error("Error occurred while defining ingestFurniture route: %s", e)
+
+try:
+    logger.info("Ingest furniture bulk route is defined successfully")
+
+    @ingestion_route_bulk.route("/ingestFurnitureBulk", methods=["POST"])
+    def ingest_furniture_bulk():
+
+        Bulk_data = request.get_json()
+
+        # Check that the request contains a list
+        if not isinstance(Bulk_data, list):
+            return {
+                "message": "Validation failed",
+                "error": "Request body must be a list of furniture objects"
+            }, 400
+
+        errors = []
+       
+
+        for index, furniture in enumerate(Bulk_data):
+
+            # Validate each furniture object
+            error = validate_furniture(furniture)
+
+            if error:
+                errors.append({
+                    "index": index,
+                    "error": error,
+                    
+                })
+                continue
+            try:
+                logger.info("Ingest furniture bulk successfully")
+                crud.create_furniture(
+                        name=furniture["name"],
+                        category=furniture["category"],
+                        width=furniture["width"],
+                        height=furniture["height"],
+                        depth=furniture["depth"],
+                        material=furniture["material"],
+                        price=furniture["price"],
+                        style=furniture["style"],
+                        product_image=furniture["product_image"]
+                    )
+            except Exception as e:
+                logger.error("Error occurred while ingesting furniture in bulk: %s", e)
+
+        return {
+            "message": "Bulk ingestion completed",
+            "errors": errors
+        }, 201
+except Exception as e:
+    logger.error("Error occurred while defining ingestFurnitureBulk route: %s", e)
 
 
