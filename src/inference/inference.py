@@ -11,16 +11,14 @@ from pathlib import Path
 # Make sure we can import from the repo root
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 
-from src.preprocessing.data_loader import df_with_images, IMAGES_DIR, device
-
 from src.models.clip import CLIPEmbedder
 from src.models.resnet import ResNetEmbedder
 from src.models.siglip import SigLIPEmbedder
+from src.preprocessing.data_loader import IMAGES_DIR, device, df_with_images
 
 # ── 3. Retrieval utilities ───────────────────────────────────────────────────
 from src.retrieval.evaluation import evaluate_recall_at_k
 from src.retrieval.image_search import build_database_embeddings, search_and_display
-
 
 # =============================================================================
 # Load models 

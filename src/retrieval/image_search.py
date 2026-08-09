@@ -1,10 +1,12 @@
+import logging
+from pathlib import Path
+
 import matplotlib.pyplot as plt
 import torch
 import torch.nn.functional as F
 from PIL import Image
 from tqdm import tqdm
-from pathlib import Path
-import logging
+
 logger = logging.getLogger()
 
 def get_image_paths_from_dataframe(df, image_col="image_path"):
@@ -64,14 +66,14 @@ def search_and_display(query_image_names, model, db_embeddings, db_paths, images
             query_path = Path(images_dir) / query_name
 
             if not query_path.exists():
-                logger.info(f"Skipping query image  not found")
+                logger.info("Skipping query image  not found")
                 continue
 
             query_img = Image.open(query_path).convert("RGB")
 
             # 1. Embed the query image
             with torch.no_grad():
-                logging.info(f"Extracting embedding for query image")
+                logging.info("Extracting embedding for query image")
                 query_emb = model.get_image_embedding(query_img)
                 
             if isinstance(query_emb, torch.Tensor):
@@ -80,11 +82,11 @@ def search_and_display(query_image_names, model, db_embeddings, db_paths, images
                 query_emb = torch.tensor(query_emb).view(-1).to(model.device).float()
                 
             query_emb = F.normalize(query_emb, p=2, dim=0)
-        except Exception as e:
-            logger.error(f"error processing query image ")
+        except Exception:
+            logger.error("error processing query image ")
         
             # 2. Compare it to the database
-            logging.info(f"Calculating similarities between query and database embeddings")
+            logging.info("Calculating similarities between query and database embeddings")
             try:
                 similarities = torch.matmul(db_embeddings, query_emb)
 
@@ -96,8 +98,8 @@ def search_and_display(query_image_names, model, db_embeddings, db_paths, images
                 ax_query.imshow(query_img)
                 ax_query.set_title("QUERY IMAGE", color='blue', fontweight='bold')
                 ax_query.axis('off')
-            except Exception as e:
-                logger.error(f"Error during similarity search")
+            except Exception:
+                logger.error("Error during similarity search")
         # 5. Show the Retrieved Images in the remaining slots of this row
         for i, idx in enumerate(top_indices):
             result_img = Image.open(db_paths[idx])

@@ -1,10 +1,12 @@
+import logging
+import os
+
 import numpy as np
 import torch
-import torch.nn as nn
-import logging
 from PIL import Image
+from torch import nn
 from torchvision import models, transforms
-import os
+
 from .embedders import ImageEmbeddingModel
 
 logger = logging.getLogger()
@@ -44,7 +46,7 @@ class ResNetEmbedder(ImageEmbeddingModel):
 
     def get_image_embedding(self, image: Image.Image) -> np.ndarray:
         inputs = self.processor(image).unsqueeze(0).to(self.device)
-        logging.info(f"Processing image for embedding extraction.")
+        logging.info("Processing image for embedding extraction.")
         with torch.no_grad():
             image_features = self.model(inputs)
 

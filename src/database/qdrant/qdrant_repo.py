@@ -1,9 +1,9 @@
 import logging
 import uuid
 
-from qdrant_client.models import PointStruct
+from qdrant_client.models import PointIdsList, PointStruct
+
 from src.database.repositories.vector_repo import VectorRepo
-from qdrant_client.models import PointIdsList
 
 logger = logging.getLogger(__name__)
 

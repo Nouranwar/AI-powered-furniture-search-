@@ -1,14 +1,14 @@
 import torch
-from src.models.siglip import SigLIPEmbedder
-from src.SqliteDatabase.sqliteDatabase import furnitureCRUD
+
+from src.config.logs import logger
+from src.config.settings import settings
 from src.database.qdrant.connection import QdrantConnection
 from src.database.qdrant.qdrant_repo import QdrantRepo
-from src.config.settings import settings
-from src.config.logs import logger
+from src.models.siglip import SigLIPEmbedder
+from src.SqliteDatabase.sqliteDatabase import furnitureCRUD
 
 # Device
 device = "cuda" if torch.cuda.is_available() else "cpu"
-
 # Siglip Model
 model = SigLIPEmbedder(device=device)
 try:

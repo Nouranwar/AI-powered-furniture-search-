@@ -7,13 +7,11 @@ Uses real images from a local folder on disk instead of synthetic ones.
 """
 
 import os
-import random
 
 import matplotlib.pyplot as plt
-from PIL import Image
-
 from embedding_extractor import ResNetEmbeddingExtractor
 from image_similarity_search import build_index, find_similar, list_image_paths
+from PIL import Image
 
 # Folder containing the images to search through.
 DATA_FOLDER = r"D:\Intern\furniture data\database_images"

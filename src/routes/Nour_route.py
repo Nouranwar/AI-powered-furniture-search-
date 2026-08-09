@@ -7,9 +7,12 @@ BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
 sys.path.insert(0, BASE_DIR)
 
 from dotenv import load_dotenv
-from flask import Blueprint, request, jsonify
+from flask import Blueprint, jsonify, request
 from PIL import Image
-from src.api.dependencies import crud, model as embedder, qdrant_repo as vector_repo, device
+
+from src.api.dependencies import crud
+from src.api.dependencies import model as embedder
+from src.api.dependencies import qdrant_repo as vector_repo
 
 load_dotenv()  # reads QDRANT_HOST / QDRANT_PORT from the .env file
 
@@ -178,7 +181,7 @@ def delete_item(item_id):
     try:
         asyncio.run(vector_repo.delete_vector(str(item_id)))
     except Exception as e:
-        return jsonify({"error": f"Failed to delete vector: {str(e)}"}), 500
+        return jsonify({"error": f"Failed to delete vector: {e!s}"}), 500
 
     # Delete the item from SQLite
     if not crud.delete_furniture(item_id):

@@ -1,5 +1,6 @@
-from .base import furniture , session 
 from ..config.logs import logger
+from .base import furniture, session
+
 
 class furnitureCRUD:
     

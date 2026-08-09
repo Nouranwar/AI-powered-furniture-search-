@@ -1,23 +1,20 @@
-from email.mime import image
-import sys
 import asyncio
 import logging
+import sys
 from pathlib import Path
-import traceback
-from typing import Optional
+
 import torch
- 
 from PIL import Image
- 
+
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
  
-from src.SqliteDatabase.sqliteDatabase import furnitureCRUD
-from src.models.siglip import SigLIPEmbedder
-from src.database.qdrant.connection import QdrantConnection
-from src.database.qdrant.collection_manager import CollectionManager
-from src.database.qdrant.qdrant_repo import QdrantRepo
 from src.config.settings import settings
- 
+from src.database.qdrant.collection_manager import CollectionManager
+from src.database.qdrant.connection import QdrantConnection
+from src.database.qdrant.qdrant_repo import QdrantRepo
+from src.models.siglip import SigLIPEmbedder
+from src.SqliteDatabase.sqliteDatabase import furnitureCRUD
+
 logger = logging.getLogger(__name__)
   
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
@@ -28,7 +25,7 @@ SIGLIP_VECTOR_SIZE = 768
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
  
  
-def resolve_image_path(product_image: str) -> Optional[Path]:
+def resolve_image_path(product_image: str) -> Path | None:
 
     candidates = [
         IMAGES_BASE_DIR / product_image,

@@ -1,11 +1,11 @@
+import logging
+import os
+
 import numpy as np
 import torch
-import logging
 from PIL import Image
-from transformers import (
-    AutoProcessor, AutoModel
-)
-import os
+from transformers import AutoModel, AutoProcessor
+
 logger = logging.getLogger()
 from .embedders import ImageEmbeddingModel
 

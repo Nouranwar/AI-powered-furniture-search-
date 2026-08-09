@@ -1,5 +1,6 @@
-from qdrant_client import AsyncQdrantClient
 import logging
+
+from qdrant_client import AsyncQdrantClient
 
 logger = logging.getLogger(__name__)
 

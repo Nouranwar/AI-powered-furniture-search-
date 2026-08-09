@@ -1,6 +1,8 @@
 import asyncio
 import logging
+
 from flask import Blueprint, jsonify
+
 from src.vectorization.furniture_index import run as run_indexing_pipeline
 
 logger = logging.getLogger(__name__)

@@ -1,9 +1,10 @@
-import pandas as pd
-from pathlib import Path
-import torch
 import logging
 import os
 import sys
+from pathlib import Path
+
+import pandas as pd
+import torch
 
 current_dir = os.path.dirname(os.path.abspath(__file__))
 src_dir = os.path.dirname(current_dir)
@@ -11,7 +12,6 @@ project_root = os.path.dirname(src_dir)
 sys.path.append(project_root) 
 
 from logs.log import logger
-
 
 # We check if a GPU is available to make sure the models run fast
 device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -39,8 +39,8 @@ try:
     # Load CSV files into Pandas DataFrames and take a small random sample
     df1 = pd.read_csv(CSV1).sample(n=SAMPLE_SIZE, random_state=42)
     df2 = pd.read_csv(CSV2).sample(n=SAMPLE_SIZE, random_state=42)
-except Exception as e:
-    logger.error(f"Error loading data")
+except Exception:
+    logger.error("Error loading data")
 
 # Keep track of where the data came from
 df1["source"] = "manzzeli"

@@ -1,5 +1,4 @@
-from abc import abstractmethod ,ABC
-from xmlrpc import client
+from abc import ABC, abstractmethod
 
 
 class VectorRepo(ABC):

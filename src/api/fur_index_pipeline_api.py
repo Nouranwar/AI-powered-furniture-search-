@@ -1,4 +1,5 @@
 from flask import Flask
+
 from src.routers.fur_index_pipeline import fur_index_pipeline
 
 app = Flask(__name__)

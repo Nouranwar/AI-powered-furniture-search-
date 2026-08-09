@@ -1,12 +1,15 @@
-import torch
-import io
 import asyncio
-from flask import  jsonify, request, Blueprint
+import io
+
+import torch
+from flask import Blueprint, jsonify, request
 from PIL import Image
 from werkzeug.utils import secure_filename
-from src.api.dependencies import device, model, qdrant_repo, crud
+
+from src.api.dependencies import crud, device, model, qdrant_repo
 from src.config import api_config as config
 from src.config.logs import logger
+
 search_route = Blueprint("search_route", __name__)
 
 def load_uploaded_image(file_storage):
@@ -16,7 +19,7 @@ def load_uploaded_image(file_storage):
     try:
         image = Image.open(io.BytesIO(file_storage.read())).convert("RGB")
         return filename, image
-    except Exception as e:
+    except Exception:
         logger.error("Failed to load image %s", filename)
         return None, None
 

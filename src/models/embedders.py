@@ -1,8 +1,10 @@
-import numpy as np
 import logging
-from PIL import Image
 import os
 from abc import ABC, abstractmethod
+
+import numpy as np
+from PIL import Image
+
 logger = logging.getLogger()
 
 curr_dir = os.path.dirname(os.path.abspath(__file__))
@@ -33,12 +35,10 @@ class ImageEmbeddingModel(ABC):
     @abstractmethod
     def load_model(self):
         """Load the model from HuggingFace/TorchVision"""
-        pass
 
     @abstractmethod
     def get_image_embedding(self, image: Image.Image) -> np.ndarray:
         """
         Takes a PIL Image and returns a vector (the embedding).
         """
-        pass
 

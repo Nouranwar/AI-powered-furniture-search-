@@ -1,10 +1,11 @@
 #Connection to the database
-from sqlalchemy import create_engine ,Column, Integer, String, Float, Boolean
-from sqlalchemy.orm import sessionmaker , declarative_base
-from abc import ABC, abstractmethod
 import os
-from ..config.logs import logger
+from abc import ABC, abstractmethod
 
+from sqlalchemy import Boolean, Column, Float, Integer, String, create_engine
+from sqlalchemy.orm import declarative_base, sessionmaker
+
+from ..config.logs import logger
 
 #Getting database Folder 
 curr_dir_data = os.path.dirname(os.path.abspath(__file__))

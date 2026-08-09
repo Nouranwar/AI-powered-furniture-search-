@@ -1,7 +1,7 @@
 import os
-import torch
-import torch.nn.functional as F # For cosine similarity
 
+import torch
+import torch.nn.functional as F  # For cosine similarity
 from embedding_extractor import BaseEmbeddingExtractor
 
 IMAGE_EXTENSIONS = (".jpg", ".jpeg", ".png", ".bmp", ".webp")

@@ -1,12 +1,16 @@
+import logging
+import os
+
 import numpy as np
 import torch
-import logging
 from PIL import Image
 from transformers import (
-    CLIPProcessor, CLIPModel,
+    CLIPModel,
+    CLIPProcessor,
 )
-import os
+
 from .embedders import ImageEmbeddingModel
+
 logger = logging.getLogger()
 
 curr_dir = os.path.dirname(os.path.abspath(__file__))
@@ -35,7 +39,7 @@ class CLIPEmbedder(ImageEmbeddingModel):
    
     def get_image_embedding(self, image: Image.Image) -> np.ndarray:
         inputs = self.processor(images=image, return_tensors="pt").to(self.device)
-        logging.info(f"Processing image for embedding extraction.") 
+        logging.info("Processing image for embedding extraction.") 
         with torch.no_grad():
             vision_outputs = self.model.vision_model(pixel_values=inputs["pixel_values"])
             pooled = vision_outputs.pooler_output

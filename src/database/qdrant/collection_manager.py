@@ -1,5 +1,6 @@
-from qdrant_client.models import CollectionInfo, Distance, VectorParams 
 import logging
+
+from qdrant_client.models import CollectionInfo, Distance, VectorParams
 
 logger = logging.getLogger(__name__)
 

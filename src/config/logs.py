@@ -1,5 +1,5 @@
-import os
 import logging
+import os
 
 curr_dir = os.path.dirname(os.path.abspath(__file__))
 src_dir = os.path.dirname(curr_dir)

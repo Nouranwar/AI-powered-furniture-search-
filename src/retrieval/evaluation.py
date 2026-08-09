@@ -1,10 +1,11 @@
+import logging
 import os
 
 import torch
 import torch.nn.functional as F
 from PIL import Image
 from tqdm import tqdm
-import logging 
+
 logger = logging.getLogger()
 
 curr_dir = os.path.dirname(os.path.abspath(__file__))
@@ -21,7 +22,7 @@ def evaluate_recall_at_k(model, df, image_col="image_path", label_col="category"
     """
     Evaluates how good the AI model is at finding similar images by calculating Recall@K.
     """
-    logger.info(f"Extracting embeddings for  images")
+    logger.info("Extracting embeddings for  images")
     embeddings_list = []
     labels = df[label_col].tolist()
 
@@ -48,7 +49,7 @@ def evaluate_recall_at_k(model, df, image_col="image_path", label_col="category"
 
     # 2. Compute Similarities
     # We normalize the vectors first so that a simple dot-product gives us the cosine similarity
-    logging.info(f"Normalizing embeddings and calculating similarity matrix")
+    logging.info("Normalizing embeddings and calculating similarity matrix")
     all_embeddings = F.normalize(all_embeddings, p=2, dim=1)
     
     # Multiply the matrix by itself to get the similarity between EVERY image and EVERY other image
@@ -71,7 +72,7 @@ def evaluate_recall_at_k(model, df, image_col="image_path", label_col="category"
             for k in k_vals:
                 if true_label in retrieved_labels[:k]:
                     recalls[k] += 1
-        except Exception as e:
+        except Exception:
             logger.error(f"Error calculating recall for {i} image")
             continue
     # Print the final results
