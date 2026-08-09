@@ -16,7 +16,7 @@ from src.api.dependencies import qdrant_repo as vector_repo
 
 load_dotenv()  # reads QDRANT_HOST / QDRANT_PORT from the .env file
 
-nour_route = Blueprint("nour_route", __name__)
+update_and_delete_route = Blueprint("update_and_delete_route", __name__)
 
 
 
@@ -66,13 +66,13 @@ def item_to_dict(item):
 
 # API Endpoints
 
-@nour_route.route("/items", methods=["GET"])
+@update_and_delete_route.route("/items", methods=["GET"])
 def get_all_items():
     items = crud.get_all_furniture()
     return jsonify({"items": [item_to_dict(i) for i in items]})
 
 
-@nour_route.route("/items/<int:item_id>", methods=["GET"])
+@update_and_delete_route.route("/items/<int:item_id>", methods=["GET"])
 def get_item(item_id):
     item = crud.get_furniture_by_id(item_id)
 
@@ -83,7 +83,7 @@ def get_item(item_id):
 
 
 
-@nour_route.route("/items/<int:item_id>/data", methods=["PATCH"])
+@update_and_delete_route.route("/items/<int:item_id>/data", methods=["PATCH"])
 def update_item_data(item_id):
     fields = {
         "name": request.form.get("name"),
@@ -109,7 +109,7 @@ def update_item_data(item_id):
     })
 
 
-@nour_route.route("/items/<int:item_id>/image", methods=["PUT"])
+@update_and_delete_route.route("/items/<int:item_id>/image", methods=["PUT"])
 def update_item_image(item_id):
     if "file" not in request.files:
         return jsonify({"error": "No file provided"}), 400
@@ -167,7 +167,7 @@ def update_item_image(item_id):
         return jsonify({"error": str(e)}), 500
 
     
-@nour_route.route("/items/<int:item_id>", methods=["DELETE"])
+@update_and_delete_route.route("/items/<int:item_id>", methods=["DELETE"])
 def delete_item(item_id):
     # Retrieve the item from SQLite
     item = crud.get_furniture_by_id(item_id)
