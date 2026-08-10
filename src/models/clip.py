@@ -34,7 +34,7 @@ class CLIPEmbedder(ImageEmbeddingModel):
             self.model = CLIPModel.from_pretrained(self.model_name).to(self.device)
             self.model.eval()
             logger.info("CLIP loaded successfully!")
-        except Exception as e:
+        except OSError as e:
             logger.error(f"Error loading CLIP model: {e}")
    
     def get_image_embedding(self, image: Image.Image) -> np.ndarray:

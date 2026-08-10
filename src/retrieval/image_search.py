@@ -1,6 +1,7 @@
 import logging
 from pathlib import Path
 
+import PIL
 import matplotlib.pyplot as plt
 import torch
 import torch.nn.functional as F
@@ -28,7 +29,7 @@ def embed_image_paths(model, image_paths):
             vector = vector.view(-1).to(model.device).float()
             embeddings_list.append(vector)
             valid_image_paths.append(img_path)
-        except Exception as exc:
+        except (OSError, PIL.UnidentifiedImageError, RuntimeError) as exc:
             logger.error("Error processing image %s: %s", img_path, exc)
 
     if not embeddings_list:
@@ -82,7 +83,7 @@ def search_and_display(query_image_names, model, db_embeddings, db_paths, images
                 query_emb = torch.tensor(query_emb).view(-1).to(model.device).float()
                 
             query_emb = F.normalize(query_emb, p=2, dim=0)
-        except Exception:
+        except (OSError, PIL.UnidentifiedImageError, RuntimeError):
             logger.error("error processing query image ")
         
             # 2. Compare it to the database
@@ -98,7 +99,7 @@ def search_and_display(query_image_names, model, db_embeddings, db_paths, images
                 ax_query.imshow(query_img)
                 ax_query.set_title("QUERY IMAGE", color='blue', fontweight='bold')
                 ax_query.axis('off')
-            except Exception:
+            except (RuntimeError, ValueError):
                 logger.error("Error during similarity search")
         # 5. Show the Retrieved Images in the remaining slots of this row
         for i, idx in enumerate(top_indices):

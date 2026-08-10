@@ -39,7 +39,7 @@ try:
     # Load CSV files into Pandas DataFrames and take a small random sample
     df1 = pd.read_csv(CSV1).sample(n=SAMPLE_SIZE, random_state=42)
     df2 = pd.read_csv(CSV2).sample(n=SAMPLE_SIZE, random_state=42)
-except Exception:
+except (OSError, pd.errors.ParserError):
     logger.error("Error loading data")
 
 # Keep track of where the data came from
@@ -61,7 +61,7 @@ for col in df.columns:
             df[col] = df[col].fillna(0)
         else:
             df[col] = df[col].fillna("unknown")
-    except Exception as e:
+    except (TypeError, ValueError) as e:
         logger.error(f"Error processing column {col}: {e}")
         continue
 
