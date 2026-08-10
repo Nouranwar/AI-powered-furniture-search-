@@ -2,7 +2,6 @@ import asyncio
 import io
 
 import PIL
-import torch
 from flask import Blueprint, jsonify, request
 from PIL import Image
 from werkzeug.utils import secure_filename
@@ -62,7 +61,7 @@ def search():
         t1 = time.time()
         logger.info("Embedding took %.3fs on device=%s", t1 - t0, device)
 
-        query_embedding = query_embedding.view(-1).tolist()
+        query_embedding = query_embedding.flatten().tolist()
         search_results = asyncio.run(qdrant_repo.search_vectors(query_embedding, top_k))
         
         results = []
@@ -96,7 +95,7 @@ def search():
                 "results": results,
             }
         )
-    except Exception as exc:
+    except (RuntimeError, ValueError) as exc:
         logger.exception("Search failed for %s", filename)
         return jsonify({"error": "Failed to process image.", "details": str(exc)}), 500
 

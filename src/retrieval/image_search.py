@@ -1,8 +1,8 @@
 import logging
 from pathlib import Path
 
-import PIL
 import matplotlib.pyplot as plt
+import PIL
 import torch
 import torch.nn.functional as F
 from PIL import Image
@@ -74,7 +74,7 @@ def search_and_display(query_image_names, model, db_embeddings, db_paths, images
 
             # 1. Embed the query image
             with torch.no_grad():
-                logging.info("Extracting embedding for query image")
+                logger.info("Extracting embedding for query image")
                 query_emb = model.get_image_embedding(query_img)
                 
             if isinstance(query_emb, torch.Tensor):
@@ -87,7 +87,7 @@ def search_and_display(query_image_names, model, db_embeddings, db_paths, images
             logger.error("error processing query image ")
         
             # 2. Compare it to the database
-            logging.info("Calculating similarities between query and database embeddings")
+            logger.info("Calculating similarities between query and database embeddings")
             try:
                 similarities = torch.matmul(db_embeddings, query_emb)
 

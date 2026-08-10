@@ -6,7 +6,7 @@ import torch
 from PIL import Image
 from transformers import AutoModel, AutoProcessor
 
-logger = logging.getLogger()
+logger = logging.getLogger(__name__)
 from .embedders import ImageEmbeddingModel
 
 curr_dir = os.path.dirname(os.path.abspath(__file__))
@@ -28,9 +28,9 @@ class SigLIPEmbedder(ImageEmbeddingModel):
             self.processor = AutoProcessor.from_pretrained(self.model_name)
             self.model = AutoModel.from_pretrained(self.model_name).to(self.device)
             self.model.eval()
-            logging.info("SigLIP loaded!")
-        except Exception as e:  # noqa: BLE001 – logs then re-raises
-            logging.exception(f"Error loading SigLIP model: {e}")
+            logger.info("SigLIP loaded!")
+        except (OSError, RuntimeError):
+            logger.exception("Error loading SigLIP model")
             raise
 
     def get_image_embedding(self, image: Image.Image) -> np.ndarray:
@@ -40,8 +40,8 @@ class SigLIPEmbedder(ImageEmbeddingModel):
                 vision_outputs = self.model.vision_model(pixel_values=inputs["pixel_values"])
                 image_features = vision_outputs.pooler_output
                 image_features = torch.nn.functional.normalize(image_features, p=2, dim=-1)
-        except Exception as e:  # noqa: BLE001 – logs then re-raises
-            logging.exception(f"Error during embedding extraction: {e}")
+        except (RuntimeError, ValueError):
+            logger.exception("Error during embedding extraction")
             raise
         return image_features.squeeze(0).detach().cpu().numpy().astype(np.float32)
 
