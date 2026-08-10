@@ -1,6 +1,6 @@
 from flask import Flask
 
-from src.routers.fur_index_pipeline import fur_index_pipeline
+from src.routes.fur_index_pipeline import fur_index_pipeline
 
 app = Flask(__name__)
 app.register_blueprint(fur_index_pipeline)
