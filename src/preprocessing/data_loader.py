@@ -1,4 +1,3 @@
-import logging
 import os
 import sys
 from pathlib import Path
@@ -39,7 +38,7 @@ try:
     # Load CSV files into Pandas DataFrames and take a small random sample
     df1 = pd.read_csv(CSV1).sample(n=SAMPLE_SIZE, random_state=42)
     df2 = pd.read_csv(CSV2).sample(n=SAMPLE_SIZE, random_state=42)
-except Exception:
+except (OSError, pd.errors.ParserError):
     logger.error("Error loading data")
 
 # Keep track of where the data came from
@@ -47,7 +46,7 @@ df1["source"] = "manzzeli"
 df2["source"] = "ro2yahome"
 
 # Combine them into one big table
-logging.info(f"Combining data from {CSV1} and {CSV2}")
+logger.info(f"Combining data from {CSV1} and {CSV2}")
 df = pd.concat([df1, df2], ignore_index=True)
 
 # Clean up column names (lowercase and remove extra spaces)
@@ -61,7 +60,7 @@ for col in df.columns:
             df[col] = df[col].fillna(0)
         else:
             df[col] = df[col].fillna("unknown")
-    except Exception as e:
+    except (TypeError, ValueError) as e:
         logger.error(f"Error processing column {col}: {e}")
         continue
 
@@ -69,7 +68,7 @@ for col in df.columns:
 # 4. Verify Image Paths
 
 # Create a new column with the full path to the image file
-logging.info(f"Verifying image paths in {IMAGES_DIR}")
+logger.info(f"Verifying image paths in {IMAGES_DIR}")
 valid_image_paths = []
 
 for image_name in df["product_image"]:

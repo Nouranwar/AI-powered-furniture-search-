@@ -2,6 +2,7 @@ import logging
 from pathlib import Path
 
 import matplotlib.pyplot as plt
+import PIL
 import torch
 import torch.nn.functional as F
 from PIL import Image
@@ -28,7 +29,7 @@ def embed_image_paths(model, image_paths):
             vector = vector.view(-1).to(model.device).float()
             embeddings_list.append(vector)
             valid_image_paths.append(img_path)
-        except Exception as exc:
+        except (OSError, PIL.UnidentifiedImageError, RuntimeError) as exc:
             logger.error("Error processing image %s: %s", img_path, exc)
 
     if not embeddings_list:
@@ -73,7 +74,7 @@ def search_and_display(query_image_names, model, db_embeddings, db_paths, images
 
             # 1. Embed the query image
             with torch.no_grad():
-                logging.info("Extracting embedding for query image")
+                logger.info("Extracting embedding for query image")
                 query_emb = model.get_image_embedding(query_img)
                 
             if isinstance(query_emb, torch.Tensor):
@@ -82,11 +83,11 @@ def search_and_display(query_image_names, model, db_embeddings, db_paths, images
                 query_emb = torch.tensor(query_emb).view(-1).to(model.device).float()
                 
             query_emb = F.normalize(query_emb, p=2, dim=0)
-        except Exception:
+        except (OSError, PIL.UnidentifiedImageError, RuntimeError):
             logger.error("error processing query image ")
         
             # 2. Compare it to the database
-            logging.info("Calculating similarities between query and database embeddings")
+            logger.info("Calculating similarities between query and database embeddings")
             try:
                 similarities = torch.matmul(db_embeddings, query_emb)
 
@@ -98,7 +99,7 @@ def search_and_display(query_image_names, model, db_embeddings, db_paths, images
                 ax_query.imshow(query_img)
                 ax_query.set_title("QUERY IMAGE", color='blue', fontweight='bold')
                 ax_query.axis('off')
-            except Exception:
+            except (RuntimeError, ValueError):
                 logger.error("Error during similarity search")
         # 5. Show the Retrieved Images in the remaining slots of this row
         for i, idx in enumerate(top_indices):
