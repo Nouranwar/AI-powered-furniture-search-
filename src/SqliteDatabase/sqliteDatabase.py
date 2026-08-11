@@ -1,6 +1,8 @@
+from sqlalchemy.exc import SQLAlchemyError
+
 from ..config.logs import logger
 from .base import furniture, session
-from sqlalchemy.exc import SQLAlchemyError
+
 
 class furnitureCRUD:
     

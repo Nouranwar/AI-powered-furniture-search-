@@ -1,11 +1,11 @@
-import asyncio
 import logging
 from pathlib import Path
 
 import torch
 from PIL import Image
 
-from ..config.api_config import BASE_DIR, IMAGES_DIR as IMAGES_BASE_DIR
+from ..config.api_config import BASE_DIR
+from ..config.api_config import IMAGES_DIR as IMAGES_BASE_DIR
 from ..config.settings import settings
 from ..database.qdrant.collection_manager import CollectionManager
 from ..database.qdrant.connection import QdrantConnection
@@ -74,7 +74,7 @@ async def run():
             logger.info("Generating embedding...")
             embedding = siglip.get_image_embedding(image)
             logger.info("Embedding generated: %s", embedding.shape)
-        except Exception as e:
+        except Exception:
             logger.exception("Embedding generation failed")
 
             skipped += 1
