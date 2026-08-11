@@ -21,7 +21,9 @@ update_and_delete_route = Blueprint("update_and_delete_route", __name__)
 
 
 # Folder where the actual product images live
-STORAGE_DIR = r"D:\Intern\furniture data\database_images"
+# Resolves to: <project_root>/data/raw/furniture data/database_images
+_PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+STORAGE_DIR = os.path.join(_PROJECT_ROOT, "data", "raw", "furniture data", "database_images")
 os.makedirs(STORAGE_DIR, exist_ok=True)
 
 ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg", "webp", "bmp","jfif"}
