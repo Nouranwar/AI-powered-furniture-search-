@@ -3,9 +3,11 @@ name: CI
 on:
   push:
     branches: [main, dev]
+    paths-ignore:
+      - 'notebooks/**
   pull_request:
     branches: [main, dev]
-  paths-ignore:
+    paths-ignore:
       - 'notebooks/**'
 
 jobs:
