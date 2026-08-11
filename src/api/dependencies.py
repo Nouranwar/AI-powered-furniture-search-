@@ -15,7 +15,7 @@ try:
     logger.info("Loading SigLIP model on device: %s", device)
     model.load_model()
     logger.info("SigLIP model loaded successfully.")
-except Exception as exc:
+except (OSError, RuntimeError) as exc:
     logger.exception("Startup initialization failed: %s", exc)
 
 # SQLite CRUD
@@ -23,7 +23,7 @@ try:
     logger.info("Creating furnitureCRUD instance")
     crud = furnitureCRUD()
     logger.info("furnitureCRUD instance created successfully")
-except Exception as e:
+except (OSError, ValueError) as e:
     logger.error("Error occurred while creating furnitureCRUD instance: %s", e)
 
 # Qdrant
@@ -33,5 +33,5 @@ try:
     COLLECTION_NAME = "furniture-test"
     qdrant_repo = QdrantRepo(qdrant_client, collection_name=COLLECTION_NAME)
     logger.info("Qdrant connection and repo initialized successfully.")
-except Exception as e:
+except (OSError, ValueError) as e:
     logger.exception("Failed to initialize database connections: %s", e)

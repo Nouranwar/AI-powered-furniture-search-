@@ -1,6 +1,6 @@
 from ..config.logs import logger
 from .base import furniture, session
-
+from sqlalchemy.exc import SQLAlchemyError
 
 class furnitureCRUD:
     
@@ -68,42 +68,26 @@ class furnitureCRUD:
         try:
             logger.info("Retrieve unprocessed furniture.")
 
-            return (
-                session.query(furniture)
-                .filter_by(processed=False)
-                .all()
-            )
+            return session.query(furniture).filter_by(processed=False).all()
 
-        except Exception as e:
-            logger.error(
-                "Error occurred while retrieving unprocessed furniture: %s",
-                e
-            )
-            return []
+        except SQLAlchemyError:
+            logger.exception("Error occurred while retrieving unprocessed furniture")
+            raise
+            
 
     def mark_as_processed(self, furniture_id):
         return self.update_processed_status(furniture_id, True)
 
     def update_processed_status(self, furniture_id, status):
         try:
-            logger.info(
-                "Updating processed status for id %s",
-                furniture_id
-            )
-
+            logger.info("Updating processed status for id %s", furniture_id)
             product = self.get_furniture_by_id(furniture_id)
-
             if product:
                 product.processed = status
                 session.commit()
                 return True
-
             return False
-
-        except Exception as e:
-            logger.error(
-                "Error updating processed status: %s",
-                e
-            )
+        except SQLAlchemyError:
+            logger.exception("Error updating processed status for id %s", furniture_id)
             session.rollback()
-            return False
+            raise

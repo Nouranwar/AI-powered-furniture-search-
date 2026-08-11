@@ -1,7 +1,7 @@
 import asyncio
 import io
 
-import torch
+import PIL
 from flask import Blueprint, jsonify, request
 from PIL import Image
 from werkzeug.utils import secure_filename
@@ -19,7 +19,7 @@ def load_uploaded_image(file_storage):
     try:
         image = Image.open(io.BytesIO(file_storage.read())).convert("RGB")
         return filename, image
-    except Exception:
+    except (PIL.UnidentifiedImageError, OSError):
         logger.error("Failed to load image %s", filename)
         return None, None
 
@@ -43,7 +43,7 @@ def search():
     try:
         raw = request.form.get("top_k") or request.args.get("top_k") or config.DEFAULT_TOP_K
         top_k = int(raw)
-    except Exception:
+    except ValueError:
         return jsonify({"error": "top_k must be an integer"}), 400
 
     file = request.files.get("image")
@@ -61,15 +61,11 @@ def search():
         t1 = time.time()
         logger.info("Embedding took %.3fs on device=%s", t1 - t0, device)
 
-        if isinstance(query_embedding, torch.Tensor):
-            query_embedding = query_embedding.view(-1).tolist()
-        elif hasattr(query_embedding, "tolist"):
-            query_embedding = query_embedding.tolist()
-
+        query_embedding = query_embedding.flatten().tolist()
         search_results = asyncio.run(qdrant_repo.search_vectors(query_embedding, top_k))
         
         results = []
-        for i, point in enumerate(search_results, start=1):
+        for i, point in enumerate(search_results, start=0):
             furniture_id = point.payload.get("external_id")
             if not furniture_id:
                 continue
@@ -99,7 +95,7 @@ def search():
                 "results": results,
             }
         )
-    except Exception as exc:
+    except (RuntimeError, ValueError) as exc:
         logger.exception("Search failed for %s", filename)
         return jsonify({"error": "Failed to process image.", "details": str(exc)}), 500
 

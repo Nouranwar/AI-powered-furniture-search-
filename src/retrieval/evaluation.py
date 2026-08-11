@@ -1,6 +1,7 @@
 import logging
 import os
 
+import PIL
 import torch
 import torch.nn.functional as F
 from PIL import Image
@@ -39,7 +40,7 @@ def evaluate_recall_at_k(model, df, image_col="image_path", label_col="category"
                 vector = vector.view(-1).to(model.device).float()
             else:
                 vector = torch.tensor(vector).view(-1).to(model.device).float()
-        except Exception as e:
+        except (OSError, PIL.UnidentifiedImageError, RuntimeError) as e:
             logger.error(f"Error processing image {img_path}: {e}")
             continue
         embeddings_list.append(vector)
@@ -72,7 +73,7 @@ def evaluate_recall_at_k(model, df, image_col="image_path", label_col="category"
             for k in k_vals:
                 if true_label in retrieved_labels[:k]:
                     recalls[k] += 1
-        except Exception:
+        except (RuntimeError, IndexError):
             logger.error(f"Error calculating recall for {i} image")
             continue
     # Print the final results
