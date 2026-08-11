@@ -6,12 +6,12 @@ from src.routes.fur_index_pipeline import fur_index_pipeline_route
 from src.routes.ingestion_and_migration import ingestion_route, ingestion_route_bulk
 from src.routes.search_api import search_route
 from src.routes.update_route import update_and_delete_route
-from src.api.initialize_dep import inject_dependencies
+from src.api.dependencies import initialize_dependencies
 
 
 
 app = Flask(__name__)
-inject_dependencies()
+initialize_dependencies()
 app.config["MAX_CONTENT_LENGTH"] = config.MAX_CONTENT_LENGTH
 
 
