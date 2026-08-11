@@ -5,19 +5,19 @@ from pathlib import Path
 import torch
 from PIL import Image
 
-from src.config.api_config import BASE_DIR, IMAGES_DIR as IMAGES_BASE_DIR
-from src.config.settings import settings
-from src.database.qdrant.collection_manager import CollectionManager
-from src.database.qdrant.connection import QdrantConnection
-from src.database.qdrant.qdrant_repo import QdrantRepo
-from src.models.siglip import SigLIPEmbedder
-from src.SqliteDatabase.sqliteDatabase import furnitureCRUD
+from ..config.api_config import BASE_DIR, IMAGES_DIR as IMAGES_BASE_DIR
+from ..config.settings import settings
+from ..database.qdrant.collection_manager import CollectionManager
+from ..database.qdrant.connection import QdrantConnection
+from ..database.qdrant.qdrant_repo import QdrantRepo
+from ..models.siglip import SigLIPEmbedder
+from ..SqliteDatabase.sqliteDatabase import furnitureCRUD
 
 logger = logging.getLogger(__name__)
 
 COLLECTION_NAME = "furniture-vector-db"
 SIGLIP_VECTOR_SIZE = 768
-
+DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 
 def resolve_image_path(product_image: str) -> Path | None:
 
