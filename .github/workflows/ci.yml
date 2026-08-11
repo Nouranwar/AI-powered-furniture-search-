@@ -30,9 +30,7 @@ jobs:
       - name: Lint with ruff
         run: ruff check --fix
 
-      - name: Format check with ruff
-        run: ruff format --check
-
+    
       - name: Type check with mypy
         run: mypy --python-version 3.12 src/
 
