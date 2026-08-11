@@ -165,7 +165,7 @@ def update_item_image(item_id):
             "item": item_to_dict(updated_item),
         })
 
-    except Exception as e:  # noqa: BLE001
+    except Exception as e:
         return jsonify({"error": str(e)}), 500
 
     
@@ -180,7 +180,7 @@ def delete_item(item_id):
     # Delete the vector from Qdrant
     try:
         asyncio.run(vector_repo.delete_vector(str(item_id)))
-    except Exception as e:  # noqa: BLE001
+    except Exception as e:
         return jsonify({"error": f"Failed to delete vector: {e!s}"}), 500
 
     # Delete the item from SQLite

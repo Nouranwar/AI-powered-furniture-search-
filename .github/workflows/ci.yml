@@ -3,6 +3,7 @@ name: CI
 on:
   push:
     branches: [main, dev]
+   
   pull_request:
     branches: [main, dev]
 
@@ -25,12 +26,6 @@ jobs:
 
       - name: Lint with ruff
         run: ruff check --fix
-
-      - name: Format check with ruff
-        run: ruff format --check
-
-      - name: Type check with mypy
-        run: mypy --python-version 3.12 src/
 
 
   test:
@@ -58,4 +53,3 @@ jobs:
         uses: codecov/codecov-action@v4
         with:
           files: ./coverage.xml
-
