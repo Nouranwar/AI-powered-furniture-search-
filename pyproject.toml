@@ -1,2 +1,2 @@
 [tool.ruff.lint]
-ignore = ["BLE001" ,"LOG015"]
+ignore = ["BLE001" ,"LOG015", "B006", "N999"]

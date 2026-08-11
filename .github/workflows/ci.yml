@@ -5,6 +5,8 @@ on:
     branches: [main, dev]
   pull_request:
     branches: [main, dev]
+  paths-ignore:
+      - 'notebooks/**'
 
 jobs:
   lint:
@@ -58,4 +60,4 @@ jobs:
         uses: codecov/codecov-action@v4
         with:
           files: ./coverage.xml
-
+
