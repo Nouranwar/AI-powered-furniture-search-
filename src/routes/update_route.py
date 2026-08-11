@@ -8,7 +8,7 @@ sys.path.insert(0, BASE_DIR)
 
 from dotenv import load_dotenv
 from flask import Blueprint, jsonify, request
-from PIL import Image
+from PIL import Image, UnidentifiedImageError
 
 from src.api.dependencies import crud
 from src.api.dependencies import model as embedder
@@ -122,7 +122,7 @@ def update_item_image(item_id):
 
     try:
         image = Image.open(io.BytesIO(image_bytes)).convert("RGB")
-    except Exception:
+    except (UnidentifiedImageError, OSError):
         return jsonify({"error": "Invalid image file"}), 400
 
     # Check if the item exists
@@ -165,7 +165,7 @@ def update_item_image(item_id):
             "item": item_to_dict(updated_item),
         })
 
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001
         return jsonify({"error": str(e)}), 500
 
     
@@ -177,17 +177,15 @@ def delete_item(item_id):
     if item is None:
         return jsonify({"error": "Item not found"}), 404
 
-    image_filename = item.product_image
-
     # Delete the vector from Qdrant
     try:
         asyncio.run(vector_repo.delete_vector(str(item_id)))
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001
         return jsonify({"error": f"Failed to delete vector: {e!s}"}), 500
 
     # Delete the item from SQLite
     if not crud.delete_furniture(item_id):
-        return jsonify({"error": "Failed to delete item"}), 500
+        return jsonify({"error": "Failed to delete item from the database"}), 500
 
     response = {"message": "Item deleted successfully"}
 
