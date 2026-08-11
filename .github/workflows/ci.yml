@@ -4,7 +4,7 @@ on:
   push:
     branches: [main, dev]
     paths-ignore:
-      - 'notebooks/**
+      - 'notebooks/**'
   pull_request:
     branches: [main, dev]
     paths-ignore:
