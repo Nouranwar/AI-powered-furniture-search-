@@ -19,7 +19,7 @@ main_dir = os.path.dirname(src_dir)
 
 
 log_file = os.path.join(main_dir, "logs", "log.log")
-logging.basicConfig(level=logging.INFO , format='%(asctime)s - %(levelname)s - %(message)s')
+logger.basicConfig(level=logging.INFO , format='%(asctime)s - %(levelname)s - %(message)s')
 handler = logging.FileHandler(log_file)
 logger.addHandler(handler)
 
