@@ -2,4 +2,8 @@
 extend-exclude = ["notebooks"]
 
 [tool.ruff.lint]
-ignore = ["BLE001", "LOG015", "B006", "N999"]
+ignore = ["BLE001", "LOG015", "B006", "N999", "B026"]
+
+[[tool.mypy.overrides]]
+module = "torchvision.*"
+ignore_missing_imports = true
