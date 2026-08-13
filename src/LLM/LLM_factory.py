@@ -4,7 +4,7 @@ from src.LLM.LLM_providers.ollama_provider import OllamaProvider
 
 class LLMFactory:
     # decides which provider class to initiate, only  import LLMFactory + BaseLLMProvider
-    _provider_names = {"ollama", "gemini", "groq"}
+    _provider_names = {"ollama", "gemini", "groq"}  # noqa: RUF012
 
     @classmethod
     def create(cls, provider_name: str, **kwargs) -> BaseLLMProvider:

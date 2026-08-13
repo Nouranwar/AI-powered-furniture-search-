@@ -28,15 +28,9 @@ class SigLIPEmbedder(ImageEmbeddingModel):
             self.processor = AutoProcessor.from_pretrained(self.model_name)
             self.model = AutoModel.from_pretrained(self.model_name).to(self.device)
             self.model.eval()
-<<<<<<< HEAD
-            logging.info("SigLIP loaded!")
-        except Exception as e:
-            logging.exception(f"Error loading SigLIP model: {e}")
-=======
             logger.info("SigLIP loaded!")
-        except (OSError, RuntimeError):
-            logger.exception("Error loading SigLIP model")
->>>>>>> 25dfeb090769ef4cf49d250d3bd28101a1221874
+        except Exception as e:
+            logger.exception(f"Error loading SigLIP model: {e}")
             raise
 
     def get_image_embedding(self, image: Image.Image) -> np.ndarray:
@@ -46,13 +40,8 @@ class SigLIPEmbedder(ImageEmbeddingModel):
                 vision_outputs = self.model.vision_model(pixel_values=inputs["pixel_values"])
                 image_features = vision_outputs.pooler_output
                 image_features = torch.nn.functional.normalize(image_features, p=2, dim=-1)
-<<<<<<< HEAD
         except Exception as e:
-            logging.exception(f"Error during embedding extraction: {e}")
-=======
-        except (RuntimeError, ValueError):
-            logger.exception("Error during embedding extraction")
->>>>>>> 25dfeb090769ef4cf49d250d3bd28101a1221874
+            logger.exception(f"Error during embedding extraction: {e}")
             raise
         return image_features.squeeze(0).detach().cpu().numpy().astype(np.float32)
 
