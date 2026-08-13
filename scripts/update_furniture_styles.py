@@ -16,14 +16,14 @@ IMAGE_DIR = BASE_DIR / "data" / "raw" / "furniture data" / "database_images"
 
 # Standard furniture style labels for zero-shot classification
 STYLES = [
-    "Modern furniture",
-    "Classic furniture",
-    "Industrial furniture",
-    "Scandinavian furniture",
-    "Boho furniture",
-    "Minimalist furniture",
-    "Rustic furniture",
-    "Vintage furniture",
+    "Modern",
+    "Classic",
+    "Industrial",
+    "Scandinavian",
+    "Bohemian",
+    "Minimalist",
+    "Rustic",
+    "Vintage",
 ]
 
 
@@ -83,7 +83,9 @@ def main():
     for idx, (item, results) in enumerate(zip(valid_rows, classifier(dataset, candidate_labels=candidate_labels, batch_size=64)), 1):
         try:
             best = results[0]
-            new_style = best["label"].replace(" furniture", "")
+            # Find the exact style name by matching the prompt index to the STYLES array
+            idx = candidate_labels.index(best["label"])
+            new_style = STYLES[idx]
             confidence = best["score"]
 
             crud.update_furniture(item.id, style=new_style)
