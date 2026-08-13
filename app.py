@@ -1,17 +1,15 @@
 from flask import Flask
 
+from src.api.initialize_dep import inject_dependencies
 from src.config import api_config as config
-from src.config.logs import logger
 from src.routes.fur_index_pipeline import fur_index_pipeline_route
-from src.routes.ingestion_and_migration import ingestion_route
-from src.routes.ingestion_and_migration import ingestion_route_bulk
-from src.routes.update_route import update_and_delete_route
+from src.routes.ingestion_and_migration import ingestion_route, ingestion_route_bulk
 from src.routes.search_api import search_route
-
-logger.info("Search API initialized successfully with SQLite and Qdrant.")
-logger.info("Building in-memory database from %s", config.CLEANED_CSV)
+from src.routes.update_route import update_and_delete_route
+from src.api.dependencies import initialize_dependencies
 
 app = Flask(__name__)
+initialize_dependencies()
 app.config["MAX_CONTENT_LENGTH"] = config.MAX_CONTENT_LENGTH
 
 

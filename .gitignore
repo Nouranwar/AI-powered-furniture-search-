@@ -47,3 +47,7 @@ outputs/*
 app.log
 
 data/*
+src/api/fur_index_pipeline_api.py
+tests/tests_alaa/
+data/database/furniture.db
+data/database/furniture.db
