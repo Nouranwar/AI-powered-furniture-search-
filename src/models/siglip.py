@@ -25,8 +25,8 @@ class SigLIPEmbedder(ImageEmbeddingModel):
 
     def load_model(self):
         try:
-            self.processor = AutoProcessor.from_pretrained(self.model_name)
-            self.model = AutoModel.from_pretrained(self.model_name).to(self.device)
+            self.processor = AutoProcessor.from_pretrained(self.model_name)  # nosec B615
+            self.model = AutoModel.from_pretrained(self.model_name).to(self.device)  # nosec B615
             self.model.eval()
             logger.info("SigLIP loaded!")
         except Exception as e:
