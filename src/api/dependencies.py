@@ -17,7 +17,6 @@ try:
     logger.info("SigLIP model loaded successfully.")
 except (OSError, RuntimeError) as exc:
     logger.exception("Startup initialization failed: %s", exc)
->>>>>>> da5cb66726c44f5856c14e4378c8573de1d51c29
 
 
 model = None

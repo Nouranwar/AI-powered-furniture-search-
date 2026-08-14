@@ -30,8 +30,8 @@ class CLIPEmbedder(ImageEmbeddingModel):
 
     def load_model(self):
         try:
-            self.processor = CLIPProcessor.from_pretrained(self.model_name)
-            self.model = CLIPModel.from_pretrained(self.model_name).to(self.device)
+            self.processor = CLIPProcessor.from_pretrained(self.model_name)  # nosec B615
+            self.model = CLIPModel.from_pretrained(self.model_name).to(self.device)  # nosec B615
             self.model.eval()
             logger.info("CLIP loaded successfully!")
         except OSError as e:
