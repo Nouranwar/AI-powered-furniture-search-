@@ -214,7 +214,7 @@ def update_item_image(item_id):
             "item": item_to_dict(updated_item),
         })
 
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         return jsonify({
             "error": str(exc)
         })
@@ -244,7 +244,7 @@ def delete_item(item_id):
             )
         )
 
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         return jsonify({
             "error": (
                 "Failed to delete vector: "

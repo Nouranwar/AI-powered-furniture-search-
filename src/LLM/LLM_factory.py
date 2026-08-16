@@ -1,8 +1,7 @@
-from typing import Optional
 from src.LLM.base_class import BaseLLMProvider
-from src.LLM.LLM_providers.ollama_provider import OllamaProvider
 from src.LLM.LLM_providers.gemini_provider import GeminiProvider
 from src.LLM.LLM_providers.groq_provider import GroqProvider
+from src.LLM.LLM_providers.ollama_provider import OllamaProvider
 
 
 class LLMFactory:

@@ -29,7 +29,7 @@ class SigLIPEmbedder(ImageEmbeddingModel):
             self.model = AutoModel.from_pretrained(self.model_name).to(self.device)  # nosec B615
             self.model.eval()
             logger.info("SigLIP loaded!")
-        except Exception as e:
+        except Exception:
             logger.exception("Error loading SigLIP model")
             raise
 
@@ -40,7 +40,7 @@ class SigLIPEmbedder(ImageEmbeddingModel):
                 vision_outputs = self.model.vision_model(pixel_values=inputs["pixel_values"])
                 image_features = vision_outputs.pooler_output
                 image_features = torch.nn.functional.normalize(image_features, p=2, dim=-1)
-        except Exception as e:
+        except Exception:
             logger.exception("Error during embedding extraction")
             raise
         return image_features.squeeze(0).detach().cpu().numpy().astype(np.float32)

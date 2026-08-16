@@ -1,7 +1,5 @@
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
-from typing import Optional
-
 from src.config.logs import logger
 
 MAX_PROMPT_LENGTH = 500 
@@ -13,12 +11,12 @@ class LLMResponse:
     content: str
     model: str
     provider: str
-    raw: Optional[dict] = None
+    raw: dict | None = None
 
 
 class BaseLLMProvider(ABC):
     # interface for LLM providers, all providers must implement the methods defined in this class
-    def __init__(self, model_name: str, api_key: Optional[str] = None,
+    def __init__(self, model_name: str, api_key: str | None = None,
                  timeout: int = 120, **kwargs):
         self.model_name = model_name
         self.api_key = api_key
@@ -31,13 +29,13 @@ class BaseLLMProvider(ABC):
         raise NotImplementedError
 
     @abstractmethod
-    def generate(self, prompt: str, system_prompt: Optional[str] = None,
+    def generate(self, prompt: str, system_prompt: str | None = None,
                  temperature: float = 0.2, max_tokens: int = 512) -> LLMResponse:
         # send the prompt, return a normalized LLMResponse
         raise NotImplementedError
 
 
-    def generate_safe(self, prompt: str, **kwargs) -> Optional[LLMResponse]:
+    def generate_safe(self, prompt: str, **kwargs) -> LLMResponse | None:
         # shared validation + error handling, so every provider gets the same failure behavior
         try:
             self._validate_prompt(prompt)

@@ -1,8 +1,9 @@
 import sys
 from pathlib import Path
+
 from PIL import Image
-from transformers import pipeline
 from torch.utils.data import Dataset
+from transformers import pipeline
 
 # Add project root to path so we can import from src
 BASE_DIR = Path(__file__).resolve().parent.parent
