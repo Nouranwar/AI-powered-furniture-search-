@@ -1,6 +1,5 @@
 from flask import Flask
 
-from src.api.initialize_dep import inject_dependencies
 from src.config import api_config as config
 from src.routes.fur_index_pipeline import fur_index_pipeline_route
 from src.routes.ingestion_and_migration import ingestion_route, ingestion_route_bulk

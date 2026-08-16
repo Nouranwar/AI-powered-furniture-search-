@@ -1,6 +1,9 @@
 from typing import Optional
 from src.LLM.base_class import BaseLLMProvider
 from src.LLM.LLM_providers.ollama_provider import OllamaProvider
+from src.LLM.LLM_providers.gemini_provider import GeminiProvider
+from src.LLM.LLM_providers.groq_provider import GroqProvider
+
 
 class LLMFactory:
     # decides which provider class to initiate, only  import LLMFactory + BaseLLMProvider
@@ -20,11 +23,10 @@ class LLMFactory:
             return OllamaProvider(**kwargs)
 
         if provider_name == "gemini":
-            from src.LLM.LLM_providers.gemini_provider import GeminiProvider
+            
             return GeminiProvider(**kwargs)
 
         if provider_name == "groq":
-            from src.LLM.LLM_providers.groq_provider import GroqProvider
             return GroqProvider(**kwargs)
 
         raise AssertionError("unreachable")
