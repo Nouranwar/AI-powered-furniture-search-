@@ -38,5 +38,5 @@ class GeminiProvider(BaseLLMProvider):
             contents=prompt,
             config=genai.types.EmbedContentConfig(output_dimensionality=768)
         )
-        return response.embeddings[0].vector
+        return response.embeddings[0].values
     
