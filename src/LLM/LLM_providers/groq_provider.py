@@ -1,4 +1,3 @@
-from typing import Optional
 
 from groq import Groq
 
@@ -9,7 +8,7 @@ class GroqProvider(BaseLLMProvider):
     def __init__(
         self,
         model_name: str = "llama-3.1-8b-instant",
-        api_key: Optional[str] = None,
+        api_key: str | None = None,
         timeout: int = 120,
         **kwargs
     ):
@@ -29,13 +28,13 @@ class GroqProvider(BaseLLMProvider):
         try:
             self.client.models.list()
             return True
-        except Exception: # noqa: BLE001
+        except Exception:
             return False
 
     def generate(
         self,
         prompt: str,
-        system_prompt: Optional[str] = None,
+        system_prompt: str | None = None,
         temperature: float = 0.2,
         max_tokens: int = 512
     ) -> LLMResponse:

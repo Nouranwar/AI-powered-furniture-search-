@@ -1,6 +1,8 @@
 from google import genai
+
 from src.config.logs import logger
-from src.LLM.base_class import BaseLLMProvider, LLMResponse
+from src.LLM.base_class import BaseLLMProvider, LLMResponse , EmbeddingResponse
+
 
 class GeminiProvider(BaseLLMProvider):
     def __init__(self, model_name: str = "gemini-embedding-2", api_key: str | None = None, **kwargs):
@@ -8,12 +10,12 @@ class GeminiProvider(BaseLLMProvider):
         self.api_key = api_key
         self.client = genai.Client(api_key=self.api_key)
 
-    def generate(self, prompt: str) -> LLMResponse:
+    def embed(self, prompt: str) -> EmbeddingResponse:
         try:
 
             embedding_vector = self._embed_content(prompt)
-            return LLMResponse(
-                content="",
+            return EmbeddingResponse(
+                embedding=embedding_vector,
                 model=self.model_name,
                 provider="gemini",
                 raw={
@@ -39,4 +41,29 @@ class GeminiProvider(BaseLLMProvider):
             config=genai.types.EmbedContentConfig(output_dimensionality=768)
         )
         return response.embeddings[0].values
-    
+    def generateText(self, prompt: str) -> LLMResponse:
+        try:
+            response = self.client.models.generate_content(
+                model="gemini-3.6-flash",
+                contents=prompt,
+            )
+
+            return LLMResponse(
+                content=response.text,
+                model="gemini-3.6-flash",
+                provider="gemini",
+                raw={
+                    "text": response.text,
+                }
+            )
+
+        except Exception:
+            logger.error(
+                "Gemini request failed (model=%s)",
+                self.model_name,
+                exc_info=True
+            )
+            raise
+
+
+

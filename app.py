@@ -1,4 +1,5 @@
 from flask import Flask
+
 from src.api.dependencies import initialize_dependencies
 from src.config import api_config as config
 from src.routes.fur_index_pipeline import fur_index_pipeline_route

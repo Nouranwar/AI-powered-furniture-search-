@@ -9,7 +9,7 @@ class OllamaProvider(BaseLLMProvider):
         super().__init__(model_name=model_name, **kwargs)
         self.host = host.rstrip("/")
 
-    def generate(self, prompt: str, system_prompt=None, temperature: float = 0.2, max_tokens: int = 512) -> LLMResponse:
+    def generateText(self, prompt: str, system_prompt=None, temperature: float = 0.2, max_tokens: int = 512) -> LLMResponse:
         payload = {
             "model": self.model_name,
             "prompt": prompt,
