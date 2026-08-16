@@ -50,4 +50,8 @@ SQLAlchemy==2.0.51
 typing_extensions==4.16.0
 tzdata==2025.2
 Werkzeug==3.1.8
+<<<<<<< HEAD
 genai==2.1.0
+=======
+cohere==7.0.8
+>>>>>>> b00bcf87c10b2e9b050cec7b3288be5de314c797

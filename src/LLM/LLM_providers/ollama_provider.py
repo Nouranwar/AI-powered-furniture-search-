@@ -31,6 +31,10 @@ class OllamaProvider(BaseLLMProvider):
 
     def generate(self, prompt: str, system_prompt: str = "", temperature: float = 0.2, max_tokens: int = 512) -> LLMResponse:
 
+<<<<<<< HEAD
+=======
+    def generateText(self, prompt: str, system_prompt=None, temperature: float = 0.2, max_tokens: int = 512) -> LLMResponse:
+>>>>>>> b00bcf87c10b2e9b050cec7b3288be5de314c797
         payload = {
             "model": self.model_name,
             "prompt": prompt,

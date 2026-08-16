@@ -1,5 +1,6 @@
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
+
 from src.config.logs import logger
 
 MAX_PROMPT_LENGTH = 500 
@@ -9,6 +10,13 @@ MAX_PROMPT_LENGTH = 500
 class LLMResponse:
     # normalizing the response from different LLM providers into a consistent format
     content: str
+    model: str
+    provider: str
+    raw: dict | None = None
+
+@dataclass
+class EmbeddingResponse:
+    embedding: list[float]
     model: str
     provider: str
     raw: dict | None = None
@@ -29,9 +37,12 @@ class BaseLLMProvider(ABC):
         raise NotImplementedError
 
     @abstractmethod
-    def generate(self, prompt: str, system_prompt: str | None = None,
+    def generateText(self, prompt: str, system_prompt: str | None = None,
                  temperature: float = 0.2, max_tokens: int = 512) -> LLMResponse:
         # send the prompt, return a normalized LLMResponse
+        raise NotImplementedError
+    @abstractmethod
+    def embed(self, text: str) -> EmbeddingResponse:
         raise NotImplementedError
 
 
