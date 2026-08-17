@@ -34,17 +34,25 @@ class BaseLLMProvider(ABC):
     # health check 
     @abstractmethod
     def is_available(self) -> bool:
-        raise NotImplementedError
+        pass
 
     # send the prompt, return a normalized LLMResponse
     @abstractmethod
     def generateText(self, prompt: str, system_prompt: str | None = None,
                  temperature: float = 0.2, max_tokens: int = 512) -> LLMResponse:
-        raise NotImplementedError
+        pass
     
     @abstractmethod
     def embed(self, text: str) -> EmbeddingResponse:
-        raise NotImplementedError
+        pass
+
+# prompt validation
+    @staticmethod
+    def _validate_prompt(prompt: str) -> None:
+        if not prompt or not prompt.strip():
+            raise ValueError("Prompt cannot be empty")
+        if len(prompt) > MAX_PROMPT_LENGTH:
+            raise ValueError(f"Prompt exceeds {MAX_PROMPT_LENGTH} characters")
 
 
     # shared validation & error handling
@@ -55,18 +63,12 @@ class BaseLLMProvider(ABC):
         except Exception:
             logger.exception("[%s] generateText() failed", self.__class__.__name__)
             return None
-    def embed_safe(self, text: str, **kwargs) -> EmbeddingResponse | None:
+    def embed_safe(self, embed: str, **kwargs) -> EmbeddingResponse | None:
         try:
-            self._validate_prompt(text)
-            return self.embed(text, **kwargs)
+            self._validate_prompt(embed)
+            return self.embed(embed, **kwargs)
         except Exception:
             logger.exception("[%s] embed() failed", self.__class__.__name__)
             return None
 
-    # prompt validation
-    @staticmethod
-    def _validate_prompt(prompt: str) -> None:
-        if not prompt or not prompt.strip():
-            raise ValueError("Prompt cannot be empty")
-        if len(prompt) > MAX_PROMPT_LENGTH:
-            raise ValueError(f"Prompt exceeds {MAX_PROMPT_LENGTH} characters")
+    

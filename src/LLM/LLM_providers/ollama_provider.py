@@ -36,7 +36,6 @@ class OllamaProvider(BaseLLMProvider):
 
         try:
             response = requests.post(f"{self.host}/api/generate", json=payload, headers=self.headers(), timeout=self.timeout)
-
             response.raise_for_status()
 
         except requests.RequestException:

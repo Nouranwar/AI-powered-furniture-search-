@@ -15,7 +15,7 @@ class LLMFactory:
         if provider_name not in cls._provider_names:
             raise ValueError(
                 f"undefined  LLM provider '{provider_name}'. "
-                f"available: {sorted(cls._provider_names)}"
+                f"available: {cls._provider_names}"
             )
 
         if provider_name == "ollama":
