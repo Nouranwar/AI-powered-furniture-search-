@@ -24,8 +24,9 @@ class EmbeddingResponse:
 
 class BaseLLMProvider(ABC):
     # interface for LLM providers, all providers must implement the methods defined in this class
-    def __init__(self, model_name: str, api_key: str | None = None,
+    def __init__(self, embed_model_name: str,model_name: str, api_key: str | None = None,
                  timeout: int = 120, **kwargs):
+        self.embed_model_name = embed_model_name
         self.model_name = model_name
         self.api_key = api_key
         self.timeout = timeout
