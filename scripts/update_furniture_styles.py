@@ -32,7 +32,7 @@ def main():
     classifier = pipeline(
         "zero-shot-image-classification",
         model="google/siglip-so400m-patch14-384",
-        device=0,  # 0 indicates the first CUDA GPU
+        device=0,  
     )
     logger.info("Model loaded.\n")
 

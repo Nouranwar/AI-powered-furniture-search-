@@ -47,7 +47,7 @@ class FurnitureBM25Retriever:
         pipeline_result = self.nlp.process_query(query)
 
         if not pipeline_result["is_relevant"]:
-            logger.warning(f"Query deemed IRRELEVANT. No results returned")
+            logger.warning(f"Query is IRRELEVANT. No results returned")
             return []
 
         cleaned_query = pipeline_result["processed_text"]
@@ -61,7 +61,7 @@ class FurnitureBM25Retriever:
             if score > 0:
                 valid_results.append((record, score))
                 
-        valid_results.sort(key=lambda x: x[1])
+        valid_results.sort(key=lambda x: x[1], reverse=True)
         scored = valid_results[:top_k]
 
         results = []
