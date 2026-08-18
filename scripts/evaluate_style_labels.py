@@ -1,12 +1,14 @@
 import base64
+import io
 import json
 import random
 import sys
 from pathlib import Path
-from PIL import Image
-import io
-from langchain_ollama import ChatOllama
+
 from langchain_core.messages import HumanMessage
+from langchain_ollama import ChatOllama
+from PIL import Image
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 sys.path.append(str(BASE_DIR))
 from src.config.logs import logger

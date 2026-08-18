@@ -1,13 +1,12 @@
-from typing import Optional
-from src.LLM.base_class import BaseLLMProvider
-from src.LLM.LLM_providers.ollama_provider import OllamaProvider
-from src.LLM.LLM_providers.gemini_provider import GeminiProvider
-from src.LLM.LLM_providers.groq_provider import GroqProvider
+from .base_class import BaseLLMProvider
+from .LLM_providers.gemini_provider import GeminiProvider
+from .LLM_providers.ollama_provider import OllamaProvider
+from .LLM_providers.cohere_provider import CohereProvider
 
 
 class LLMFactory:
-    # decides which provider class to initiate, only  import LLMFactory + BaseLLMProvider
-    _provider_names = {"ollama", "gemini", "groq"}  # noqa: RUF012
+    # decides which provider class to initiate
+    _provider_names = {"ollama", "gemini", "cohere"}  # noqa: RUF012
 
     @classmethod
     def create(cls, provider_name: str, **kwargs) -> BaseLLMProvider:
@@ -15,18 +14,17 @@ class LLMFactory:
 
         if provider_name not in cls._provider_names:
             raise ValueError(
-                f"Unknown LLM provider '{provider_name}'. "
-                f"Available: {sorted(cls._provider_names)}"
+                f"undefined  LLM provider '{provider_name}'. "
+                f"available: {cls._provider_names}"
             )
 
         if provider_name == "ollama":
             return OllamaProvider(**kwargs)
 
         if provider_name == "gemini":
-            
             return GeminiProvider(**kwargs)
 
-        if provider_name == "groq":
-            return GroqProvider(**kwargs)
+        if provider_name == "cohere":
+            return CohereProvider(**kwargs)
 
         raise AssertionError("unreachable")

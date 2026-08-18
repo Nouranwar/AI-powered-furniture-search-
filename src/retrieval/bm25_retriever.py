@@ -1,9 +1,8 @@
-from typing import List, Optional
 from rank_bm25 import BM25Okapi
 
 from src.config.logs import logger
-from src.SqliteDatabase.sqliteDatabase import furnitureCRUD
 from src.preprocessing.nlp_pipeline import FurnitureNLPPipeline
+from src.SqliteDatabase.sqliteDatabase import furnitureCRUD
 
 
 class FurnitureBM25Retriever:
@@ -47,7 +46,11 @@ class FurnitureBM25Retriever:
         pipeline_result = self.nlp.process_query(query)
 
         if not pipeline_result["is_relevant"]:
+<<<<<<< HEAD
             logger.warning(f"Query is IRRELEVANT. No results returned")
+=======
+            logger.warning("Query deemed IRRELEVANT. No results returned")
+>>>>>>> ef1daa91ab775a1fa4e02b4bacfdf676b89c92fa
             return []
 
         cleaned_query = pipeline_result["processed_text"]
