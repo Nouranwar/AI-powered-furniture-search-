@@ -1,8 +1,7 @@
 from rank_bm25 import BM25Okapi
-
 from src.config.logs import logger
-from src.preprocessing.nlp_pipeline import FurnitureNLPPipeline
 from src.SqliteDatabase.sqliteDatabase import furnitureCRUD
+from src.preprocessing.nlp_pipeline import FurnitureNLPPipeline
 
 
 class FurnitureBM25Retriever:
@@ -46,7 +45,7 @@ class FurnitureBM25Retriever:
         pipeline_result = self.nlp.process_query(query)
 
         if not pipeline_result["is_relevant"]:
-            logger.warning("Query deemed IRRELEVANT. No results returned")
+            logger.warning(f"Query is IRRELEVANT. No results returned")
             return []
 
         cleaned_query = pipeline_result["processed_text"]
@@ -79,16 +78,3 @@ class FurnitureBM25Retriever:
         logger.info(f"BM25 returned {len(results)} results for query: '{query}'")
         return results
 
-if __name__ == "__main__":
-
-    print("Initializing Retriever")
-    retriever = FurnitureBM25Retriever()
-    
-    test_query = input("Enter your query: ")
-    results = retriever.search(test_query, top_k=5)
-    
-    if not results:
-        print("No results found or query was deemed irrelevant.")
-    else:
-        for r in results:
-            print(f"Score: {r['bm25_score']} , {r['name']} , {r['category']} , {r['price']} , {r['product_image']}")

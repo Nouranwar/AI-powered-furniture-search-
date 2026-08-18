@@ -1,14 +1,14 @@
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 
-from src.config.logs import logger
+from ..config.logs import logger
 
 MAX_PROMPT_LENGTH = 500 
 
 
+# normalizing the response from different LLM providers
 @dataclass
 class LLMResponse:
-    # normalizing the response from different LLM providers into a consistent format
     content: str
     model: str
     provider: str
@@ -22,9 +22,14 @@ class EmbeddingResponse:
     raw: dict | None = None
 
 
+# interface for LLM providers
 class BaseLLMProvider(ABC):
+<<<<<<< HEAD
     # interface for LLM providers, all providers must implement the methods defined in this class
     def __init__(self, embed_model_name: str,model_name: str, api_key: str | None = None,
+=======
+    def __init__(self, model_name: str, api_key: str | None = None,
+>>>>>>> 33a9ec7b6c41f115c93d69a1fb3745adc84d3311
                  timeout: int = 120, **kwargs):
         self.embed_model_name = embed_model_name
         self.model_name = model_name
@@ -32,33 +37,44 @@ class BaseLLMProvider(ABC):
         self.timeout = timeout
         self.extra_config = kwargs
 
+    # health check 
     @abstractmethod
     def is_available(self) -> bool:
-        # health check 
-        raise NotImplementedError
+        pass
 
+    # send the prompt, return a normalized LLMResponse
     @abstractmethod
     def generateText(self, prompt: str, system_prompt: str | None = None,
                  temperature: float = 0.2, max_tokens: int = 512) -> LLMResponse:
-        # send the prompt, return a normalized LLMResponse
-        raise NotImplementedError
+        pass
+    
     @abstractmethod
     def embed(self, text: str) -> EmbeddingResponse:
-        raise NotImplementedError
+        pass
 
-
-    def generate_safe(self, prompt: str, **kwargs) -> LLMResponse | None:
-        # shared validation + error handling, so every provider gets the same failure behavior
-        try:
-            self._validate_prompt(prompt)
-            return self.generate(prompt, **kwargs)
-        except Exception:
-            logger.exception("[%s] generate() failed", self.__class__.__name__)
-            return None
-
+# prompt validation
     @staticmethod
     def _validate_prompt(prompt: str) -> None:
         if not prompt or not prompt.strip():
             raise ValueError("Prompt cannot be empty")
         if len(prompt) > MAX_PROMPT_LENGTH:
             raise ValueError(f"Prompt exceeds {MAX_PROMPT_LENGTH} characters")
+
+
+    # shared validation & error handling
+    def generate_safe(self, prompt: str, **kwargs) -> LLMResponse | None:
+        try:
+            self._validate_prompt(prompt)
+            return self.generateText(prompt, **kwargs)
+        except Exception:
+            logger.exception("[%s] generateText() failed", self.__class__.__name__)
+            return None
+    def embed_safe(self, embed: str, **kwargs) -> EmbeddingResponse | None:
+        try:
+            self._validate_prompt(embed)
+            return self.embed(embed, **kwargs)
+        except Exception:
+            logger.exception("[%s] embed() failed", self.__class__.__name__)
+            return None
+
+    

@@ -13,29 +13,23 @@ class FurnitureNLPPipeline:
 
         self.classifier = pipeline(
             "zero-shot-classification", 
-            model="cross-encoder/nli-distilroberta-base"
+            model="typeform/distilbert-base-uncased-mnli"
         )
+
         self.candidate_labels = ["furniture and home decor", "unrelated topic"]
         self.relevance_threshold = 0.5
 
     def preprocess_text(self, text: str) -> str:
-        """
-        Cleans and standardizes the input text.
-        """
+
         if not text or not isinstance(text, str):
             return ""
-        
-   
+           
         text = text.lower()
-
-        # Remove anything that is NOT a letter or number
         text = re.sub(r'[^\w\s]', ' ', text)
 
-        # Remove extra spaces
-        text = re.sub(r'\s+', ' ', text).strip()
 
         stemmed_words = []
-        for word in text:
+        for word in text.split():
             original_word = PorterStemmer().stem(word)
             stemmed_words.append(original_word)
 
@@ -48,15 +42,14 @@ class FurnitureNLPPipeline:
 
         result = self.classifier(
             preprocessed_text, 
-            self.candidate_labels
-        )
-        
-
-        for label, score in zip(result["labels"], result["scores"]):
-            if label == "furniture and home decor":
-                if score >= self.relevance_threshold:
-                    return True
-                break
+            self.candidate_labels)
+                
+        label = result["labels"]
+        score =  result["scores"]
+        if label == "furniture and home decor":
+            if score >= self.relevance_threshold:
+                return True
+            
                 
         return False
 
