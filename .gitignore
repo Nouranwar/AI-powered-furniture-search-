@@ -51,4 +51,3 @@ src/api/fur_index_pipeline_api.py
 tests/tests_alaa/
 data/database/furniture.db
 data/database/furniture.db
-src/LLM/LLM_providers/test.py
