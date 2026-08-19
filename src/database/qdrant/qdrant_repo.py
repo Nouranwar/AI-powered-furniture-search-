@@ -1,11 +1,10 @@
-import logging
+from src.config.logs import logger
 import uuid
 
 from qdrant_client.models import PointIdsList, PointStruct
 
 from src.database.repositories.vector_repo import VectorRepo
 
-logger = logging.getLogger(__name__)
 
 class QdrantRepo(VectorRepo):
     def __init__(self, client, collection_name):

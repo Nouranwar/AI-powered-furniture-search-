@@ -1,6 +1,4 @@
-import logging
-import os
-
+from src.config.logs import logger
 import numpy as np
 import torch
 from PIL import Image
@@ -9,16 +7,6 @@ from torchvision import models, transforms
 
 from .embedders import ImageEmbeddingModel
 
-logger = logging.getLogger()
-
-curr_dir = os.path.dirname(os.path.abspath(__file__))
-src_dir = os.path.dirname(curr_dir)
-main_dir = os.path.dirname(src_dir)
-
-log_file = os.path.join(main_dir, "logs", "log.log")
-logging.basicConfig(level=logging.INFO , format='%(asctime)s - %(levelname)s - %(message)s')
-handler = logging.FileHandler(log_file)
-logger.addHandler(handler)
 
 
 class ResNetEmbedder(ImageEmbeddingModel):
@@ -27,7 +15,7 @@ class ResNetEmbedder(ImageEmbeddingModel):
         self.pretrained = pretrained
 
     def load_model(self):
-        logging.info("loading ResNet")
+        logger.info("loading ResNet")
         weights = models.ResNet50_Weights.IMAGENET1K_V2 if self.pretrained else None
         resnet = models.resnet50(weights=weights).to(self.device)
         self.model = nn.Sequential(*list(resnet.children())[:-1])
@@ -42,11 +30,11 @@ class ResNetEmbedder(ImageEmbeddingModel):
                 std=[0.229, 0.224, 0.225],
             ),
         ])
-        logging.info("ResNet loaded!")
+        logger.info("ResNet loaded!")
 
     def get_image_embedding(self, image: Image.Image) -> np.ndarray:
         inputs = self.processor(image).unsqueeze(0).to(self.device)
-        logging.info("Processing image for embedding extraction.")
+        logger.info("Processing image for embedding extraction.")
         with torch.no_grad():
             image_features = self.model(inputs)
 

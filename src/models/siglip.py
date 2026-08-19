@@ -1,27 +1,15 @@
-import logging
-import os
-
+from src.config.logs import logger
 import numpy as np
 import torch
 from PIL import Image
 from transformers import AutoModel, AutoProcessor
 
-logger = logging.getLogger(__name__)
-from .embedders import ImageEmbeddingModel
+from .embedders import EmbeddingModel
 
-curr_dir = os.path.dirname(os.path.abspath(__file__))
-src_dir = os.path.dirname(curr_dir)
-main_dir = os.path.dirname(src_dir)
-
-
-log_file = os.path.join(main_dir, "logs", "log.log")
-logging.basicConfig(level=logging.INFO , format='%(asctime)s - %(levelname)s - %(message)s')
-handler = logging.FileHandler(log_file)
-logger.addHandler(handler)
-
-class SigLIPEmbedder(ImageEmbeddingModel):
+class SigLIPEmbedder(EmbeddingModel):
     def __init__(self, device: str = "cpu"):
         super().__init__("google/siglip-base-patch16-224", device)
+        self.load_model()
 
     def load_model(self):
         try:
@@ -44,5 +32,24 @@ class SigLIPEmbedder(ImageEmbeddingModel):
             logger.exception("Error during embedding extraction")
             raise
         return image_features.squeeze(0).detach().cpu().numpy().astype(np.float32)
+
+    def get_text_embedding(self, text: str) -> list[float]:
+        inputs = self.processor(
+            text = [text],
+            padding="max_length",
+            truncation=True,          # avoids errors if text exceeds model's max length
+            max_length=64,            # SigLIP's default text context length 
+            return_tensors="pt"
+        ).to(self.device)
+
+        with torch.no_grad():
+            outputs = self.model.get_text_features(**inputs)
+        # Extract the tensor from the output object
+        embedding = outputs.pooler_output if hasattr(outputs, "pooler_output") else outputs[0]
+
+        embedding = embedding / embedding.norm(p=2, dim=-1, keepdim=True)
+
+        return embedding[0].cpu().tolist()
+        
 
 

@@ -1,8 +1,6 @@
-import logging
-
+from src.config.logs import logger
 from qdrant_client.models import CollectionInfo, Distance, VectorParams
 
-logger = logging.getLogger(__name__)
 
 
 class CollectionManager:
