@@ -1,7 +1,7 @@
 import os
 import sys
 from pathlib import Path
-
+from src.config.logs import logger
 import pandas as pd
 import torch
 
@@ -10,7 +10,7 @@ src_dir = os.path.dirname(current_dir)
 project_root = os.path.dirname(src_dir)
 sys.path.append(project_root) 
 
-from logs.log import logger
+
 
 # We check if a GPU is available to make sure the models run fast
 device = "cuda" if torch.cuda.is_available() else "cpu"
