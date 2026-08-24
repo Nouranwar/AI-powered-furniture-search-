@@ -4,7 +4,7 @@ from src.config.settings import settings
 from src.database.qdrant.connection import QdrantConnection
 from src.database.qdrant.qdrant_repo import QdrantRepo
 from src.LLM.base_class import BaseLLMProvider
-from src.LLM.LLM_providers.cohere_provider import CohereProvider
+from src.models.siglip import SigLIPEmbedder
 
 async def search_furniture(
     query: str,
@@ -47,15 +47,13 @@ if __name__ == "__main__":
 
     query = input("Enter furniture search query: ")
 
-    provider = CohereProvider(
-        api_key=settings.COHERE_API_KEY
-    )
+    provider = SigLIPEmbedder()
 
     results = asyncio.run(
         search_furniture(
             query=query,
             provider=provider,
-            collection_name="furniture-text-vector-db"
+            collection_name="SIGLIP embeddings"
         )
     )
 
@@ -64,7 +62,7 @@ if __name__ == "__main__":
 
         print(
             f"Score: {result.score:.4f}\n"
-            f"ID: {payload['furniture_id']}\n"
+            f"ID: {payload['id']}\n"
             f"Name: {payload['name']}\n"
             f"Category: {payload['category']}\n"
             f"Material: {payload['material']}\n"

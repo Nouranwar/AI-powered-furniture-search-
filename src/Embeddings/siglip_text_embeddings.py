@@ -40,11 +40,15 @@ async def add_siglip_text_embeddings():
                 vector_id=str(item.id),
                 vector_data=vector,
                 payload={
+                    "id":item.id,
                     "name": item.name,
                     "category": item.category,
                     "style": item.style,
                     "material": item.material,
                     "price": item.price,
+                    "width":item.width,
+                    "height":item.height,
+                    "depth":item.depth
                 },
             )
 
