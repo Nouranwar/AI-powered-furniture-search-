@@ -1,3 +1,4 @@
+from langchain_ollama import ChatOllama
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 
@@ -72,4 +73,6 @@ class BaseLLMProvider(ABC):
             logger.exception("[%s] embed() failed", self.__class__.__name__)
             return None
 
-    
+    def get_langchain_model(self, tools: Optional[list] = None):
+        """Returns a LangChain compatible model, optionally bound with tools."""
+        raise None

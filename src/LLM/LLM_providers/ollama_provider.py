@@ -1,3 +1,4 @@
+from langchain_ollama import ChatOllama
 import os
 import requests
 from ...config.logs import logger
@@ -7,8 +8,8 @@ LOCAL_URL = "http://localhost:11434"
 CLOUD_URL = "https://ollama.com"
 
 class OllamaProvider(BaseLLMProvider):
-    def __init__(self, model_name: str = "llama3.1", use_cloud: bool = False, api_key: str = None, **kwargs):
-        super().__init__(model_name=model_name, api_key=api_key, **kwargs)
+    def __init__(self, embed_model_name: str = "nomic-embed-text", model_name: str = "llama3.1", use_cloud: bool = False, api_key: str = None, **kwargs):
+        super().__init__(embed_model_name=embed_model_name, model_name=model_name, api_key=api_key, **kwargs)
 
         self.use_cloud = use_cloud
 
@@ -77,3 +78,10 @@ class OllamaProvider(BaseLLMProvider):
             return response.status_code == 200
         except requests.RequestException:
             return False
+
+
+    def get_langchain_model(self, tools=None):
+        llm = ChatOllama(model=self.model_name, base_url=self.host)
+        if tools:
+            llm = llm.bind_tools(tools)
+        return llm

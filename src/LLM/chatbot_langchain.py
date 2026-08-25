@@ -6,7 +6,7 @@ from langchain.tools import tool, ToolRuntime
 from langchain.agents import create_agent
 from langchain_core.messages import HumanMessage, AIMessage, SystemMessage
 from langgraph.store.memory import InMemoryStore
-
+from ..config.logs import logger
 from ..SqliteDatabase.sqliteDatabase import furnitureCRUD
 from .LLM_providers.ollama_provider import OllamaProvider
 
@@ -24,7 +24,7 @@ def get_catalog():
         "materials": list(materials),
         "total_items": len(items)
     })
-
+ 
 @tool
 def get_options(category: str = None, style: str = None, material: str = None):
     """Get available categories, styles, and materials, optionally filtered by current preferences."""
@@ -119,11 +119,14 @@ def get_item_details(item_id: int):
 
 
 @tool
-def get_user_preferences(runtime: ToolRuntime) -> str:
+def get_user_preferences(runtime: ToolRuntime):
     """Look up the user's previously mentioned furniture preferences (category, style, material)."""
     store = runtime.store
     prefs = store.get(("preferences",), "current")
-    return json.dumps(prefs.value) if prefs else "No preferences saved yet."
+    if prefs:
+        return json.dumps(prefs.value) 
+    else:
+        return "No preferences saved yet."
 
 @tool
 def save_user_preferences(runtime: ToolRuntime, category: str = None, style: str = None, material: str = None) -> str:
@@ -131,9 +134,12 @@ def save_user_preferences(runtime: ToolRuntime, category: str = None, style: str
     store = runtime.store
     prefs = store.get(("preferences",), "current")
     current_prefs = prefs.value if prefs else {}
-    if category is not None: current_prefs["category"] = category
-    if style is not None: current_prefs["style"] = style
-    if material is not None: current_prefs["material"] = material
+    if category:
+        current_prefs["category"] = category
+    if style:
+        current_prefs["style"] = style
+    if material:
+        current_prefs["material"] = material
     store.put(("preferences",), "current", current_prefs)
     return "Successfully saved preferences."
 
@@ -148,7 +154,10 @@ CONVERSATION_PROMPT = """You are a friendly furniture shopping assistant with li
     - Use get_options() when the user asks "what styles do you have?" or similar.
     - Use get_item_details() when the user wants more info about a specific result.
     - When search results are returned, present them clearly (numbered, with name/style/material) and ask if they want details.
-    - Be conversational. Ask one clarifying question at a time, never interrogate."""
+    - Be conversational. Ask one clarifying question at a time, never interrogate.
+    - NEVER invent or add categories, styles, or materials from your own knowledge. ONLY list what the tools return.
+    - If a tool returns 5 styles, list exactly those 5 — no more, no less.
+    """
 class FurnitureChatBot:
     def __init__(self):
         self.all_tools = [
@@ -156,7 +165,7 @@ class FurnitureChatBot:
             get_user_preferences, save_user_preferences
         ]
         
-        provider = OllamaProvider(model_name="llama3.1:latest")
+        provider = OllamaProvider(model_name="qwen2.5:14b")
         llm = provider.get_langchain_model()
         store = InMemoryStore()
         
@@ -171,31 +180,14 @@ class FurnitureChatBot:
         ]
 
     def chat(self, user_message: str):
-        # We invoke the agent with the chat history
-        # Depending on the exact create_agent API, it may take a dict or a list of messages.
-        # Most newer LangChain agent/model abstractions prefer messages:
         messages_to_send = self.chat_history + [HumanMessage(content=user_message)]
-        
         try:
-            # Assuming agent supports .invoke() with a list of messages or a standard dict
             result = self.agent.invoke({"messages": messages_to_send})
-        except Exception:
-            # Fallback to standard input/chat_history if the new API expects that
-            result = self.agent.invoke({
-                "input": user_message,
-                "chat_history": self.chat_history
-            })
+        except Exception as e:
+            logger.error(f"Error in chat: {e}")
+            return "Sorry, I encountered an error."
         
-        # Extract output depending on the return type
-        if isinstance(result, dict):
-            if "output" in result:
-                output = result["output"]
-            elif "messages" in result and len(result["messages"]) > 0:
-                output = result["messages"][-1].content
-            else:
-                output = str(result)
-        else:
-            output = getattr(result, "content", str(result))
+        output = result["messages"][-1].content
         
         self.chat_history.append(HumanMessage(content=user_message))
         self.chat_history.append(AIMessage(content=output))
