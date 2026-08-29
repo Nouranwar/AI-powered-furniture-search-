@@ -1,8 +1,6 @@
 import os
-
 from sqlalchemy import Column, Integer, String, DateTime, create_engine, func
 from sqlalchemy.orm import declarative_base, sessionmaker
-
 from ..config.logs import logger
 
 # Separate database for chat history
@@ -18,7 +16,7 @@ ChatSession = sessionmaker(bind=chat_engine)
 
 
 class ChatHistory(ChatBase):
-    """SQLAlchemy model for the chat_history table."""
+
     __tablename__ = 'chat_history'
 
     id = Column(Integer, primary_key=True, autoincrement=True)

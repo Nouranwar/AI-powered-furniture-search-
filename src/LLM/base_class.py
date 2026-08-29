@@ -1,5 +1,6 @@
 from langchain_ollama import ChatOllama
 from abc import ABC, abstractmethod
+from typing import Optional
 from dataclasses import dataclass
 
 from ..config.logs import logger

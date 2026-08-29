@@ -1,0 +1,1451 @@
+BM25 FURNITURE SEARCH EVALUATION
+======================================================================
+
+K Values: [1, 3, 5, 10]
+Number of Test Cases: 10
+
+
+======================================================================
+TEST CASE 1
+======================================================================
+Query: Scandinavian wooden chair
+Relevant IDs: ['922', '923', '926', '929', '937']
+
+Retrieved IDs:
+['1409', '1593', '1595', '1597', '1598', '1601', '1615', '1629', '1633', '1638']
+
+----------------------------------------------------------------------
+METRICS
+----------------------------------------------------------------------
+
+K = 1
+Precision@1: 0.0000
+Recall@1:    0.0000
+Hit@1:       0.0000
+Relevant Retrieved: []
+
+K = 3
+Precision@3: 0.0000
+Recall@3:    0.0000
+Hit@3:       0.0000
+Relevant Retrieved: []
+
+K = 5
+Precision@5: 0.0000
+Recall@5:    0.0000
+Hit@5:       0.0000
+Relevant Retrieved: []
+
+K = 10
+Precision@10: 0.0000
+Recall@10:    0.0000
+Hit@10:       0.0000
+Relevant Retrieved: []
+
+----------------------------------------------------------------------
+TOP RETRIEVED RESULTS
+----------------------------------------------------------------------
+
+Rank: 1
+ID: 1409
+Name: Wooden Table M0120
+Category: tables-living-room
+Style: Scandinavian
+Material: High quality imported mdf
+Price: 3011.0
+BM25 Score: 4.1275
+Relevant: False
+
+Rank: 2
+ID: 1593
+Name: Wooden Wardrobe M0735
+Category: wardrobes-bedroom
+Style: Scandinavian
+Material: High quality imported mdf
+Price: 10118.0
+BM25 Score: 4.1275
+Relevant: False
+
+Rank: 3
+ID: 1595
+Name: Wooden Wardrobe M0733
+Category: wardrobes-bedroom
+Style: Scandinavian
+Material: High quality imported mdf
+Price: 10410.0
+BM25 Score: 4.1275
+Relevant: False
+
+Rank: 4
+ID: 1597
+Name: Wooden Wardrobe M0730
+Category: wardrobes-bedroom
+Style: Scandinavian
+Material: High quality imported mdf
+Price: 11325.0
+BM25 Score: 4.1275
+Relevant: False
+
+Rank: 5
+ID: 1598
+Name: Wooden Wardrobe M0729
+Category: wardrobes-bedroom
+Style: Scandinavian
+Material: High quality imported mdf
+Price: 12099.0
+BM25 Score: 4.1275
+Relevant: False
+
+Rank: 6
+ID: 1601
+Name: Wooden Wardrobe M0726
+Category: wardrobes-bedroom
+Style: Scandinavian
+Material: High quality imported mdf
+Price: 21263.0
+BM25 Score: 4.1275
+Relevant: False
+
+Rank: 7
+ID: 1615
+Name: Wooden Wardrobe M0710
+Category: wardrobes-bedroom
+Style: Scandinavian
+Material: High quality imported mdf
+Price: 21094.0
+BM25 Score: 4.1275
+Relevant: False
+
+Rank: 8
+ID: 1629
+Name: Wooden Wardrobe M0352
+Category: wardrobes-bedroom
+Style: Scandinavian
+Material: High quality imported mdf
+Price: 13500.0
+BM25 Score: 4.1275
+Relevant: False
+
+Rank: 9
+ID: 1633
+Name: Wooden Wardrobe M0342
+Category: wardrobes-bedroom
+Style: Scandinavian
+Material: High quality imported mdf
+Price: 9167.0
+BM25 Score: 4.1275
+Relevant: False
+
+Rank: 10
+ID: 1638
+Name: Wooden Wardrobe M0332
+Category: wardrobes-bedroom
+Style: Scandinavian
+Material: High quality imported mdf
+Price: 12049.0
+BM25 Score: 4.1275
+Relevant: False
+
+======================================================================
+TEST CASE 2
+======================================================================
+Query: minimalist wooden office desk
+Relevant IDs: ['12', '13']
+
+Retrieved IDs:
+['570', '571', '1', '2', '3', '4', '5', '6', '7', '8']
+
+----------------------------------------------------------------------
+METRICS
+----------------------------------------------------------------------
+
+K = 1
+Precision@1: 0.0000
+Recall@1:    0.0000
+Hit@1:       0.0000
+Relevant Retrieved: []
+
+K = 3
+Precision@3: 0.0000
+Recall@3:    0.0000
+Hit@3:       0.0000
+Relevant Retrieved: []
+
+K = 5
+Precision@5: 0.0000
+Recall@5:    0.0000
+Hit@5:       0.0000
+Relevant Retrieved: []
+
+K = 10
+Precision@10: 0.0000
+Recall@10:    0.0000
+Hit@10:       0.0000
+Relevant Retrieved: []
+
+----------------------------------------------------------------------
+TOP RETRIEVED RESULTS
+----------------------------------------------------------------------
+
+Rank: 1
+ID: 570
+Name: Forrix Set of Desk and Office Chair-BU12_1
+Category: office chairs
+Style: Minimalist
+Material: Mdf wood
+Price: 5399.0
+BM25 Score: 5.6363
+Relevant: False
+
+Rank: 2
+ID: 571
+Name: Melven Set of Desk and Office Chair-BU11_1
+Category: office chairs
+Style: Minimalist
+Material: Mdf wood
+Price: 6999.0
+BM25 Score: 5.6363
+Relevant: False
+
+Rank: 3
+ID: 1
+Name: TANA DESK VEA23_1
+Category: office desks
+Style: Modern
+Material: Mdf wood
+Price: 21250.0
+BM25 Score: 5.3866
+Relevant: False
+
+Rank: 4
+ID: 2
+Name: TANA DESK VEA23_2
+Category: office desks
+Style: Modern
+Material: Mdf wood
+Price: 23374.0
+BM25 Score: 5.3866
+Relevant: False
+
+Rank: 5
+ID: 3
+Name: TANA DESK VEA23_3
+Category: office desks
+Style: Modern
+Material: Mdf wood
+Price: 25499.0
+BM25 Score: 5.3866
+Relevant: False
+
+Rank: 6
+ID: 4
+Name: Alen DESK VEA25_1
+Category: office desks
+Style: Modern
+Material: Mdf wood
+Price: 18599.0
+BM25 Score: 5.3866
+Relevant: False
+
+Rank: 7
+ID: 5
+Name: Alen DESK VEA25_2
+Category: office desks
+Style: Modern
+Material: Mdf wood
+Price: 21799.0
+BM25 Score: 5.3866
+Relevant: False
+
+Rank: 8
+ID: 6
+Name: Alen DESK VEA25_3
+Category: office desks
+Style: Modern
+Material: Mdf wood
+Price: 22799.0
+BM25 Score: 5.3866
+Relevant: False
+
+Rank: 9
+ID: 7
+Name: Alen DESK VEA25_4
+Category: office desks
+Style: Modern
+Material: Mdf wood
+Price: 24999.0
+BM25 Score: 5.3866
+Relevant: False
+
+Rank: 10
+ID: 8
+Name: DARLA DESK VEA15_1
+Category: office desks
+Style: Modern
+Material: Mdf wood
+Price: 20699.0
+BM25 Score: 5.3866
+Relevant: False
+
+======================================================================
+TEST CASE 3
+======================================================================
+Query: industrial metal chair
+Relevant IDs: ['1014', '1016']
+
+Retrieved IDs:
+['498', '499', '500', '1884', '1856', '1857', '1858', '1954', '605', '1865']
+
+----------------------------------------------------------------------
+METRICS
+----------------------------------------------------------------------
+
+K = 1
+Precision@1: 0.0000
+Recall@1:    0.0000
+Hit@1:       0.0000
+Relevant Retrieved: []
+
+K = 3
+Precision@3: 0.0000
+Recall@3:    0.0000
+Hit@3:       0.0000
+Relevant Retrieved: []
+
+K = 5
+Precision@5: 0.0000
+Recall@5:    0.0000
+Hit@5:       0.0000
+Relevant Retrieved: []
+
+K = 10
+Precision@10: 0.0000
+Recall@10:    0.0000
+Hit@10:       0.0000
+Relevant Retrieved: []
+
+----------------------------------------------------------------------
+TOP RETRIEVED RESULTS
+----------------------------------------------------------------------
+
+Rank: 1
+ID: 498
+Name: Vital Bed-S4_1
+Category: beds
+Style: Industrial
+Material: Metal + muski wood
+Price: 10545.0
+BM25 Score: 6.7178
+Relevant: False
+
+Rank: 2
+ID: 499
+Name: Elixir Bed-S5_1
+Category: beds
+Style: Industrial
+Material: Metal + muski wood
+Price: 10363.0
+BM25 Score: 6.7178
+Relevant: False
+
+Rank: 3
+ID: 500
+Name: Infinite Bed-S6_1
+Category: beds
+Style: Industrial
+Material: Metal + muski wood
+Price: 10727.0
+BM25 Score: 6.7178
+Relevant: False
+
+Rank: 4
+ID: 1884
+Name: Chair NA0143
+Category: office-chairs
+Style: Industrial
+Material: Leather
+Price: 2273.0
+BM25 Score: 6.4040
+Relevant: False
+
+Rank: 5
+ID: 1856
+Name: MC.MW-07 Chair – Black
+Category: office-chairs
+Style: Industrial
+Material: Leather
+Price: 2050.0
+BM25 Score: 5.7019
+Relevant: False
+
+Rank: 6
+ID: 1857
+Name: MC.MW-06 Chair – Black
+Category: office-chairs
+Style: Industrial
+Material: Leather
+Price: 2300.0
+BM25 Score: 5.7019
+Relevant: False
+
+Rank: 7
+ID: 1858
+Name: MC.MW-05 Chair – Black
+Category: office-chairs
+Style: Industrial
+Material: Leather
+Price: 1950.0
+BM25 Score: 5.7019
+Relevant: False
+
+Rank: 8
+ID: 1954
+Name: Bar Chair NA0015
+Category: office-chairs
+Style: Industrial
+Material: Imported leather
+Price: 5603.0
+BM25 Score: 5.7019
+Relevant: False
+
+Rank: 9
+ID: 605
+Name: Vance Office Chair 50x50x80 Black_1
+Category: office chairs
+Style: Minimalist
+Material: Mesh + metal
+Price: 4887.0
+BM25 Score: 5.2584
+Relevant: False
+
+Rank: 10
+ID: 1865
+Name: Office chair na0252
+Category: office-chairs
+Style: Industrial
+Material: Basic material: steel legs
+Price: 5684.0
+BM25 Score: 5.1386
+Relevant: False
+
+======================================================================
+TEST CASE 4
+======================================================================
+Query: modern wooden coffee table
+Relevant IDs: ['839', '845', '852', '854', '908']
+
+Retrieved IDs:
+['1401', '1402', '1400', '734', '735', '736', '737', '738', '739', '745']
+
+----------------------------------------------------------------------
+METRICS
+----------------------------------------------------------------------
+
+K = 1
+Precision@1: 0.0000
+Recall@1:    0.0000
+Hit@1:       0.0000
+Relevant Retrieved: []
+
+K = 3
+Precision@3: 0.0000
+Recall@3:    0.0000
+Hit@3:       0.0000
+Relevant Retrieved: []
+
+K = 5
+Precision@5: 0.0000
+Recall@5:    0.0000
+Hit@5:       0.0000
+Relevant Retrieved: []
+
+K = 10
+Precision@10: 0.0000
+Recall@10:    0.0000
+Hit@10:       0.0000
+Relevant Retrieved: []
+
+----------------------------------------------------------------------
+TOP RETRIEVED RESULTS
+----------------------------------------------------------------------
+
+Rank: 1
+ID: 1401
+Name: Wooden Coffee  Table M0229
+Category: tables-living-room
+Style: Minimalist
+Material: High quality imported mdf
+Price: 2457.0
+BM25 Score: 5.4894
+Relevant: False
+
+Rank: 2
+ID: 1402
+Name: Wooden Table M0226
+Category: tables-living-room
+Style: Modern
+Material: High quality imported mdf
+Price: 4199.0
+BM25 Score: 4.4195
+Relevant: False
+
+Rank: 3
+ID: 1400
+Name: Wooden modern Table  M0230
+Category: tables-living-room
+Style: Minimalist
+Material: High quality imported mdf
+Price: 3532.0
+BM25 Score: 4.2115
+Relevant: False
+
+Rank: 4
+ID: 734
+Name: ALINA COFFEE TABLE C06_1
+Category: table
+Style: Minimalist
+Material: 
+Price: 8543.0
+BM25 Score: 4.1597
+Relevant: False
+
+Rank: 5
+ID: 735
+Name: ALINA COFFEE TABLE C10_1
+Category: table
+Style: Minimalist
+Material: 
+Price: 4509.0
+BM25 Score: 4.1597
+Relevant: False
+
+Rank: 6
+ID: 736
+Name: ALINA COFFEE TABLE C11_1
+Category: table
+Style: Minimalist
+Material: 
+Price: 3402.0
+BM25 Score: 4.1597
+Relevant: False
+
+Rank: 7
+ID: 737
+Name: ALINA COFFEE TABLE C13_1
+Category: table
+Style: Scandinavian
+Material: 
+Price: 4282.0
+BM25 Score: 4.1597
+Relevant: False
+
+Rank: 8
+ID: 738
+Name: ALINA COFFEE TABLE C25_1
+Category: table
+Style: Minimalist
+Material: 
+Price: 3413.0
+BM25 Score: 4.1597
+Relevant: False
+
+Rank: 9
+ID: 739
+Name: ALINA COFFEE TABLE C26_1
+Category: table
+Style: Minimalist
+Material: 
+Price: 4047.0
+BM25 Score: 4.1597
+Relevant: False
+
+Rank: 10
+ID: 745
+Name: ARANZA COFFEE TABLE-RT1026
+Category: table
+Style: Modern
+Material: Steel
+Price: 12454.0
+BM25 Score: 4.0487
+Relevant: False
+
+======================================================================
+TEST CASE 5
+======================================================================
+Query: modern metal coffee table
+Relevant IDs: ['676', '678', '745', '796', '804']
+
+Retrieved IDs:
+['817', '823', '824', '814', '831', '835', '840', '829', '830', '1044']
+
+----------------------------------------------------------------------
+METRICS
+----------------------------------------------------------------------
+
+K = 1
+Precision@1: 0.0000
+Recall@1:    0.0000
+Hit@1:       0.0000
+Relevant Retrieved: []
+
+K = 3
+Precision@3: 0.0000
+Recall@3:    0.0000
+Hit@3:       0.0000
+Relevant Retrieved: []
+
+K = 5
+Precision@5: 0.0000
+Recall@5:    0.0000
+Hit@5:       0.0000
+Relevant Retrieved: []
+
+K = 10
+Precision@10: 0.0000
+Recall@10:    0.0000
+Hit@10:       0.0000
+Relevant Retrieved: []
+
+----------------------------------------------------------------------
+TOP RETRIEVED RESULTS
+----------------------------------------------------------------------
+
+Rank: 1
+ID: 817
+Name: Tresten Coffee Table-S26_1
+Category: table
+Style: Minimalist
+Material: Metal + glass
+Price: 4545.0
+BM25 Score: 6.9195
+Relevant: False
+
+Rank: 2
+ID: 823
+Name: Breeze Coffee Table-S69
+Category: table
+Style: Minimalist
+Material: Metal + glass
+Price: 3454.0
+BM25 Score: 6.9195
+Relevant: False
+
+Rank: 3
+ID: 824
+Name: Aura Coffee Table-S70
+Category: table
+Style: Minimalist
+Material: Metal + marble
+Price: 4545.0
+BM25 Score: 6.9195
+Relevant: False
+
+Rank: 4
+ID: 814
+Name: Redolf Coffee Table-S10_1
+Category: table
+Style: Minimalist
+Material: Metal + mdf wood
+Price: 4727.0
+BM25 Score: 6.5777
+Relevant: False
+
+Rank: 5
+ID: 831
+Name: Glow Coffee Table-CT005_1
+Category: table
+Style: Minimalist
+Material: Mdf wood + metal
+Price: 2582.0
+BM25 Score: 6.5777
+Relevant: False
+
+Rank: 6
+ID: 835
+Name: Coree Coffee Table-CT012_1
+Category: table
+Style: Minimalist
+Material: Mdf wood + metal
+Price: 2636.0
+BM25 Score: 6.5777
+Relevant: False
+
+Rank: 7
+ID: 840
+Name: Summit Coffee Table-CT026_1
+Category: table
+Style: Minimalist
+Material: Mdf wood + metal
+Price: 3160.0
+BM25 Score: 6.5777
+Relevant: False
+
+Rank: 8
+ID: 829
+Name: Crest Set of 2 Coffee Tables-CT001_1
+Category: table
+Style: Minimalist
+Material: Mdf wood + metal
+Price: 4509.0
+BM25 Score: 5.7288
+Relevant: False
+
+Rank: 9
+ID: 830
+Name: Sphere Set of 3 Coffee Tables-CT003_1
+Category: table
+Style: Minimalist
+Material: Mdf wood + metal
+Price: 4318.0
+BM25 Score: 5.7288
+Relevant: False
+
+Rank: 10
+ID: 1044
+Name: Israr Chair-raw065_1
+Category: chairs
+Style: Minimalist
+Material: Metal
+Price: 13060.0
+BM25 Score: 4.3775
+Relevant: False
+
+======================================================================
+TEST CASE 6
+======================================================================
+Query: minimalist wooden bed
+Relevant IDs: ['225', '240', '241', '242', '243']
+
+Retrieved IDs:
+['1780', '1781', '1782', '1783', '416', '1778', '1779', '274', '275', '380']
+
+----------------------------------------------------------------------
+METRICS
+----------------------------------------------------------------------
+
+K = 1
+Precision@1: 0.0000
+Recall@1:    0.0000
+Hit@1:       0.0000
+Relevant Retrieved: []
+
+K = 3
+Precision@3: 0.0000
+Recall@3:    0.0000
+Hit@3:       0.0000
+Relevant Retrieved: []
+
+K = 5
+Precision@5: 0.0000
+Recall@5:    0.0000
+Hit@5:       0.0000
+Relevant Retrieved: []
+
+K = 10
+Precision@10: 0.0000
+Recall@10:    0.0000
+Hit@10:       0.0000
+Relevant Retrieved: []
+
+----------------------------------------------------------------------
+TOP RETRIEVED RESULTS
+----------------------------------------------------------------------
+
+Rank: 1
+ID: 1780
+Name: Modern Bed MON522
+Category: beds
+Style: Minimalist
+Material: Musky wood
+Price: 23500.0
+BM25 Score: 4.7320
+Relevant: False
+
+Rank: 2
+ID: 1781
+Name: Modern Bed MON521
+Category: beds
+Style: Minimalist
+Material: Musky wood
+Price: 26800.0
+BM25 Score: 4.7320
+Relevant: False
+
+Rank: 3
+ID: 1782
+Name: Modern Bed MON520
+Category: beds
+Style: Minimalist
+Material: Mdf wood
+Price: 9860.0
+BM25 Score: 4.7320
+Relevant: False
+
+Rank: 4
+ID: 1783
+Name: Modern Bed MON519
+Category: beds
+Style: Minimalist
+Material: Musky wood
+Price: 29400.0
+BM25 Score: 4.7320
+Relevant: False
+
+Rank: 5
+ID: 416
+Name: ECCO BED -088_1
+Category: beds
+Style: Modern
+Material: Counter wood
+Price: 18908.0
+BM25 Score: 4.6305
+Relevant: False
+
+Rank: 6
+ID: 1778
+Name: Modern Bed MON524
+Category: beds
+Style: Scandinavian
+Material: Musky wood
+Price: 21750.0
+BM25 Score: 4.6305
+Relevant: False
+
+Rank: 7
+ID: 1779
+Name: Modern Bed MON523
+Category: beds
+Style: Scandinavian
+Material: Musky wood
+Price: 20200.0
+BM25 Score: 4.6305
+Relevant: False
+
+Rank: 8
+ID: 274
+Name: NASSUE 2 LEVELS BED WITH DISK-K07_1
+Category: beds
+Style: Industrial
+Material: 
+Price: 13550.0
+BM25 Score: 4.3898
+Relevant: False
+
+Rank: 9
+ID: 275
+Name: NASSUE 2 LEVELS BED WITH DISK-K07_2
+Category: beds
+Style: Industrial
+Material: 
+Price: 13550.0
+BM25 Score: 4.3898
+Relevant: False
+
+Rank: 10
+ID: 380
+Name: AKRIDGE BED BASE C17_1
+Category: beds
+Style: Classic
+Material: Counter wood
+Price: 9818.0
+BM25 Score: 4.3898
+Relevant: False
+
+======================================================================
+TEST CASE 7
+======================================================================
+Query: Scandinavian wooden coffee table
+Relevant IDs: ['631', '632', '633', '636', '640']
+
+Retrieved IDs:
+['737', '1401', '1409', '645', '655', '658', '666', '669', '670', '680']
+
+----------------------------------------------------------------------
+METRICS
+----------------------------------------------------------------------
+
+K = 1
+Precision@1: 0.0000
+Recall@1:    0.0000
+Hit@1:       0.0000
+Relevant Retrieved: []
+
+K = 3
+Precision@3: 0.0000
+Recall@3:    0.0000
+Hit@3:       0.0000
+Relevant Retrieved: []
+
+K = 5
+Precision@5: 0.0000
+Recall@5:    0.0000
+Hit@5:       0.0000
+Relevant Retrieved: []
+
+K = 10
+Precision@10: 0.0000
+Recall@10:    0.0000
+Hit@10:       0.0000
+Relevant Retrieved: []
+
+----------------------------------------------------------------------
+TOP RETRIEVED RESULTS
+----------------------------------------------------------------------
+
+Rank: 1
+ID: 737
+Name: ALINA COFFEE TABLE C13_1
+Category: table
+Style: Scandinavian
+Material: 
+Price: 4282.0
+BM25 Score: 5.8410
+Relevant: False
+
+Rank: 2
+ID: 1401
+Name: Wooden Coffee  Table M0229
+Category: tables-living-room
+Style: Minimalist
+Material: High quality imported mdf
+Price: 2457.0
+BM25 Score: 5.4894
+Relevant: False
+
+Rank: 3
+ID: 1409
+Name: Wooden Table M0120
+Category: tables-living-room
+Style: Scandinavian
+Material: High quality imported mdf
+Price: 3011.0
+BM25 Score: 5.4681
+Relevant: False
+
+Rank: 4
+ID: 645
+Name: Kamilz Coffee Table-TB1013-EX0315_1
+Category: table
+Style: Scandinavian
+Material: Mdf wood
+Price: 7280.0
+BM25 Score: 4.9903
+Relevant: False
+
+Rank: 5
+ID: 655
+Name: Jaklen Coffee Table-DN108_1
+Category: table
+Style: Scandinavian
+Material: Mdf wood
+Price: 4073.0
+BM25 Score: 4.9903
+Relevant: False
+
+Rank: 6
+ID: 658
+Name: Kaven Coffee Table-DN103_1
+Category: table
+Style: Scandinavian
+Material: Mdf wood
+Price: 3942.0
+BM25 Score: 4.9903
+Relevant: False
+
+Rank: 7
+ID: 666
+Name: Selma Coffee Table-CP821_1
+Category: table
+Style: Scandinavian
+Material: Mdf wood
+Price: 4451.0
+BM25 Score: 4.9903
+Relevant: False
+
+Rank: 8
+ID: 669
+Name: Ruthie Coffee Table-CP811_1
+Category: table
+Style: Scandinavian
+Material: Mdf wood
+Price: 3942.0
+BM25 Score: 4.9903
+Relevant: False
+
+Rank: 9
+ID: 670
+Name: Mindy Coffee Table-CP804_1
+Category: table
+Style: Scandinavian
+Material: Mdf wood
+Price: 3687.0
+BM25 Score: 4.9903
+Relevant: False
+
+Rank: 10
+ID: 680
+Name: Hollienn Coffee Table-TB1031-EX0312_1
+Category: table
+Style: Scandinavian
+Material: Mdf wood
+Price: 6691.0
+BM25 Score: 4.9903
+Relevant: False
+
+======================================================================
+TEST CASE 8
+======================================================================
+Query: minimalist leather sofa
+Relevant IDs: ['1281']
+
+Retrieved IDs:
+['1877', '1880', '1282', '1875', '1878', '1879', '1881', '1867', '1874', '1876']
+
+----------------------------------------------------------------------
+METRICS
+----------------------------------------------------------------------
+
+K = 1
+Precision@1: 0.0000
+Recall@1:    0.0000
+Hit@1:       0.0000
+Relevant Retrieved: []
+
+K = 3
+Precision@3: 0.0000
+Recall@3:    0.0000
+Hit@3:       0.0000
+Relevant Retrieved: []
+
+K = 5
+Precision@5: 0.0000
+Recall@5:    0.0000
+Hit@5:       0.0000
+Relevant Retrieved: []
+
+K = 10
+Precision@10: 0.0000
+Recall@10:    0.0000
+Hit@10:       0.0000
+Relevant Retrieved: []
+
+----------------------------------------------------------------------
+TOP RETRIEVED RESULTS
+----------------------------------------------------------------------
+
+Rank: 1
+ID: 1877
+Name: Office Leather Sofa NA0155
+Category: office-chairs
+Style: Classic
+Material: Leather
+Price: 16647.0
+BM25 Score: 6.4619
+Relevant: False
+
+Rank: 2
+ID: 1880
+Name: Office Leather Sofa Set NA0150
+Category: office-chairs
+Style: Modern
+Material: Leather
+Price: 22385.0
+BM25 Score: 6.1971
+Relevant: False
+
+Rank: 3
+ID: 1282
+Name: modern sofa leather white na0146
+Category: sofa-and-armchair
+Style: Scandinavian
+Material: S: leather
+Price: 12600.0
+BM25 Score: 5.9537
+Relevant: False
+
+Rank: 4
+ID: 1875
+Name: Sofa Desk NA0153
+Category: office-chairs
+Style: Modern
+Material: Leather
+Price: 18347.0
+BM25 Score: 5.4997
+Relevant: False
+
+Rank: 5
+ID: 1878
+Name: Office Sofa NA0154
+Category: office-chairs
+Style: Classic
+Material: Leather
+Price: 16647.0
+BM25 Score: 5.4997
+Relevant: False
+
+Rank: 6
+ID: 1879
+Name: Sofa Desk NA0151
+Category: office-chairs
+Style: Modern
+Material: Leather
+Price: 17634.0
+BM25 Score: 5.4997
+Relevant: False
+
+Rank: 7
+ID: 1881
+Name: Office Sofa NA0149
+Category: office-chairs
+Style: Modern
+Material: Leather
+Price: 12055.0
+BM25 Score: 5.4997
+Relevant: False
+
+Rank: 8
+ID: 1867
+Name: Office Sofa Set NA0247
+Category: office-chairs
+Style: Modern
+Material: Leather
+Price: 21123.0
+BM25 Score: 5.1982
+Relevant: False
+
+Rank: 9
+ID: 1874
+Name: Desktop Sofa Set NA0157
+Category: office-chairs
+Style: Modern
+Material: Leather
+Price: 17715.0
+BM25 Score: 5.1982
+Relevant: False
+
+Rank: 10
+ID: 1876
+Name: Office Sofa Set NA0152
+Category: office-chairs
+Style: Modern
+Material: Leather
+Price: 19344.0
+BM25 Score: 5.1982
+Relevant: False
+
+======================================================================
+TEST CASE 9
+======================================================================
+Query: modern office desk
+Relevant IDs: ['1', '2', '3', '4', '5']
+
+Retrieved IDs:
+['1', '2', '3', '4', '5', '6', '7', '8', '9', '10']
+
+----------------------------------------------------------------------
+METRICS
+----------------------------------------------------------------------
+
+K = 1
+Precision@1: 1.0000
+Recall@1:    0.2000
+Hit@1:       1.0000
+Relevant Retrieved: ['1']
+
+K = 3
+Precision@3: 1.0000
+Recall@3:    0.6000
+Hit@3:       1.0000
+Relevant Retrieved: ['1', '2', '3']
+
+K = 5
+Precision@5: 1.0000
+Recall@5:    1.0000
+Hit@5:       1.0000
+Relevant Retrieved: ['1', '2', '3', '4', '5']
+
+K = 10
+Precision@10: 0.5000
+Recall@10:    1.0000
+Hit@10:       1.0000
+Relevant Retrieved: ['1', '2', '3', '4', '5']
+
+----------------------------------------------------------------------
+TOP RETRIEVED RESULTS
+----------------------------------------------------------------------
+
+Rank: 1
+ID: 1
+Name: TANA DESK VEA23_1
+Category: office desks
+Style: Modern
+Material: Mdf wood
+Price: 21250.0
+BM25 Score: 5.7901
+Relevant: True
+
+Rank: 2
+ID: 2
+Name: TANA DESK VEA23_2
+Category: office desks
+Style: Modern
+Material: Mdf wood
+Price: 23374.0
+BM25 Score: 5.7901
+Relevant: True
+
+Rank: 3
+ID: 3
+Name: TANA DESK VEA23_3
+Category: office desks
+Style: Modern
+Material: Mdf wood
+Price: 25499.0
+BM25 Score: 5.7901
+Relevant: True
+
+Rank: 4
+ID: 4
+Name: Alen DESK VEA25_1
+Category: office desks
+Style: Modern
+Material: Mdf wood
+Price: 18599.0
+BM25 Score: 5.7901
+Relevant: True
+
+Rank: 5
+ID: 5
+Name: Alen DESK VEA25_2
+Category: office desks
+Style: Modern
+Material: Mdf wood
+Price: 21799.0
+BM25 Score: 5.7901
+Relevant: True
+
+Rank: 6
+ID: 6
+Name: Alen DESK VEA25_3
+Category: office desks
+Style: Modern
+Material: Mdf wood
+Price: 22799.0
+BM25 Score: 5.7901
+Relevant: False
+
+Rank: 7
+ID: 7
+Name: Alen DESK VEA25_4
+Category: office desks
+Style: Modern
+Material: Mdf wood
+Price: 24999.0
+BM25 Score: 5.7901
+Relevant: False
+
+Rank: 8
+ID: 8
+Name: DARLA DESK VEA15_1
+Category: office desks
+Style: Modern
+Material: Mdf wood
+Price: 20699.0
+BM25 Score: 5.7901
+Relevant: False
+
+Rank: 9
+ID: 9
+Name: DARLA DESK VEA15_2
+Category: office desks
+Style: Modern
+Material: Mdf wood
+Price: 22799.0
+BM25 Score: 5.7901
+Relevant: False
+
+Rank: 10
+ID: 10
+Name: DARLA DESK VEA15_3
+Category: office desks
+Style: Modern
+Material: Mdf wood
+Price: 24899.0
+BM25 Score: 5.7901
+Relevant: False
+
+======================================================================
+TEST CASE 10
+======================================================================
+Query: classic dining table
+Relevant IDs: ['1052', '1059', '1723', '1729', '1734']
+
+Retrieved IDs:
+['1723', '1729', '1734', '1735', '1736', '1739', '1052', '1059', '1053', '1717']
+
+----------------------------------------------------------------------
+METRICS
+----------------------------------------------------------------------
+
+K = 1
+Precision@1: 1.0000
+Recall@1:    0.2000
+Hit@1:       1.0000
+Relevant Retrieved: ['1723']
+
+K = 3
+Precision@3: 1.0000
+Recall@3:    0.6000
+Hit@3:       1.0000
+Relevant Retrieved: ['1723', '1729', '1734']
+
+K = 5
+Precision@5: 0.6000
+Recall@5:    0.6000
+Hit@5:       1.0000
+Relevant Retrieved: ['1723', '1729', '1734']
+
+K = 10
+Precision@10: 0.5000
+Recall@10:    1.0000
+Hit@10:       1.0000
+Relevant Retrieved: ['1723', '1729', '1734', '1052', '1059']
+
+----------------------------------------------------------------------
+TOP RETRIEVED RESULTS
+----------------------------------------------------------------------
+
+Rank: 1
+ID: 1723
+Name: Dining table MON415
+Category: dining-tables
+Style: Classic
+Material: Beech wood
+Price: 34000.0
+BM25 Score: 9.2206
+Relevant: True
+
+Rank: 2
+ID: 1729
+Name: Dining table MON409
+Category: dining-tables
+Style: Classic
+Material: Beech wood
+Price: 49860.0
+BM25 Score: 9.2206
+Relevant: True
+
+Rank: 3
+ID: 1734
+Name: Dining table MON404
+Category: dining-tables
+Style: Classic
+Material: Beech wood
+Price: 40500.0
+BM25 Score: 9.2206
+Relevant: True
+
+Rank: 4
+ID: 1735
+Name: Dining table MON403
+Category: dining-tables
+Style: Classic
+Material: Beech wood
+Price: 22688.0
+BM25 Score: 9.2206
+Relevant: False
+
+Rank: 5
+ID: 1736
+Name: Dining table MON402
+Category: dining-tables
+Style: Classic
+Material: Beech wood
+Price: 33450.0
+BM25 Score: 9.2206
+Relevant: False
+
+Rank: 6
+ID: 1739
+Name: Dining table MON399
+Category: dining-tables
+Style: Classic
+Material: Beech wood
+Price: 28950.0
+BM25 Score: 9.2206
+Relevant: False
+
+Rank: 7
+ID: 1052
+Name: Strivel Dining Room-KYN-164_1
+Category: dining tables
+Style: Classic
+Material: Red beechwood
+Price: 28181.0
+BM25 Score: 8.8511
+Relevant: True
+
+Rank: 8
+ID: 1059
+Name: Bravel Dining Room with 4 Chairs-FH3_1
+Category: dining tables
+Style: Classic
+Material: Beechwood + mdf laminated with melamine.
+Price: 27635.0
+BM25 Score: 6.8253
+Relevant: True
+
+Rank: 9
+ID: 1053
+Name: Olster Dining Room-MUB3_1
+Category: dining tables
+Style: Scandinavian
+Material: S:
+Price: 25399.0
+BM25 Score: 5.4863
+Relevant: False
+
+Rank: 10
+ID: 1717
+Name: Dining table MON421
+Category: dining-tables
+Style: Minimalist
+Material: Beech wood
+Price: 18900.0
+BM25 Score: 5.4603
+Relevant: False
+
+
+======================================================================
+FINAL BM25 EVALUATION
+======================================================================
+
+Total Test Cases: 10
+
+----------------------------------------------------------------------
+K = 1
+Average Precision@1: 0.2000
+Average Recall@1:    0.0400
+Average Hit@1:       0.2000
+
+----------------------------------------------------------------------
+K = 3
+Average Precision@3: 0.2000
+Average Recall@3:    0.1200
+Average Hit@3:       0.2000
+
+----------------------------------------------------------------------
+K = 5
+Average Precision@5: 0.1600
+Average Recall@5:    0.1600
+Average Hit@5:       0.2000
+
+----------------------------------------------------------------------
+K = 10
+Average Precision@10: 0.1000
+Average Recall@10:    0.2000
+Average Hit@10:       0.2000
+
+======================================================================
+END OF EVALUATION
+======================================================================

@@ -118,3 +118,14 @@ class CohereProvider(BaseLLMProvider):
         )
 
         return response.embeddings.float_
+
+    def get_langchain_model(self, tools: Optional[list] = None):
+        """Returns a LangChain compatible Cohere model, optionally bound with tools."""
+        from langchain_cohere import ChatCohere
+        llm = ChatCohere(
+            cohere_api_key=self.api_key,
+            model=self.model_name
+        )
+        if tools:
+            return llm.bind_tools(tools)
+        return llm
