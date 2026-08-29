@@ -4,15 +4,12 @@ from src.config.logs import logger
 from src.SqliteDatabase.sqliteDatabase import furnitureCRUD
 from src.preprocessing.nlp_pipeline import FurnitureNLPPipeline
 
-_stemmer = PorterStemmer()
+stemmer = PorterStemmer()
 
-def _stem_tokens(tokens: list[str]) -> list[str]:
-    """Stem a list of tokens using PorterStemmer, ignoring hyphens as word separators."""
-    result = []
-    for token in tokens:
-        for part in token.replace("-", " ").split():
-            result.append(_stemmer.stem(part))
-    return result
+def tokenize(text):
+    """Split on spaces and hyphens, then stem each word."""
+    words = text.lower().replace("-", " ").split()
+    return [stemmer.stem(w) for w in words]
 
 
 class FurnitureBM25Retriever:
@@ -34,9 +31,8 @@ class FurnitureBM25Retriever:
             str(record.material).lower().strip(),
             str(record.style).lower().strip(),
         ]
-        furniture_text = " ".join(part for part in parts if part)
-        raw_tokens = furniture_text.split()
-        return _stem_tokens(raw_tokens)
+        text = " ".join(parts)
+        return tokenize(text)
 
     def build_index(self):
         logger.info("Loading furniture from SQLite to build BM25 index")

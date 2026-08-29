@@ -48,7 +48,7 @@ class NLPGuard:
             candidate_labels = ["furniture shopping", "interior design", "greetings and pleasantries", "asking for help", "furniture recommendations","color and style advice"]
             result = self.topic_pipeline(text, candidate_labels)            
             highest_score = result['scores'][0]
-            return highest_score < 0.2
+            return highest_score < 0.4
         except Exception as e:
             logger.error(f"NLP Guard Topic Error: {e}")
             return False

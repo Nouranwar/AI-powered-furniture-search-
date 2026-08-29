@@ -39,7 +39,7 @@ def get_options(category: str = None, style: str = None, material: str = None):
         category = category.lower()
         filtered_items = []
         for i in items:
-            if i.category and i.category.lower() == category:
+            if i.category and category in i.category.lower():
                 filtered_items.append(i)
         items = filtered_items
             
@@ -47,7 +47,7 @@ def get_options(category: str = None, style: str = None, material: str = None):
         style = style.lower()
         filtered_items = []
         for i in items:
-            if i.style and i.style.lower() == style:
+            if i.style and style in i.style.lower():
                 filtered_items.append(i)
         items = filtered_items
         
@@ -55,7 +55,7 @@ def get_options(category: str = None, style: str = None, material: str = None):
         material = material.lower()
         filtered_items = []
         for i in items:
-            if i.material and i.material.lower() == material:
+            if i.material and material in i.material.lower():
                 filtered_items.append(i)
         items = filtered_items
 
@@ -95,7 +95,9 @@ def search_furniture(name: str = None, category: str = None, style: str = None, 
 
     results = []
     for i in range(len(bm25_retriever.records)):
-        results.append((bm25_retriever.records[i], float(scores[i])))
+        score = float(scores[i])
+        if score > 0:
+            results.append((bm25_retriever.records[i], score))
 
     results.sort(key=lambda item: item[1], reverse=True)    
     top = results[:6]
