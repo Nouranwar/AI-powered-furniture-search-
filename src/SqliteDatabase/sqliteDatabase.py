@@ -18,6 +18,7 @@ class furnitureCRUD:
             logger.error("Error occurred while adding new furniture: %s", e)
             session.rollback()
             return None
+            
 
     def get_all_furniture(self):
         try:

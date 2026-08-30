@@ -1,6 +1,7 @@
 import asyncio
 import numpy as np
 
+from src.SqliteDatabase.sqliteDatabase import furnitureCRUD
 from src.models.siglip import SigLIPEmbedder
 from src.database.qdrant.connection import QdrantConnection
 from src.database.qdrant.qdrant_repo import QdrantRepo
@@ -18,54 +19,139 @@ OUTPUT_FILE = "siglip_evaluation_results.txt"
 
 
 # ============================================================
-# Test Cases
+# Test Queries
 # ============================================================
-# IMPORTANT:
-# relevant_ids must be the IDs that are actually relevant
-# to each query in your database.
+# Instead of hand-typing relevant_ids for every query (slow, and
+# goes stale the moment the catalog changes), each query just
+# states which category / style / normalized_material it expects.
+# build_ground_truth() below scans the live SQLite table and
+# computes the actual relevant_ids fresh on every run, using the
+# normalized_material column you already built.
+#
+# Leave a field as None/omit it to not filter on it (e.g. "Modern
+# office desk" doesn't care about material).
 
-TEST_CASES = [
+TEST_QUERIES = [
     {
         "query": "Scandinavian wooden chair",
-        "relevant_ids": ["922", "923", "926", "929", "937"]
+        "category": "chair",
+        "style": "scandinavian",
+        "material": "wood",
     },
     {
-        "query": "minimalist wooden office desk",
-        "relevant_ids": ["12", "13"]
+        "query": "Minimalist wooden office desk",
+        "category": "desk",
+        "style": "minimalist",
+        "material": "wood",
     },
     {
-        "query": "industrial metal chair",
-        "relevant_ids": ["1014", "1016"]
+        "query": "Industrial metal chair",
+        "category": "chair",
+        "style": "industrial",
+        "material": "metal",
     },
     {
-        "query": "modern wooden coffee table",
-        "relevant_ids": ["839", "845", "852", "854", "908"]
+        "query": "Modern metal coffee table",
+        "category": "coffee table",
+        "style": "modern",
+        "material": "metal",
     },
     {
-        "query": "modern metal coffee table",
-        "relevant_ids": ["676", "678", "745", "796", "804"]
-    },
-    {
-        "query": "minimalist wooden bed",
-        "relevant_ids": ["225", "240", "241", "242", "243"]
+        "query": "Modern wooden coffee table",
+        "category": "coffee table",
+        "style": "modern",
+        "material": "wood",
     },
     {
         "query": "Scandinavian wooden coffee table",
-        "relevant_ids": ["631", "632", "633", "636", "640"]
+        "category": "coffee table",
+        "style": "scandinavian",
+        "material": "wood",
     },
     {
-        "query": "minimalist leather sofa",
-        "relevant_ids": ["1281"]
+        "query": "Minimalist leather sofa",
+        "category": "sofa",
+        "style": "minimalist",
+        "material": "leather",
     },
     {
-        "query": "modern office desk",
-        "relevant_ids": ["1", "2", "3", "4", "5"]
+        "query": "Modern office desk",
+        "category": "desk",
+        "style": "modern",
+        "material": None,
     },
     {
-        "query": "classic dining table",
-        "relevant_ids": ["1052", "1059", "1723", "1729", "1734"]
-    }
+        "query": "Classic dining table",
+        "category": "dining table",
+        "style": "classic",
+        "material": None,
+    },
+    {
+        "query": "Scandinavian office chair",
+        "category": "chair",
+        "style": "scandinavian",
+        "material": None,
+    },
 ]
+
+
+# ============================================================
+# Ground Truth Builder
+# ============================================================
+
+def build_ground_truth(furniture_items, test_queries):
+    """
+    For each test query, walk the full furniture table once and
+    collect every item whose category / style / normalized_material
+    match what the query expects.
+
+    - category / style: case-insensitive substring match, so
+      "coffee table" matches a category field of "Coffee Table".
+    - material: exact match against one of the comma-separated
+      tokens in normalized_material (e.g. "wood" matches
+      "wood, metal" but not "leather").
+
+    Returns a list of {"query": ..., "relevant_ids": set(...)} in
+    the same order as test_queries, ready to feed into evaluate().
+    """
+
+    ground_truth = []
+
+    for test in test_queries:
+
+        wanted_category = (test.get("category") or "").lower().strip()
+        wanted_style = (test.get("style") or "").lower().strip()
+        wanted_material = (test.get("material") or "").lower().strip()
+
+        relevant_ids = set()
+
+        for item in furniture_items:
+
+            category = (item.category or "").lower()
+            style = (item.style or "").lower()
+            normalized_material = (item.normalized_material or "").lower()
+            material_tokens = [
+                token.strip()
+                for token in normalized_material.split(",")
+            ]
+
+            if wanted_category and wanted_category not in category:
+                continue
+
+            if wanted_style and wanted_style not in style:
+                continue
+
+            if wanted_material and wanted_material not in material_tokens:
+                continue
+
+            relevant_ids.add(str(item.id))
+
+        ground_truth.append({
+            "query": test["query"],
+            "relevant_ids": relevant_ids,
+        })
+
+    return ground_truth
 
 
 # ============================================================
@@ -167,6 +253,26 @@ def hit_at_k(
 async def evaluate():
 
     # --------------------------------------------------------
+    # Load furniture from SQLite and build ground truth
+    # --------------------------------------------------------
+
+    crud = furnitureCRUD()
+    furniture_items = crud.get_all_furniture()
+
+    ground_truth = build_ground_truth(
+        furniture_items,
+        TEST_QUERIES
+    )
+
+    for test_case in ground_truth:
+        if not test_case["relevant_ids"]:
+            print(
+                f"WARNING: query '{test_case['query']}' matched "
+                f"0 items in the database -- check the category/"
+                f"style/material filters for that query."
+            )
+
+    # --------------------------------------------------------
     # Connect to Qdrant
     # --------------------------------------------------------
 
@@ -233,7 +339,7 @@ async def evaluate():
 
         file.write(
             f"Number of Test Cases: "
-            f"{len(TEST_CASES)}\n\n"
+            f"{len(ground_truth)}\n\n"
         )
 
         # ====================================================
@@ -241,16 +347,12 @@ async def evaluate():
         # ====================================================
 
         for test_number, test_case in enumerate(
-            TEST_CASES,
+            ground_truth,
             start=1
         ):
 
             query = test_case["query"]
-
-            relevant_ids = {
-                str(item_id)
-                for item_id in test_case["relevant_ids"]
-            }
+            relevant_ids = test_case["relevant_ids"]
 
             # ------------------------------------------------
             # Test Case Header
@@ -276,7 +378,7 @@ async def evaluate():
             )
 
             file.write(
-                f"Relevant IDs: "
+                f"Relevant IDs in DB ({len(relevant_ids)} total): "
                 f"{sorted(relevant_ids)}\n"
             )
 
@@ -384,7 +486,9 @@ async def evaluate():
                 )
 
                 file.write(
-                    f"Relevant Retrieved: "
+                    f"Items returned that were relevant "
+                    f"({len(relevant_retrieved)} of "
+                    f"{len(retrieved_at_k)} retrieved): "
                     f"{relevant_retrieved}\n"
                 )
 
@@ -485,7 +589,7 @@ async def evaluate():
 
         file.write(
             f"\nTotal Test Cases: "
-            f"{len(TEST_CASES)}\n"
+            f"{len(ground_truth)}\n"
         )
 
         # ----------------------------------------------------

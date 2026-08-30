@@ -6,6 +6,7 @@ from transformers import AutoModel, AutoProcessor
 
 from .embedders import EmbeddingModel
 
+
 class SigLIPEmbedder(EmbeddingModel):
     def __init__(self, device: str = "cpu"):
         super().__init__("google/siglip-base-patch16-224", device)
@@ -25,31 +26,49 @@ class SigLIPEmbedder(EmbeddingModel):
         inputs = self.processor(images=image, return_tensors="pt").to(self.device)
         try:
             with torch.no_grad():
-                vision_outputs = self.model.vision_model(pixel_values=inputs["pixel_values"])
-                image_features = vision_outputs.pooler_output
+                # IMPORTANT: use get_image_features(), not
+                # self.model.vision_model(...).pooler_output.
+                # The latter returns the raw vision-encoder pooled output
+                # *before* the visual projection head, which puts it in a
+                # different vector space than the text embeddings from
+                # get_text_features() (which does apply the text projection).
+                # That mismatch silently breaks cross-modal cosine similarity
+                # -- text and image vectors were never trained to compare
+                # against each other unless both go through their projection
+                # heads into the shared embedding space.
+                image_features = self.model.get_image_features(**inputs)
+                if not torch.is_tensor(image_features):
+                    image_features = image_features.pooler_output
                 image_features = torch.nn.functional.normalize(image_features, p=2, dim=-1)
         except Exception:
             logger.exception("Error during embedding extraction")
             raise
         return image_features.squeeze(0).detach().cpu().numpy().astype(np.float32)
-
+ 
     def get_text_embedding(self, text: str) -> list[float]:
         inputs = self.processor(
-            text = [text],
+            text=[text],
             padding="max_length",
             truncation=True,          # avoids errors if text exceeds model's max length
-            max_length=64,            # SigLIP's default text context length 
+            max_length=64,            # SigLIP's default text context length
             return_tensors="pt"
         ).to(self.device)
-
-        with torch.no_grad():
-            outputs = self.model.get_text_features(**inputs)
-        # Extract the tensor from the output object
-        embedding = outputs.pooler_output if hasattr(outputs, "pooler_output") else outputs[0]
-
-        embedding = embedding / embedding.norm(p=2, dim=-1, keepdim=True)
-
-        return embedding[0].cpu().tolist()
-        
-
-
+        try:
+            with torch.no_grad():
+                # Use get_text_features(), the counterpart to
+                # get_image_features() above -- both apply their respective
+                # projection head, which is what puts text and image
+                # embeddings into the same shared space SigLIP was actually
+                # trained to align. Calling text_model(...).pooler_output
+                # directly (like vision_model(...).pooler_output) skips that
+                # projection and returns two embeddings that were never
+                # trained to be comparable to each other.
+                text_features = self.model.get_text_features(**inputs)
+                if not torch.is_tensor(text_features):
+                    text_features = text_features.pooler_output
+                text_features = torch.nn.functional.normalize(text_features, p=2, dim=-1)
+        except Exception:
+            logger.exception("Error during embedding extraction")
+            raise
+        return text_features.squeeze(0).detach().cpu().tolist()
+ 

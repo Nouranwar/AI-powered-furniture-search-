@@ -51,6 +51,7 @@ try:
         style = Column(String , nullable=False)
         processed = Column(Boolean, nullable=False , default=False)  #is used to indicate whether the product has been processed or not
         product_image= Column(String , nullable=False) #is the path to the image of the product
+        normalized_material = Column(String , nullable=False)
 except Exception as e:
     logger.error("Error occurred while creating the furniture table: %s", e)
 
@@ -62,9 +63,12 @@ try:
     class furnitureCRUD(ABC):
         
         @abstractmethod
-        def create_furniture(self, name, category, width, height, depth, material, price, style, product_image):
+        def create_furniture(self, name, category, width, height, depth, material, price, style, product_image,normalized_material ):
             pass
 
+        @abstractmethod
+        def create_normalized_material(self,normalized_material ):
+            pass
         @abstractmethod
         def get_all_furniture(self):
             pass
