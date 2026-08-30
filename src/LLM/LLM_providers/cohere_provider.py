@@ -1,21 +1,26 @@
 from typing import Optional
-from venv import logger
 
 import cohere
 
-from src.LLM.base_class import BaseLLMProvider, LLMResponse, EmbeddingResponse
+from src.LLM.base_class import (
+    BaseLLMProvider,
+    LLMResponse,
+    EmbeddingResponse
+)
 
 
 class CohereProvider(BaseLLMProvider):
+
     def __init__(
         self,
         model_name: str = "command-r7b-12-2024",
-        embedding_model: str = "embed-v4.0",
+        embed_model_name: str = "embed-v4.0",
         api_key: Optional[str] = None,
         timeout: int = 120,
         **kwargs
     ):
         super().__init__(
+            embed_model_name=embed_model_name,
             model_name=model_name,
             api_key=api_key,
             timeout=timeout,
@@ -25,15 +30,16 @@ class CohereProvider(BaseLLMProvider):
         if not self.api_key:
             raise ValueError("Cohere API key is required")
 
-        self.embedding_model = embedding_model
-        self.client = cohere.ClientV2(api_key=self.api_key, timeout=self.timeout)
+        self.client = cohere.ClientV2(
+            api_key=self.api_key,
+            timeout=self.timeout
+        )
 
     def is_available(self) -> bool:
         try:
-            # lightweight call to confirm the key/connection works
             self.client.models.list(endpoint="chat")
             return True
-        except Exception:  # noqa: BLE001
+        except Exception:
             return False
 
     def generateText(
@@ -64,9 +70,9 @@ class CohereProvider(BaseLLMProvider):
             max_tokens=max_tokens
         )
 
-        # Cohere's chat response can contain multiple blocks, but we only want the text blocks
         content = "".join(
-            block.text for block in response.message.content
+            block.text
+            for block in response.message.content
             if getattr(block, "type", None) == "text"
         )
 
@@ -74,13 +80,16 @@ class CohereProvider(BaseLLMProvider):
             content=content,
             model=self.model_name,
             provider="cohere",
-            raw=response.dict() if hasattr(response, "dict") else None
+            raw=response.dict()
+            if hasattr(response, "dict")
+            else None
         )
 
     def embed(self, text: str) -> EmbeddingResponse:
+
         response = self.client.embed(
             texts=[text],
-            model=self.embedding_model,
+            model=self.embed_model_name,
             input_type="search_document",
             embedding_types=["float"]
         )
@@ -89,14 +98,34 @@ class CohereProvider(BaseLLMProvider):
 
         return EmbeddingResponse(
             embedding=vector,
-            model=self.embedding_model,
+            model=self.embed_model_name,
             provider="cohere",
-            raw=response.dict() if hasattr(response, "dict") else None
+            raw=response.dict()
+            if hasattr(response, "dict")
+            else None
         )
-    def generate_safe(self, prompt: str, **kwargs) -> LLMResponse | None:
-        try:
-            self._validate_prompt(prompt)
-            return self.generateText(prompt, **kwargs)
-        except Exception: # noqa: BLE001
-            logger.exception("[%s] generateText() failed", self.__class__.__name__)
-            return None
+
+    def embed_batch(
+        self,
+        texts: list[str]
+    ) -> list[list[float]]:
+
+        response = self.client.embed(
+            texts=texts,
+            model=self.embed_model_name,
+            input_type="search_document",
+            embedding_types=["float"]
+        )
+
+        return response.embeddings.float_
+
+    def get_langchain_model(self, tools: Optional[list] = None):
+        """Returns a LangChain compatible Cohere model, optionally bound with tools."""
+        from langchain_cohere import ChatCohere
+        llm = ChatCohere(
+            cohere_api_key=self.api_key,
+            model=self.model_name
+        )
+        if tools:
+            return llm.bind_tools(tools)
+        return llm

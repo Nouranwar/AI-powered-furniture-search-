@@ -1,8 +1,7 @@
-import logging
+from src.config.logs import logger
 
 from qdrant_client import AsyncQdrantClient
 
-logger = logging.getLogger(__name__)
 
 class QdrantConnection:
      def __init__(self, host: str, port: int):

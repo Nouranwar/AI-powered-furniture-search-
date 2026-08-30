@@ -1,0 +1,1306 @@
+BM25 LLM-AS-A-JUDGE EVALUATION
+================================================================================
+
+METHOD: Pure LLM intelligence with examples
+Each attribute evaluated INDEPENDENTLY
+JUDGE_BATCH_SIZE: 3
+MAX_RETRIES: 2
+BATCH_DELAY: 2s
+
+
+================================================================================
+TEST 1
+================================================================================
+Query: Scandinavian wooden chair
+
+RESULTS:
+--------------------------------------------------------------------------------
+
+Rank 1: Wooden Table M0120
+  Category: tables-living-room
+  Material: High quality imported mdf
+  Style: Scandinavian
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 4.1275
+
+Rank 2: Wooden Wardrobe M0735
+  Category: wardrobes-bedroom
+  Material: High quality imported mdf
+  Style: Scandinavian
+  Category Match: False
+  Material Match: True
+  Style Match: True
+  Score: 2/3
+  Reasoning: Category: False, Material: True, Style: True
+  BM25 Score: 4.1275
+
+Rank 3: Wooden Wardrobe M0733
+  Category: wardrobes-bedroom
+  Material: High quality imported mdf
+  Style: Scandinavian
+  Category Match: False
+  Material Match: True
+  Style Match: True
+  Score: 2/3
+  Reasoning: Category: False, Material: True, Style: True
+  BM25 Score: 4.1275
+
+Rank 4: Wooden Wardrobe M0730
+  Category: wardrobes-bedroom
+  Material: High quality imported mdf
+  Style: Scandinavian
+  Category Match: False
+  Material Match: False
+  Style Match: True
+  Score: 1/3
+  Reasoning: Category: False, Material: False, Style: True
+  BM25 Score: 4.1275
+
+Rank 5: Wooden Wardrobe M0729
+  Category: wardrobes-bedroom
+  Material: High quality imported mdf
+  Style: Scandinavian
+  Category Match: False
+  Material Match: False
+  Style Match: True
+  Score: 1/3
+  Reasoning: Category: False, Material: False, Style: True
+  BM25 Score: 4.1275
+
+Rank 6: Wooden Wardrobe M0726
+  Category: wardrobes-bedroom
+  Material: High quality imported mdf
+  Style: Scandinavian
+  Category Match: False
+  Material Match: False
+  Style Match: True
+  Score: 1/3
+  Reasoning: Category: False, Material: False, Style: True
+  BM25 Score: 4.1275
+
+Rank 7: Wooden Wardrobe M0710
+  Category: wardrobes-bedroom
+  Material: High quality imported mdf
+  Style: Scandinavian
+  Category Match: False
+  Material Match: False
+  Style Match: True
+  Score: 1/3
+  Reasoning: Category: False, Material: False, Style: True
+  BM25 Score: 4.1275
+
+Rank 8: Wooden Wardrobe M0352
+  Category: wardrobes-bedroom
+  Material: High quality imported mdf
+  Style: Scandinavian
+  Category Match: False
+  Material Match: False
+  Style Match: True
+  Score: 1/3
+  Reasoning: Category: False, Material: False, Style: True
+  BM25 Score: 4.1275
+
+Rank 9: Wooden Wardrobe M0342
+  Category: wardrobes-bedroom
+  Material: High quality imported mdf
+  Style: Scandinavian
+  Category Match: False
+  Material Match: False
+  Style Match: True
+  Score: 1/3
+  Reasoning: Category: False, Material: False, Style: True
+  BM25 Score: 4.1275
+
+Rank 10: Wooden Wardrobe M0332
+  Category: wardrobes-bedroom
+  Material: High quality imported mdf
+  Style: Scandinavian
+  Category Match: False
+  Material Match: True
+  Style Match: True
+  Score: 2/3
+  Reasoning: Category: False, Material: True, Style: True
+  BM25 Score: 4.1275
+
+METRICS:
+MRR: 1.0000
+NDCG@5: 1.0000
+Hit@5: 1.0000
+
+RELEVANCE DISTRIBUTION:
+  Score 0: 0 (0.0%)
+  Score 1: 6 (60.0%)
+  Score 2: 3 (30.0%)
+  Score 3: 1 (10.0%)
+
+================================================================================
+TEST 2
+================================================================================
+Query: Minimalist wooden office desk
+
+RESULTS:
+--------------------------------------------------------------------------------
+
+Rank 1: Forrix Set of Desk and Office Chair-BU12_1
+  Category: office chairs
+  Material: Mdf wood
+  Style: Minimalist
+  Category Match: False
+  Material Match: True
+  Style Match: True
+  Score: 2/3
+  Reasoning: Category: False, Material: True, Style: True
+  BM25 Score: 5.6363
+
+Rank 2: Melven Set of Desk and Office Chair-BU11_1
+  Category: office chairs
+  Material: Mdf wood
+  Style: Minimalist
+  Category Match: False
+  Material Match: True
+  Style Match: True
+  Score: 2/3
+  Reasoning: Category: False, Material: True, Style: True
+  BM25 Score: 5.6363
+
+Rank 3: TANA DESK VEA23_1
+  Category: office desks
+  Material: Mdf wood
+  Style: Modern
+  Category Match: True
+  Material Match: True
+  Style Match: False
+  Score: 2/3
+  Reasoning: Category: True, Material: True, Style: False
+  BM25 Score: 5.3866
+
+Rank 4: TANA DESK VEA23_2
+  Category: office desks
+  Material: Mdf wood
+  Style: Modern
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 5.3866
+
+Rank 5: TANA DESK VEA23_3
+  Category: office desks
+  Material: Mdf wood
+  Style: Modern
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 5.3866
+
+Rank 6: Alen DESK VEA25_1
+  Category: office desks
+  Material: Mdf wood
+  Style: Modern
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 5.3866
+
+Rank 7: Alen DESK VEA25_2
+  Category: office desks
+  Material: Mdf wood
+  Style: Modern
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 5.3866
+
+Rank 8: Alen DESK VEA25_3
+  Category: office desks
+  Material: Mdf wood
+  Style: Modern
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 5.3866
+
+Rank 9: Alen DESK VEA25_4
+  Category: office desks
+  Material: Mdf wood
+  Style: Modern
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 5.3866
+
+Rank 10: DARLA DESK VEA15_1
+  Category: office desks
+  Material: Mdf wood
+  Style: Modern
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 5.3866
+
+METRICS:
+MRR: 1.0000
+NDCG@5: 0.7883
+Hit@5: 1.0000
+
+RELEVANCE DISTRIBUTION:
+  Score 0: 0 (0.0%)
+  Score 1: 0 (0.0%)
+  Score 2: 3 (30.0%)
+  Score 3: 7 (70.0%)
+
+================================================================================
+TEST 3
+================================================================================
+Query: Industrial metal chair
+
+RESULTS:
+--------------------------------------------------------------------------------
+
+Rank 1: Vital Bed-S4_1
+  Category: beds
+  Material: Metal + muski wood
+  Style: Industrial
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 6.7178
+
+Rank 2: Elixir Bed-S5_1
+  Category: beds
+  Material: Metal + muski wood
+  Style: Industrial
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 6.7178
+
+Rank 3: Infinite Bed-S6_1
+  Category: beds
+  Material: Metal + muski wood
+  Style: Industrial
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 6.7178
+
+Rank 4: Chair NA0143
+  Category: office-chairs
+  Material: Leather
+  Style: Industrial
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 6.4040
+
+Rank 5: MC.MW-07 Chair – Black
+  Category: office-chairs
+  Material: Leather
+  Style: Industrial
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 5.7019
+
+Rank 6: MC.MW-06 Chair – Black
+  Category: office-chairs
+  Material: Leather
+  Style: Industrial
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 5.7019
+
+Rank 7: MC.MW-05 Chair – Black
+  Category: office-chairs
+  Material: Leather
+  Style: Industrial
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 5.7019
+
+Rank 8: Bar Chair NA0015
+  Category: office-chairs
+  Material: Imported leather
+  Style: Industrial
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 5.7019
+
+Rank 9: Vance Office Chair 50x50x80 Black_1
+  Category: office chairs
+  Material: Mesh + metal
+  Style: Minimalist
+  Category Match: True
+  Material Match: False
+  Style Match: False
+  Score: 1/3
+  Reasoning: Category: True, Material: False, Style: False
+  BM25 Score: 5.2584
+
+Rank 10: Office chair na0252
+  Category: office-chairs
+  Material: Basic material: steel legs
+  Style: Industrial
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 5.1386
+
+METRICS:
+MRR: 1.0000
+NDCG@5: 1.0000
+Hit@5: 1.0000
+
+RELEVANCE DISTRIBUTION:
+  Score 0: 0 (0.0%)
+  Score 1: 1 (10.0%)
+  Score 2: 0 (0.0%)
+  Score 3: 9 (90.0%)
+
+================================================================================
+TEST 4
+================================================================================
+Query: Modern metal coffee table
+
+RESULTS:
+--------------------------------------------------------------------------------
+
+Rank 1: Tresten Coffee Table-S26_1
+  Category: table
+  Material: Metal + glass
+  Style: Minimalist
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 6.9195
+
+Rank 2: Breeze Coffee Table-S69
+  Category: table
+  Material: Metal + glass
+  Style: Minimalist
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 6.9195
+
+Rank 3: Aura Coffee Table-S70
+  Category: table
+  Material: Metal + marble
+  Style: Minimalist
+  Category Match: True
+  Material Match: False
+  Style Match: True
+  Score: 2/3
+  Reasoning: Category: True, Material: False, Style: True
+  BM25 Score: 6.9195
+
+Rank 4: Redolf Coffee Table-S10_1
+  Category: table
+  Material: Metal + mdf wood
+  Style: Minimalist
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 6.5777
+
+Rank 5: Glow Coffee Table-CT005_1
+  Category: table
+  Material: Mdf wood + metal
+  Style: Minimalist
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 6.5777
+
+Rank 6: Coree Coffee Table-CT012_1
+  Category: table
+  Material: Mdf wood + metal
+  Style: Minimalist
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 6.5777
+
+Rank 7: Summit Coffee Table-CT026_1
+  Category: table
+  Material: Mdf wood + metal
+  Style: Minimalist
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 6.5777
+
+Rank 8: Crest Set of 2 Coffee Tables-CT001_1
+  Category: table
+  Material: Mdf wood + metal
+  Style: Minimalist
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 5.7288
+
+Rank 9: Sphere Set of 3 Coffee Tables-CT003_1
+  Category: table
+  Material: Mdf wood + metal
+  Style: Minimalist
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 5.7288
+
+Rank 10: Israr Chair-raw065_1
+  Category: chairs
+  Material: Metal
+  Style: Minimalist
+  Category Match: False
+  Material Match: True
+  Style Match: True
+  Score: 2/3
+  Reasoning: Category: False, Material: True, Style: True
+  BM25 Score: 4.3775
+
+METRICS:
+MRR: 1.0000
+NDCG@5: 0.9763
+Hit@5: 1.0000
+
+RELEVANCE DISTRIBUTION:
+  Score 0: 0 (0.0%)
+  Score 1: 0 (0.0%)
+  Score 2: 2 (20.0%)
+  Score 3: 8 (80.0%)
+
+================================================================================
+TEST 5
+================================================================================
+Query: Modern wooden coffee table
+
+RESULTS:
+--------------------------------------------------------------------------------
+
+Rank 1: Wooden Coffee  Table M0229
+  Category: tables-living-room
+  Material: High quality imported mdf
+  Style: Minimalist
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 5.4894
+
+Rank 2: Wooden Table M0226
+  Category: tables-living-room
+  Material: High quality imported mdf
+  Style: Modern
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 4.4195
+
+Rank 3: Wooden modern Table  M0230
+  Category: tables-living-room
+  Material: High quality imported mdf
+  Style: Minimalist
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 4.2115
+
+Rank 4: ALINA COFFEE TABLE C06_1
+  Category: table
+  Material: 
+  Style: Minimalist
+  Category Match: True
+  Material Match: False
+  Style Match: True
+  Score: 2/3
+  Reasoning: Category: True, Material: False, Style: True
+  BM25 Score: 4.1597
+
+Rank 5: ALINA COFFEE TABLE C10_1
+  Category: table
+  Material: 
+  Style: Minimalist
+  Category Match: True
+  Material Match: False
+  Style Match: True
+  Score: 2/3
+  Reasoning: Category: True, Material: False, Style: True
+  BM25 Score: 4.1597
+
+Rank 6: ALINA COFFEE TABLE C11_1
+  Category: table
+  Material: 
+  Style: Minimalist
+  Category Match: True
+  Material Match: False
+  Style Match: True
+  Score: 2/3
+  Reasoning: Category: True, Material: False, Style: True
+  BM25 Score: 4.1597
+
+Rank 7: ALINA COFFEE TABLE C13_1
+  Category: table
+  Material: 
+  Style: Scandinavian
+  Category Match: True
+  Material Match: False
+  Style Match: True
+  Score: 2/3
+  Reasoning: Category: True, Material: False, Style: True
+  BM25 Score: 4.1597
+
+Rank 8: ALINA COFFEE TABLE C25_1
+  Category: table
+  Material: 
+  Style: Minimalist
+  Category Match: True
+  Material Match: False
+  Style Match: True
+  Score: 2/3
+  Reasoning: Category: True, Material: False, Style: True
+  BM25 Score: 4.1597
+
+Rank 9: ALINA COFFEE TABLE C26_1
+  Category: table
+  Material: 
+  Style: Minimalist
+  Category Match: True
+  Material Match: False
+  Style Match: True
+  Score: 2/3
+  Reasoning: Category: True, Material: False, Style: True
+  BM25 Score: 4.1597
+
+Rank 10: ARANZA COFFEE TABLE-RT1026
+  Category: table
+  Material: Steel
+  Style: Modern
+  Category Match: False
+  Material Match: False
+  Style Match: True
+  Score: 1/3
+  Reasoning: Category: False, Material: False, Style: True
+  BM25 Score: 4.0487
+
+METRICS:
+MRR: 1.0000
+NDCG@5: 1.0000
+Hit@5: 1.0000
+
+RELEVANCE DISTRIBUTION:
+  Score 0: 0 (0.0%)
+  Score 1: 1 (10.0%)
+  Score 2: 6 (60.0%)
+  Score 3: 3 (30.0%)
+
+================================================================================
+TEST 6
+================================================================================
+Query: Scandinavian wooden coffee table
+
+RESULTS:
+--------------------------------------------------------------------------------
+
+Rank 1: ALINA COFFEE TABLE C13_1
+  Category: table
+  Material: 
+  Style: Scandinavian
+  Category Match: True
+  Material Match: False
+  Style Match: True
+  Score: 2/3
+  Reasoning: Category: True, Material: False, Style: True
+  BM25 Score: 5.8410
+
+Rank 2: Wooden Coffee  Table M0229
+  Category: tables-living-room
+  Material: High quality imported mdf
+  Style: Minimalist
+  Category Match: True
+  Material Match: True
+  Style Match: False
+  Score: 2/3
+  Reasoning: Category: True, Material: True, Style: False
+  BM25 Score: 5.4894
+
+Rank 3: Wooden Table M0120
+  Category: tables-living-room
+  Material: High quality imported mdf
+  Style: Scandinavian
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 5.4681
+
+Rank 4: Kamilz Coffee Table-TB1013-EX0315_1
+  Category: table
+  Material: Mdf wood
+  Style: Scandinavian
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 4.9903
+
+Rank 5: Jaklen Coffee Table-DN108_1
+  Category: table
+  Material: Mdf wood
+  Style: Scandinavian
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 4.9903
+
+Rank 6: Kaven Coffee Table-DN103_1
+  Category: table
+  Material: Mdf wood
+  Style: Scandinavian
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 4.9903
+
+Rank 7: Selma Coffee Table-CP821_1
+  Category: table
+  Material: Mdf wood
+  Style: Scandinavian
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 4.9903
+
+Rank 8: Ruthie Coffee Table-CP811_1
+  Category: table
+  Material: Mdf wood
+  Style: Scandinavian
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 4.9903
+
+Rank 9: Mindy Coffee Table-CP804_1
+  Category: table
+  Material: Mdf wood
+  Style: Scandinavian
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 4.9903
+
+Rank 10: Hollienn Coffee Table-TB1031-EX0312_1
+  Category: table
+  Material: Mdf wood
+  Style: Scandinavian
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 4.9903
+
+METRICS:
+MRR: 1.0000
+NDCG@5: 0.8127
+Hit@5: 1.0000
+
+RELEVANCE DISTRIBUTION:
+  Score 0: 0 (0.0%)
+  Score 1: 0 (0.0%)
+  Score 2: 2 (20.0%)
+  Score 3: 8 (80.0%)
+
+================================================================================
+TEST 7
+================================================================================
+Query: Minimalist leather sofa
+
+RESULTS:
+--------------------------------------------------------------------------------
+
+Rank 1: Office Leather Sofa NA0155
+  Category: office-chairs
+  Material: Leather
+  Style: Classic
+  Category Match: False
+  Material Match: True
+  Style Match: False
+  Score: 1/3
+  Reasoning: Category: False, Material: True, Style: False
+  BM25 Score: 6.4619
+
+Rank 2: Office Leather Sofa Set NA0150
+  Category: office-chairs
+  Material: Leather
+  Style: Modern
+  Category Match: False
+  Material Match: True
+  Style Match: False
+  Score: 1/3
+  Reasoning: Category: False, Material: True, Style: False
+  BM25 Score: 6.1971
+
+Rank 3: modern sofa leather white na0146
+  Category: sofa-and-armchair
+  Material: S: leather
+  Style: Scandinavian
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 5.9537
+
+Rank 4: Sofa Desk NA0153
+  Category: office-chairs
+  Material: Leather
+  Style: Modern
+  Category Match: False
+  Material Match: True
+  Style Match: True
+  Score: 2/3
+  Reasoning: Category: False, Material: True, Style: True
+  BM25 Score: 5.4997
+
+Rank 5: Office Sofa NA0154
+  Category: office-chairs
+  Material: Leather
+  Style: Classic
+  Category Match: False
+  Material Match: True
+  Style Match: False
+  Score: 1/3
+  Reasoning: Category: False, Material: True, Style: False
+  BM25 Score: 5.4997
+
+Rank 6: Sofa Desk NA0151
+  Category: office-chairs
+  Material: Leather
+  Style: Modern
+  Category Match: False
+  Material Match: True
+  Style Match: True
+  Score: 2/3
+  Reasoning: Category: False, Material: True, Style: True
+  BM25 Score: 5.4997
+
+Rank 7: Office Sofa NA0149
+  Category: office-chairs
+  Material: Leather
+  Style: Modern
+  Category Match: False
+  Material Match: True
+  Style Match: True
+  Score: 2/3
+  Reasoning: Category: False, Material: True, Style: True
+  BM25 Score: 5.4997
+
+Rank 8: Office Sofa Set NA0247
+  Category: office-chairs
+  Material: Leather
+  Style: Modern
+  Category Match: False
+  Material Match: True
+  Style Match: True
+  Score: 2/3
+  Reasoning: Category: False, Material: True, Style: True
+  BM25 Score: 5.1982
+
+Rank 9: Desktop Sofa Set NA0157
+  Category: office-chairs
+  Material: Leather
+  Style: Modern
+  Category Match: False
+  Material Match: True
+  Style Match: True
+  Score: 2/3
+  Reasoning: Category: False, Material: True, Style: True
+  BM25 Score: 5.1982
+
+Rank 10: Office Sofa Set NA0152
+  Category: office-chairs
+  Material: Leather
+  Style: Modern
+  Category Match: False
+  Material Match: True
+  Style Match: True
+  Score: 2/3
+  Reasoning: Category: False, Material: True, Style: True
+  BM25 Score: 5.1982
+
+METRICS:
+MRR: 0.3333
+NDCG@5: 0.6670
+Hit@5: 1.0000
+
+RELEVANCE DISTRIBUTION:
+  Score 0: 0 (0.0%)
+  Score 1: 3 (30.0%)
+  Score 2: 6 (60.0%)
+  Score 3: 1 (10.0%)
+
+================================================================================
+TEST 8
+================================================================================
+Query: Modern office desk
+
+RESULTS:
+--------------------------------------------------------------------------------
+
+Rank 1: TANA DESK VEA23_1
+  Category: office desks
+  Material: Mdf wood
+  Style: Modern
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 5.7901
+
+Rank 2: TANA DESK VEA23_2
+  Category: office desks
+  Material: Mdf wood
+  Style: Modern
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 5.7901
+
+Rank 3: TANA DESK VEA23_3
+  Category: office desks
+  Material: Mdf wood
+  Style: Modern
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 5.7901
+
+Rank 4: Alen DESK VEA25_1
+  Category: office desks
+  Material: Mdf wood
+  Style: Modern
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 5.7901
+
+Rank 5: Alen DESK VEA25_2
+  Category: office desks
+  Material: Mdf wood
+  Style: Modern
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 5.7901
+
+Rank 6: Alen DESK VEA25_3
+  Category: office desks
+  Material: Mdf wood
+  Style: Modern
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 5.7901
+
+Rank 7: Alen DESK VEA25_4
+  Category: office desks
+  Material: Mdf wood
+  Style: Modern
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 5.7901
+
+Rank 8: DARLA DESK VEA15_1
+  Category: office desks
+  Material: Mdf wood
+  Style: Modern
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 5.7901
+
+Rank 9: DARLA DESK VEA15_2
+  Category: office desks
+  Material: Mdf wood
+  Style: Modern
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 5.7901
+
+Rank 10: DARLA DESK VEA15_3
+  Category: office desks
+  Material: Mdf wood
+  Style: Modern
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 5.7901
+
+METRICS:
+MRR: 1.0000
+NDCG@5: 1.0000
+Hit@5: 1.0000
+
+RELEVANCE DISTRIBUTION:
+  Score 0: 0 (0.0%)
+  Score 1: 0 (0.0%)
+  Score 2: 0 (0.0%)
+  Score 3: 10 (100.0%)
+
+================================================================================
+TEST 9
+================================================================================
+Query: Classic dining table
+
+RESULTS:
+--------------------------------------------------------------------------------
+
+Rank 1: Dining table MON415
+  Category: dining-tables
+  Material: Beech wood
+  Style: Classic
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 9.2206
+
+Rank 2: Dining table MON409
+  Category: dining-tables
+  Material: Beech wood
+  Style: Classic
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 9.2206
+
+Rank 3: Dining table MON404
+  Category: dining-tables
+  Material: Beech wood
+  Style: Classic
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 9.2206
+
+Rank 4: Dining table MON403
+  Category: dining-tables
+  Material: Beech wood
+  Style: Classic
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 9.2206
+
+Rank 5: Dining table MON402
+  Category: dining-tables
+  Material: Beech wood
+  Style: Classic
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 9.2206
+
+Rank 6: Dining table MON399
+  Category: dining-tables
+  Material: Beech wood
+  Style: Classic
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 9.2206
+
+Rank 7: Strivel Dining Room-KYN-164_1
+  Category: dining tables
+  Material: Red beechwood
+  Style: Classic
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 8.8511
+
+Rank 8: Bravel Dining Room with 4 Chairs-FH3_1
+  Category: dining tables
+  Material: Beechwood + mdf laminated with melamine.
+  Style: Classic
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 6.8253
+
+Rank 9: Olster Dining Room-MUB3_1
+  Category: dining tables
+  Material: S:
+  Style: Scandinavian
+  Category Match: False
+  Material Match: False
+  Style Match: False
+  Score: 0/3
+  Reasoning: Category: False, Material: False, Style: False
+  BM25 Score: 5.4863
+
+Rank 10: Dining table MON421
+  Category: dining-tables
+  Material: Beech wood
+  Style: Minimalist
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 5.4603
+
+METRICS:
+MRR: 1.0000
+NDCG@5: 1.0000
+Hit@5: 1.0000
+
+RELEVANCE DISTRIBUTION:
+  Score 0: 1 (10.0%)
+  Score 1: 0 (0.0%)
+  Score 2: 0 (0.0%)
+  Score 3: 9 (90.0%)
+
+================================================================================
+TEST 10
+================================================================================
+Query: Scandinavian office chair
+
+RESULTS:
+--------------------------------------------------------------------------------
+
+Rank 1: Vance Office Chair 50x50x80 Black_1
+  Category: office chairs
+  Material: Mesh + metal
+  Style: Minimalist
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 5.5575
+
+Rank 2: Office Chair NA0062
+  Category: office-chairs
+  Material: Imported leather
+  Style: Modern
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 5.4283
+
+Rank 3: Office Chair NA0061
+  Category: office-chairs
+  Material: Imported leather
+  Style: Modern
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 5.4283
+
+Rank 4: Office Chair NA0060
+  Category: office-chairs
+  Material: Imported leather
+  Style: Classic
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 5.4283
+
+Rank 5: Office Chair NA0069
+  Category: office-chairs
+  Material: Imported leather
+  Style: Modern
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 5.4283
+
+Rank 6: Office chair na0252
+  Category: office-chairs
+  Material: Basic material: steel legs
+  Style: Industrial
+  Category Match: True
+  Material Match: False
+  Style Match: True
+  Score: 2/3
+  Reasoning: Category: True, Material: False, Style: True
+  BM25 Score: 4.8920
+
+Rank 7: Swivel Office Chair NA0245
+  Category: office-chairs
+  Material: Basic material: steel
+  Style: Modern
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 4.8920
+
+Rank 8: Ravien Set of Desk and Office Chair-BU20_1
+  Category: office chairs
+  Material: Mdf wood + beechwood legs
+  Style: Scandinavian
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 4.1944
+
+Rank 9: Hilden Set of Desk and Office Chair-BU18_1
+  Category: office chairs
+  Material: Mdf wood + beechwood legs
+  Style: Scandinavian
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 4.1944
+
+Rank 10: Bory Office Chair-CF5_1
+  Category: office chairs
+  Material: Wood + leather + wood back covered with formica
+  Style: Scandinavian
+  Category Match: True
+  Material Match: True
+  Style Match: True
+  Score: 3/3
+  Reasoning: Category: True, Material: True, Style: True
+  BM25 Score: 4.1944
+
+METRICS:
+MRR: 1.0000
+NDCG@5: 1.0000
+Hit@5: 1.0000
+
+RELEVANCE DISTRIBUTION:
+  Score 0: 0 (0.0%)
+  Score 1: 0 (0.0%)
+  Score 2: 1 (10.0%)
+  Score 3: 9 (90.0%)
+
+================================================================================
+FINAL RESULTS
+================================================================================
+Average MRR: 0.9333
+Average NDCG@5: 0.9244
+Average Hit@5: 1.0000

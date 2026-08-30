@@ -25,16 +25,14 @@ STYLES = [
 ]
 
 def encode_image(path: Path):
-    # Return image as base64 JPEG string in original resolution.
     with Image.open(path) as img:
         img = img.convert("RGB")
-        # Removing thumbnail limit to preserve details for the LLM
         buf = io.BytesIO()
         img.save(buf, format="JPEG", quality=85)
         return base64.b64encode(buf.getvalue()).decode("utf-8")
 
 def ask_ollama(image_path: Path, style_label: str):
-    # Send image + style label to Ollama using LangChain.
+
     llm = ChatOllama(model="qwen2.5vl:7b", temperature=0.1, format="json")
     image_b64 = encode_image(image_path)
     styles_list_str = ", ".join(STYLES)
@@ -42,10 +40,10 @@ def ask_ollama(image_path: Path, style_label: str):
         content=[
                         {
                 "type": "text", 
-                "text": f"You are a furniture style expert. The available furniture styles are: {styles_list_str}. "
-                    f"Does the label '{style_label}' correctly describe the furniture in this image? "
-                    f"Reply with 1 for Yes, or 0 for No. "
-                    f"Reply with ONLY valid JSON: {{\"score\": <number>}}"
+                "text": f"""You are a furniture style expert. The available furniture styles are: {styles_list_str}. 
+                    Does the label '{style_label}' correctly describe the furniture in this image? 
+                    Reply with 1 for Yes, or 0 for No. 
+                    Reply with ONLY valid JSON: {{\"score\": <number>}}"""
             },
 
             {
@@ -66,7 +64,6 @@ def main():
     crud = furnitureCRUD()
     all_rows = crud.get_all_furniture()
 
-    # keep only rows whose image file exists
     valid = [r for r in all_rows if (IMAGE_DIR / r.product_image).exists()]
 
     if len(valid) == 0:

@@ -15,16 +15,12 @@ from src.SqliteDatabase.sqliteDatabase import furnitureCRUD
 # Image paths
 IMAGE_DIR = BASE_DIR / "data" / "raw" / "furniture data" / "database_images"
 
-# Standard furniture style labels for zero-shot classification
 STYLES = [
     "Modern",
     "Classic",
     "Industrial",
     "Scandinavian",
     "Bohemian",
-    "Minimalist",
-    "Rustic",
-    "Vintage",
 ]
 
 
@@ -33,7 +29,7 @@ def main():
     classifier = pipeline(
         "zero-shot-image-classification",
         model="google/siglip-so400m-patch14-384",
-        device=0,  # 0 indicates the first CUDA GPU
+        device=0,  
     )
     logger.info("Model loaded.\n")
 

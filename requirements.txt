@@ -52,3 +52,13 @@ tzdata==2025.2
 Werkzeug==3.1.8
 genai==2.1.0
 cohere==7.0.8
+<<<<<<< HEAD
+scikit-learn==2.5.1
+nltk==3.10.3
+=======
+
+# LangChain / LangGraph dependencies
+langchain
+langchain-core
+langgraph
+>>>>>>> c6e0ceca5d3b86eeda0576e5323eddf7fd10588a

@@ -1,25 +1,12 @@
-import logging
-import os
 from abc import ABC, abstractmethod
-
+from src.config.logs import logger
 import numpy as np
 from PIL import Image
 
-logger = logging.getLogger()
-
-curr_dir = os.path.dirname(os.path.abspath(__file__))
-src_dir = os.path.dirname(curr_dir)
-main_dir = os.path.dirname(src_dir)
-
-
-log_file = os.path.join(main_dir, "logs", "log.log")
-logging.basicConfig(level=logging.INFO , format='%(asctime)s - %(levelname)s - %(message)s')
-handler = logging.FileHandler(log_file)
-logger.addHandler(handler)
 
 # Abstract Base Class for Embedding Models
 
-class ImageEmbeddingModel(ABC):
+class EmbeddingModel(ABC):
     """
     Project Requirement: Abstract Base Class for AI Models.
     - load_model(): load the model and processor
@@ -41,4 +28,7 @@ class ImageEmbeddingModel(ABC):
         """
         Takes a PIL Image and returns a vector (the embedding).
         """
+    def get_text_embedding(self, text:str) -> list[float]:
+        pass
+
 

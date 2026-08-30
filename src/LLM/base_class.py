@@ -1,4 +1,6 @@
+from langchain_ollama import ChatOllama
 from abc import ABC, abstractmethod
+from typing import Optional
 from dataclasses import dataclass
 
 from ..config.logs import logger
@@ -24,8 +26,9 @@ class EmbeddingResponse:
 
 # interface for LLM providers
 class BaseLLMProvider(ABC):
-    def __init__(self, model_name: str, api_key: str | None = None,
-                 timeout: int = 120, **kwargs):
+    # interface for LLM providers, all providers must implement the methods defined in this class
+    def __init__(self, embed_model_name: str,model_name: str, api_key: str | None = None,timeout: int = 120, **kwargs):
+        self.embed_model_name = embed_model_name
         self.model_name = model_name
         self.api_key = api_key
         self.timeout = timeout
@@ -71,4 +74,6 @@ class BaseLLMProvider(ABC):
             logger.exception("[%s] embed() failed", self.__class__.__name__)
             return None
 
-    
+    def get_langchain_model(self, tools: Optional[list] = None):
+        """Returns a LangChain compatible model, optionally bound with tools."""
+        raise None
