@@ -1,0 +1,548 @@
+TF-IDF FURNITURE SEARCH EVALUATION
+======================================================================
+
+Database Records: 2120
+Test Cases: 12 (stratified: small/medium/large groups)
+K Values: [1, 3, 5, 10]
+Relevance Definition: same category + material + style
+
+
+======================================================================
+TEST CASE 1 [small group, 4 relevant]
+======================================================================
+Category: corners l shape | Material: beechwood | Style: modern
+
+--- Variant: exact_metadata ---
+Query: modern beechwood corners l shape
+Retrieved: ['32', '222', '206', '81', '126', '89', '111', '109', '106', '102']
+K=1  Precision=1.0000  Recall=0.2500  Hit=1.0000
+K=3  Precision=0.3333  Recall=0.2500  Hit=1.0000
+K=5  Precision=0.4000  Recall=0.5000  Hit=1.0000
+K=10  Precision=0.4000  Recall=1.0000  Hit=1.0000
+Reciprocal Rank: 1.0000
+
+--- Variant: reworded ---
+Query: modern corners l shape made of beechwood
+Retrieved: ['1102', '49', '32', '760', '222', '759', '758', '206', '81', '126']
+K=1  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=3  Precision=0.3333  Recall=0.2500  Hit=1.0000
+K=5  Precision=0.2000  Recall=0.2500  Hit=1.0000
+K=10  Precision=0.2000  Recall=0.5000  Hit=1.0000
+Reciprocal Rank: 0.3333
+
+--- Variant: sparse ---
+Query: a modern corners l shape
+Retrieved: ['32', '207', '72', '217', '215', '216', '209', '64', '34', '222']
+K=1  Precision=1.0000  Recall=0.2500  Hit=1.0000
+K=3  Precision=0.3333  Recall=0.2500  Hit=1.0000
+K=5  Precision=0.2000  Recall=0.2500  Hit=1.0000
+K=10  Precision=0.1000  Recall=0.2500  Hit=1.0000
+Reciprocal Rank: 1.0000
+
+--- Variant: category_led ---
+Query: corners l shape in modern style
+Retrieved: ['32', '207', '72', '217', '215', '216', '209', '64', '34', '222']
+K=1  Precision=1.0000  Recall=0.2500  Hit=1.0000
+K=3  Precision=0.3333  Recall=0.2500  Hit=1.0000
+K=5  Precision=0.2000  Recall=0.2500  Hit=1.0000
+K=10  Precision=0.1000  Recall=0.2500  Hit=1.0000
+Reciprocal Rank: 1.0000
+
+
+======================================================================
+TEST CASE 2 [small group, 3 relevant]
+======================================================================
+Category: beds | Material: counter wood +red beechwood | Style: minimalist
+
+--- Variant: exact_metadata ---
+Query: minimalist counter wood +red beechwood beds
+Retrieved: ['523', '530', '533', '430', '522', '270', '534', '271', '526', '527']
+K=1  Precision=1.0000  Recall=0.3333  Hit=1.0000
+K=3  Precision=1.0000  Recall=1.0000  Hit=1.0000
+K=5  Precision=0.6000  Recall=1.0000  Hit=1.0000
+K=10  Precision=0.3000  Recall=1.0000  Hit=1.0000
+Reciprocal Rank: 1.0000
+
+--- Variant: reworded ---
+Query: minimalist beds made of counter wood +red beechwood
+Retrieved: ['306', '305', '725', '1102', '760', '759', '758', '472', '414', '401']
+K=1  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=3  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=5  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=10  Precision=0.0000  Recall=0.0000  Hit=0.0000
+Reciprocal Rank: 0.0000
+
+--- Variant: sparse ---
+Query: a minimalist beds
+Retrieved: ['1782', '1786', '1788', '1785', '1787', '1784', '1789', '1780', '1783', '1781']
+K=1  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=3  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=5  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=10  Precision=0.0000  Recall=0.0000  Hit=0.0000
+Reciprocal Rank: 0.0000
+
+--- Variant: category_led ---
+Query: beds in minimalist style
+Retrieved: ['1782', '1786', '1788', '1785', '1787', '1784', '1789', '1780', '1783', '1781']
+K=1  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=3  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=5  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=10  Precision=0.0000  Recall=0.0000  Hit=0.0000
+Reciprocal Rank: 0.0000
+
+
+======================================================================
+TEST CASE 3 [small group, 3 relevant]
+======================================================================
+Category: corners l shape | Material: mdf wood | Style: minimalist
+
+--- Variant: exact_metadata ---
+Query: minimalist mdf wood corners l shape
+Retrieved: ['27', '219', '218', '43', '44', '29', '28', '208', '213', '61']
+K=1  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=3  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=5  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=10  Precision=0.0000  Recall=0.0000  Hit=0.0000
+Reciprocal Rank: 0.0000
+
+--- Variant: reworded ---
+Query: minimalist corners l shape made of mdf wood
+Retrieved: ['1102', '760', '759', '758', '725', '755', '49', '1096', '27', '219']
+K=1  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=3  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=5  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=10  Precision=0.0000  Recall=0.0000  Hit=0.0000
+Reciprocal Rank: 0.0000
+
+--- Variant: sparse ---
+Query: a minimalist corners l shape
+Retrieved: ['206', '27', '219', '218', '43', '29', '44', '28', '62', '208']
+K=1  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=3  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=5  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=10  Precision=0.0000  Recall=0.0000  Hit=0.0000
+Reciprocal Rank: 0.0000
+
+--- Variant: category_led ---
+Query: corners l shape in minimalist style
+Retrieved: ['206', '27', '219', '218', '43', '29', '44', '28', '62', '208']
+K=1  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=3  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=5  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=10  Precision=0.0000  Recall=0.0000  Hit=0.0000
+Reciprocal Rank: 0.0000
+
+
+======================================================================
+TEST CASE 4 [small group, 4 relevant]
+======================================================================
+Category: office chairs | Material: metal+ mesh | Style: minimalist
+
+--- Variant: exact_metadata ---
+Query: minimalist metal+ mesh office chairs
+Retrieved: ['564', '625', '581', '582', '562', '607', '615', '622', '609', '608']
+K=1  Precision=1.0000  Recall=0.2500  Hit=1.0000
+K=3  Precision=0.6667  Recall=0.5000  Hit=1.0000
+K=5  Precision=0.4000  Recall=0.5000  Hit=1.0000
+K=10  Precision=0.2000  Recall=0.5000  Hit=1.0000
+Reciprocal Rank: 1.0000
+
+--- Variant: reworded ---
+Query: minimalist office chairs made of metal+ mesh
+Retrieved: ['625', '564', '582', '581', '562', '592', '608', '585', '615', '607']
+K=1  Precision=1.0000  Recall=0.2500  Hit=1.0000
+K=3  Precision=0.6667  Recall=0.5000  Hit=1.0000
+K=5  Precision=0.4000  Recall=0.5000  Hit=1.0000
+K=10  Precision=0.2000  Recall=0.5000  Hit=1.0000
+Reciprocal Rank: 1.0000
+
+--- Variant: sparse ---
+Query: a minimalist office chairs
+Retrieved: ['1909', '1901', '1902', '1903', '1872', '1908', '625', '564', '618', '619']
+K=1  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=3  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=5  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=10  Precision=0.2000  Recall=0.5000  Hit=1.0000
+Reciprocal Rank: 0.1429
+
+--- Variant: category_led ---
+Query: office chairs in minimalist style
+Retrieved: ['1909', '1901', '1902', '1903', '1872', '1908', '625', '564', '618', '619']
+K=1  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=3  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=5  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=10  Precision=0.2000  Recall=0.5000  Hit=1.0000
+Reciprocal Rank: 0.1429
+
+
+======================================================================
+TEST CASE 5 [medium group, 5 relevant]
+======================================================================
+Category: sofa-and-armchair | Material: basic material: red beech wood | Style: scandinavian
+
+--- Variant: exact_metadata ---
+Query: scandinavian basic material: red beech wood sofa-and-armchair
+Retrieved: ['1274', '1270', '1271', '1272', '1273', '1275', '1276', '1292', '1298', '1300']
+K=1  Precision=1.0000  Recall=0.2000  Hit=1.0000
+K=3  Precision=0.6667  Recall=0.4000  Hit=1.0000
+K=5  Precision=0.8000  Recall=0.8000  Hit=1.0000
+K=10  Precision=0.5000  Recall=1.0000  Hit=1.0000
+Reciprocal Rank: 1.0000
+
+--- Variant: reworded ---
+Query: scandinavian sofa-and-armchair made of basic material: red beech wood
+Retrieved: ['1274', '1270', '1271', '1272', '1273', '1275', '1276', '1292', '1298', '1299']
+K=1  Precision=1.0000  Recall=0.2000  Hit=1.0000
+K=3  Precision=0.6667  Recall=0.4000  Hit=1.0000
+K=5  Precision=0.8000  Recall=0.8000  Hit=1.0000
+K=10  Precision=0.5000  Recall=1.0000  Hit=1.0000
+Reciprocal Rank: 1.0000
+
+--- Variant: sparse ---
+Query: a scandinavian sofa-and-armchair
+Retrieved: ['1300', '1299', '1292', '1298', '1262', '1216', '1267', '1264', '1263', '1213']
+K=1  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=3  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=5  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=10  Precision=0.0000  Recall=0.0000  Hit=0.0000
+Reciprocal Rank: 0.0000
+
+--- Variant: category_led ---
+Query: sofa-and-armchair in scandinavian style
+Retrieved: ['1300', '1299', '1292', '1298', '1262', '1216', '1267', '1264', '1263', '1213']
+K=1  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=3  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=5  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=10  Precision=0.0000  Recall=0.0000  Hit=0.0000
+Reciprocal Rank: 0.0000
+
+
+======================================================================
+TEST CASE 6 [medium group, 5 relevant]
+======================================================================
+Category: table | Material: iron + glass | Style: minimalist
+
+--- Variant: exact_metadata ---
+Query: minimalist iron + glass table
+Retrieved: ['634', '876', '880', '879', '865', '866', '867', '872', '631', '677']
+K=1  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=3  Precision=0.3333  Recall=0.2000  Hit=1.0000
+K=5  Precision=0.6000  Recall=0.6000  Hit=1.0000
+K=10  Precision=0.5000  Recall=1.0000  Hit=1.0000
+Reciprocal Rank: 0.5000
+
+--- Variant: reworded ---
+Query: minimalist table made of iron + glass
+Retrieved: ['760', '759', '758', '761', '1072', '1080', '755', '879', '865', '867']
+K=1  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=3  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=5  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=10  Precision=0.3000  Recall=0.6000  Hit=1.0000
+Reciprocal Rank: 0.1250
+
+--- Variant: sparse ---
+Query: a minimalist table
+Retrieved: ['1980', '1981', '1328', '1971', '1972', '1965', '1973', '1386', '1384', '1379']
+K=1  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=3  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=5  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=10  Precision=0.0000  Recall=0.0000  Hit=0.0000
+Reciprocal Rank: 0.0000
+
+--- Variant: category_led ---
+Query: table in minimalist style
+Retrieved: ['1980', '1981', '1328', '1971', '1972', '1965', '1973', '1386', '1384', '1379']
+K=1  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=3  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=5  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=10  Precision=0.0000  Recall=0.0000  Hit=0.0000
+Reciprocal Rank: 0.0000
+
+
+======================================================================
+TEST CASE 7 [medium group, 5 relevant]
+======================================================================
+Category: table | Material:  | Style: minimalist
+
+--- Variant: exact_metadata ---
+Query: minimalist  table
+Retrieved: ['1980', '1981', '1328', '1971', '1972', '1965', '1973', '1386', '1384', '1379']
+K=1  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=3  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=5  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=10  Precision=0.0000  Recall=0.0000  Hit=0.0000
+Reciprocal Rank: 0.0000
+
+--- Variant: reworded ---
+Query: minimalist table made of 
+Retrieved: ['760', '759', '758', '755', '725', '761', '1102', '1072', '720', '1080']
+K=1  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=3  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=5  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=10  Precision=0.0000  Recall=0.0000  Hit=0.0000
+Reciprocal Rank: 0.0000
+
+--- Variant: sparse ---
+Query: a minimalist table
+Retrieved: ['1980', '1981', '1328', '1971', '1972', '1965', '1973', '1386', '1384', '1379']
+K=1  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=3  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=5  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=10  Precision=0.0000  Recall=0.0000  Hit=0.0000
+Reciprocal Rank: 0.0000
+
+--- Variant: category_led ---
+Query: table in minimalist style
+Retrieved: ['1980', '1981', '1328', '1971', '1972', '1965', '1973', '1386', '1384', '1379']
+K=1  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=3  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=5  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=10  Precision=0.0000  Recall=0.0000  Hit=0.0000
+Reciprocal Rank: 0.0000
+
+
+======================================================================
+TEST CASE 8 [medium group, 5 relevant]
+======================================================================
+Category: beds | Material: counter wood | Style: scandinavian
+
+--- Variant: exact_metadata ---
+Query: scandinavian counter wood beds
+Retrieved: ['468', '245', '244', '246', '268', '269', '256', '474', '433', '231']
+K=1  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=3  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=5  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=10  Precision=0.2000  Recall=0.4000  Hit=1.0000
+Reciprocal Rank: 0.1250
+
+--- Variant: reworded ---
+Query: scandinavian beds made of counter wood
+Retrieved: ['725', '760', '759', '758', '273', '239', '272', '265', '306', '305']
+K=1  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=3  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=5  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=10  Precision=0.0000  Recall=0.0000  Hit=0.0000
+Reciprocal Rank: 0.0000
+
+--- Variant: sparse ---
+Query: a scandinavian beds
+Retrieved: ['1791', '1790', '1778', '1779', '468', '345', '346', '347', '474', '433']
+K=1  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=3  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=5  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=10  Precision=0.2000  Recall=0.4000  Hit=1.0000
+Reciprocal Rank: 0.1111
+
+--- Variant: category_led ---
+Query: beds in scandinavian style
+Retrieved: ['1791', '1790', '1778', '1779', '468', '345', '346', '347', '474', '433']
+K=1  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=3  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=5  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=10  Precision=0.2000  Recall=0.4000  Hit=1.0000
+Reciprocal Rank: 0.1111
+
+
+======================================================================
+TEST CASE 9 [large group, 28 relevant]
+======================================================================
+Category: l-shape | Material: high-quality red beech wood | Style: scandinavian
+
+--- Variant: exact_metadata ---
+Query: scandinavian high-quality red beech wood l-shape
+Retrieved: ['1178', '1197', '1155', '1192', '1167', '1148', '1145', '1154', '1156', '1134']
+K=1  Precision=1.0000  Recall=0.0357  Hit=1.0000
+K=3  Precision=1.0000  Recall=0.1071  Hit=1.0000
+K=5  Precision=1.0000  Recall=0.1786  Hit=1.0000
+K=10  Precision=1.0000  Recall=0.3571  Hit=1.0000
+Reciprocal Rank: 1.0000
+
+--- Variant: reworded ---
+Query: scandinavian l-shape made of high-quality red beech wood
+Retrieved: ['725', '1128', '1126', '1136', '1116', '1135', '1134', '1139', '1119', '1142']
+K=1  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=3  Precision=0.6667  Recall=0.0714  Hit=1.0000
+K=5  Precision=0.8000  Recall=0.1429  Hit=1.0000
+K=10  Precision=0.9000  Recall=0.3214  Hit=1.0000
+Reciprocal Rank: 0.5000
+
+--- Variant: sparse ---
+Query: a scandinavian l-shape
+Retrieved: ['1188', '1192', '1167', '1155', '1156', '1162', '1154', '1184', '1180', '1179']
+K=1  Precision=1.0000  Recall=0.0357  Hit=1.0000
+K=3  Precision=1.0000  Recall=0.1071  Hit=1.0000
+K=5  Precision=1.0000  Recall=0.1786  Hit=1.0000
+K=10  Precision=1.0000  Recall=0.3571  Hit=1.0000
+Reciprocal Rank: 1.0000
+
+--- Variant: category_led ---
+Query: l-shape in scandinavian style
+Retrieved: ['1188', '1192', '1167', '1155', '1156', '1162', '1154', '1184', '1180', '1179']
+K=1  Precision=1.0000  Recall=0.0357  Hit=1.0000
+K=3  Precision=1.0000  Recall=0.1071  Hit=1.0000
+K=5  Precision=1.0000  Recall=0.1786  Hit=1.0000
+K=10  Precision=1.0000  Recall=0.3571  Hit=1.0000
+Reciprocal Rank: 1.0000
+
+
+======================================================================
+TEST CASE 10 [large group, 9 relevant]
+======================================================================
+Category: chairs | Material: high-quality natural wood | Style: modern
+
+--- Variant: exact_metadata ---
+Query: modern high-quality natural wood chairs
+Retrieved: ['1011', '1003', '934', '1009', '947', '952', '930', '932', '938', '937']
+K=1  Precision=1.0000  Recall=0.1111  Hit=1.0000
+K=3  Precision=1.0000  Recall=0.3333  Hit=1.0000
+K=5  Precision=1.0000  Recall=0.5556  Hit=1.0000
+K=10  Precision=0.8000  Recall=0.8889  Hit=1.0000
+Reciprocal Rank: 1.0000
+
+--- Variant: reworded ---
+Query: modern chairs made of high-quality natural wood
+Retrieved: ['759', '758', '760', '725', '934', '1003', '1011', '755', '1102', '1009']
+K=1  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=3  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=5  Precision=0.2000  Recall=0.1111  Hit=1.0000
+K=10  Precision=0.4000  Recall=0.4444  Hit=1.0000
+Reciprocal Rank: 0.2000
+
+--- Variant: sparse ---
+Query: a modern chairs
+Retrieved: ['1022', '1023', '1018', '940', '1769', '1761', '1766', '1763', '1765', '1871']
+K=1  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=3  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=5  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=10  Precision=0.0000  Recall=0.0000  Hit=0.0000
+Reciprocal Rank: 0.0000
+
+--- Variant: category_led ---
+Query: chairs in modern style
+Retrieved: ['1022', '1023', '1018', '940', '1769', '1761', '1766', '1763', '1765', '1871']
+K=1  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=3  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=5  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=10  Precision=0.0000  Recall=0.0000  Hit=0.0000
+Reciprocal Rank: 0.0000
+
+
+======================================================================
+TEST CASE 11 [large group, 24 relevant]
+======================================================================
+Category: office chairs | Material: mesh + metal | Style: modern
+
+--- Variant: exact_metadata ---
+Query: modern mesh + metal office chairs
+Retrieved: ['562', '622', '607', '608', '592', '585', '609', '615', '564', '625']
+K=1  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=3  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=5  Precision=0.2000  Recall=0.0417  Hit=1.0000
+K=10  Precision=0.4000  Recall=0.1667  Hit=1.0000
+Reciprocal Rank: 0.2000
+
+--- Variant: reworded ---
+Query: modern office chairs made of mesh + metal
+Retrieved: ['562', '607', '609', '608', '615', '622', '585', '592', '625', '564']
+K=1  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=3  Precision=0.3333  Recall=0.0417  Hit=1.0000
+K=5  Precision=0.4000  Recall=0.0833  Hit=1.0000
+K=10  Precision=0.4000  Recall=0.1667  Hit=1.0000
+Reciprocal Rank: 0.3333
+
+--- Variant: sparse ---
+Query: a modern office chairs
+Retrieved: ['1909', '1902', '1901', '1881', '1903', '627', '626', '628', '574', '1883']
+K=1  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=3  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=5  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=10  Precision=0.0000  Recall=0.0000  Hit=0.0000
+Reciprocal Rank: 0.0000
+
+--- Variant: category_led ---
+Query: office chairs in modern style
+Retrieved: ['1909', '1902', '1901', '1881', '1903', '627', '626', '628', '574', '1883']
+K=1  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=3  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=5  Precision=0.0000  Recall=0.0000  Hit=0.0000
+K=10  Precision=0.0000  Recall=0.0000  Hit=0.0000
+Reciprocal Rank: 0.0000
+
+
+======================================================================
+TEST CASE 12 [large group, 235 relevant]
+======================================================================
+Category: wardrobes-bedroom | Material: high quality imported mdf | Style: minimalist
+
+--- Variant: exact_metadata ---
+Query: minimalist high quality imported mdf wardrobes-bedroom
+Retrieved: ['1418', '1419', '1417', '1430', '1427', '1428', '1472', '1473', '1460', '1459']
+K=1  Precision=1.0000  Recall=0.0043  Hit=1.0000
+K=3  Precision=1.0000  Recall=0.0128  Hit=1.0000
+K=5  Precision=1.0000  Recall=0.0213  Hit=1.0000
+K=10  Precision=1.0000  Recall=0.0426  Hit=1.0000
+Reciprocal Rank: 1.0000
+
+--- Variant: reworded ---
+Query: minimalist wardrobes-bedroom made of high quality imported mdf
+Retrieved: ['1425', '1424', '1421', '1416', '1574', '1571', '1569', '1566', '1564', '1565']
+K=1  Precision=1.0000  Recall=0.0043  Hit=1.0000
+K=3  Precision=1.0000  Recall=0.0128  Hit=1.0000
+K=5  Precision=1.0000  Recall=0.0213  Hit=1.0000
+K=10  Precision=1.0000  Recall=0.0426  Hit=1.0000
+Reciprocal Rank: 1.0000
+
+--- Variant: sparse ---
+Query: a minimalist wardrobes-bedroom
+Retrieved: ['1581', '1582', '1579', '1580', '1577', '1572', '1576', '1575', '1574', '1571']
+K=1  Precision=1.0000  Recall=0.0043  Hit=1.0000
+K=3  Precision=1.0000  Recall=0.0128  Hit=1.0000
+K=5  Precision=1.0000  Recall=0.0213  Hit=1.0000
+K=10  Precision=1.0000  Recall=0.0426  Hit=1.0000
+Reciprocal Rank: 1.0000
+
+--- Variant: category_led ---
+Query: wardrobes-bedroom in minimalist style
+Retrieved: ['1581', '1582', '1579', '1580', '1577', '1572', '1576', '1575', '1574', '1571']
+K=1  Precision=1.0000  Recall=0.0043  Hit=1.0000
+K=3  Precision=1.0000  Recall=0.0128  Hit=1.0000
+K=5  Precision=1.0000  Recall=0.0213  Hit=1.0000
+K=10  Precision=1.0000  Recall=0.0426  Hit=1.0000
+Reciprocal Rank: 1.0000
+
+
+======================================================================
+FINAL SUMMARY (by query phrasing)
+======================================================================
+
+--- exact_metadata ---
+MRR: 0.6521
+K=1  Precision=0.5833  Recall=0.0987  Hit=0.5833  (random baseline Hit=0.0000)
+K=3  Precision=0.5000  Recall=0.2336  Hit=0.6667  (random baseline Hit=0.0833)
+K=5  Precision=0.5000  Recall=0.3498  Hit=0.7500  (random baseline Hit=0.0833)
+K=10  Precision=0.4417  Recall=0.5296  Hit=0.8333  (random baseline Hit=0.0000)
+
+--- reworded ---
+MRR: 0.3743
+K=1  Precision=0.2500  Recall=0.0379  Hit=0.2500  (random baseline Hit=0.0000)
+K=3  Precision=0.3056  Recall=0.1063  Hit=0.5000  (random baseline Hit=0.0833)
+K=5  Precision=0.3167  Recall=0.1590  Hit=0.5833  (random baseline Hit=0.0833)
+K=10  Precision=0.3250  Recall=0.2979  Hit=0.6667  (random baseline Hit=0.0000)
+
+--- sparse ---
+MRR: 0.2712
+K=1  Precision=0.2500  Recall=0.0242  Hit=0.2500  (random baseline Hit=0.0000)
+K=3  Precision=0.1944  Recall=0.0308  Hit=0.2500  (random baseline Hit=0.0833)
+K=5  Precision=0.1833  Recall=0.0375  Hit=0.2500  (random baseline Hit=0.0833)
+K=10  Precision=0.2083  Recall=0.1291  Hit=0.4167  (random baseline Hit=0.0000)
+
+--- category_led ---
+MRR: 0.2712
+K=1  Precision=0.2500  Recall=0.0242  Hit=0.2500  (random baseline Hit=0.0000)
+K=3  Precision=0.1944  Recall=0.0308  Hit=0.2500  (random baseline Hit=0.0833)
+K=5  Precision=0.1833  Recall=0.0375  Hit=0.2500  (random baseline Hit=0.0833)
+K=10  Precision=0.2083  Recall=0.1291  Hit=0.4167  (random baseline Hit=0.0000)
+
+======================================================================
+END OF EVALUATION
+======================================================================
