@@ -15,16 +15,12 @@ from src.SqliteDatabase.sqliteDatabase import furnitureCRUD
 # Image paths
 IMAGE_DIR = BASE_DIR / "data" / "raw" / "furniture data" / "database_images"
 
-# Standard furniture style labels for zero-shot classification
 STYLES = [
     "Modern",
     "Classic",
     "Industrial",
     "Scandinavian",
     "Bohemian",
-    "Minimalist",
-    "Rustic",
-    "Vintage",
 ]
 
 

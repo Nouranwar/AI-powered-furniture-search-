@@ -1,43 +1,84 @@
-import requests
 from langchain_ollama import ChatOllama
-from src.config.logs import logger
-from src.LLM.base_class import BaseLLMProvider, LLMResponse
+import os
+import requests
+from ...config.logs import logger
+from ..base_class import BaseLLMProvider, LLMResponse, EmbeddingResponse
 
+LOCAL_URL = "http://localhost:11434"
+CLOUD_URL = "https://ollama.com"
 
 class OllamaProvider(BaseLLMProvider):
-    def __init__(self, model_name: str = "qwen2.5-coder:7b ", host: str = "http://localhost:11434", **kwargs):
-        super().__init__(model_name=model_name, **kwargs)
-        self.host = host.rstrip("/")
+    def __init__(self, embed_model_name: str = "nomic-embed-text", model_name: str = "llama3.1", use_cloud: bool = False, api_key: str = None, **kwargs):
+        super().__init__(embed_model_name=embed_model_name, model_name=model_name, api_key=api_key, **kwargs)
 
-    def generate(self, prompt: str, system_prompt=None, temperature: float = 0.2, max_tokens: int = 512) -> LLMResponse:
+        self.use_cloud = use_cloud
+
+        if use_cloud:
+            self.host = CLOUD_URL
+            self.api_key = os.getenv("OLLAMA_API_KEY")
+
+            if not self.api_key:
+                raise ValueError("OLLAMA_API_KEY is required when using Ollama Cloud")
+
+        else:
+            self.host = LOCAL_URL
+            self.api_key = None
+
+    def headers(self):
+         return {"Authorization": f"Bearer {self.api_key}"} if self.api_key else {}
+
+    def generateText(self, prompt: str, system_prompt=None, temperature: float = 0.2, max_tokens: int = 512) -> LLMResponse:
         payload = {
             "model": self.model_name,
             "prompt": prompt,
-            "system": system_prompt or "",
-            "stream": False,
-            "options": {"temperature": temperature, "num_predict": max_tokens},
+            "system": system_prompt,
+            "stream": False
         }
+
         try:
-            response = requests.post(f"{self.host}/api/generate",json=payload, timeout=self.timeout)
+            response = requests.post(f"{self.host}/api/generate", json=payload, headers=self.headers(), timeout=self.timeout)
             response.raise_for_status()
+
         except requests.RequestException:
-            logger.exception("Ollama request failed (host=%s, model=%s)", self.host, self.model_name)
+            logger.exception("Ollama request failed: %s", self.host)
             raise
 
         data = response.json()
+
         return LLMResponse(
-            content=data.get("response", "").strip(),
+            content=data["response"].strip(),
             model=self.model_name,
-            provider="ollama",
-            raw=data,
+            provider="ollama-cloud" if self.use_cloud else "ollama",
+            raw=data
         )
 
-    def is_available(self) -> bool:
+    def embed(self, text: str) -> EmbeddingResponse:
+        payload = {"model": self.model_name, "input": text}
         try:
-            response = requests.get(f"{self.host}/api/tags", timeout=5)
+            response = requests.post(f"{self.host}/api/embed", json=payload, headers=self.headers(), timeout=self.timeout)
+            response.raise_for_status()
+
+        except requests.RequestException:
+            logger.exception("Ollama embed request failed: %s", self.host)
+            raise
+
+        data = response.json()
+
+        return EmbeddingResponse(
+            embedding=data["embeddings"][0],
+            model=self.model_name,
+            provider="ollama-cloud" if self.use_cloud else "ollama",
+            raw=data
+        )
+    
+
+    def is_available(self):
+        try:
+            response = requests.get(f"{self.host}/api/tags", headers=self.headers(), timeout=5)
             return response.status_code == 200
         except requests.RequestException:
             return False
+
 
     def get_langchain_model(self, tools=None):
         llm = ChatOllama(model=self.model_name, base_url=self.host)
