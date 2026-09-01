@@ -1,1452 +1,1645 @@
-SIGLIP FURNITURE SEARCH EVALUATION
-======================================================================
+SIGLIP FEATURE-BASED FURNITURE SEARCH EVALUATION
+==========================================================================================
 
 Collection: SIGLIP embeddings
 K Values: [1, 3, 5, 10]
-Number of Test Cases: 10
+Number of Test Cases: 8
+Total Furniture Items: 2120
+
+IMPORTANT:
+Precision is calculated from the features of each retrieved item.
+No relevant-ID list is used for Precision.
 
 
-======================================================================
+==========================================================================================
 TEST CASE 1
-======================================================================
-Query: Scandinavian wooden chair
-Relevant IDs in DB (104 total): ['1000', '1004', '1005', '1010', '1025', '1034', '1035', '1038', '1041', '1043', '1048', '1201', '1202', '1203', '1204', '1209', '1213', '1216', '1219', '1220', '1229', '1233', '1237', '1238', '1239', '1243', '1244', '1245', '1247', '1249', '1252', '1253', '1255', '1262', '1263', '1264', '1267', '1268', '1269', '1271', '1272', '1273', '1274', '1275', '1279', '1287', '1291', '1292', '1298', '1301', '1759', '1762', '1764', '1767', '1768', '1769', '1770', '1803', '1866', '1905', '1923', '1925', '1926', '1927', '1935', '1936', '1949', '566', '567', '568', '569', '573', '922', '923', '925', '926', '929', '935', '936', '937', '938', '942', '943', '944', '948', '949', '951', '953', '956', '957', '960', '964', '965', '966', '968', '969', '970', '974', '975', '976', '984', '986', '987', '990']
+==========================================================================================
+Original Query: Scandinavian wooden chair
+Query Category: chairs
+Normalized Category: chair
+Query Style: Scandinavian
+Normalized Style: scandinavian
+Query Material: wood
+Normalized Material: wood
+Search Query: Scandinavian wooden chair
 
-Retrieved IDs:
-['942', '951', '1043', '974', '1772', '957', '1042', '1252', '970', '1292']
-
-----------------------------------------------------------------------
-METRICS
-----------------------------------------------------------------------
+------------------------------------------------------------------------------------------
+FEATURE-BASED METRICS
+------------------------------------------------------------------------------------------
 
 K = 1
-Precision@1: 1.0000
-Recall@1:    0.0096
-Hit@1:       1.0000
-Items returned that were relevant (1 of 1 retrieved): ['942']
+Feature Precision@1: 1.0000
+Feature Recall@1:    0.0154
+Feature Hit@1:       1.0000
 
 K = 3
-Precision@3: 1.0000
-Recall@3:    0.0288
-Hit@3:       1.0000
-Items returned that were relevant (3 of 3 retrieved): ['942', '951', '1043']
+Feature Precision@3: 1.0000
+Feature Recall@3:    0.0462
+Feature Hit@3:       1.0000
 
 K = 5
-Precision@5: 0.8000
-Recall@5:    0.0385
-Hit@5:       1.0000
-Items returned that were relevant (4 of 5 retrieved): ['942', '951', '1043', '974']
+Feature Precision@5: 0.9333
+Feature Recall@5:    0.0615
+Feature Hit@5:       1.0000
 
 K = 10
-Precision@10: 0.8000
-Recall@10:    0.0769
-Hit@10:       1.0000
-Items returned that were relevant (8 of 10 retrieved): ['942', '951', '1043', '974', '957', '1252', '970', '1292']
+Feature Precision@10: 0.8667
+Feature Recall@10:    0.0923
+Feature Hit@10:       1.0000
 
-----------------------------------------------------------------------
+------------------------------------------------------------------------------------------
 TOP RETRIEVED RESULTS
-----------------------------------------------------------------------
+------------------------------------------------------------------------------------------
 
 Rank: 1
 ID: 942
 Name: Arm Chair-CCode4_1
 Category: chairs
+Normalized Category: chair
 Style: Scandinavian
 Material: Redbeech wood
-Price: 7636.0
+Normalized Material: wood
 Similarity Score: 0.8619
-Relevant: True
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
 
 Rank: 2
 ID: 951
 Name: Arm Chair-CCode5_1
 Category: chairs
+Normalized Category: chair
 Style: Scandinavian
 Material: Redbeech wood
-Price: 7636.0
+Normalized Material: wood
 Similarity Score: 0.8580
-Relevant: True
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
 
 Rank: 3
 ID: 1043
 Name: Arm Chair-CCode8_1
 Category: chairs
+Normalized Category: chair
 Style: Scandinavian
 Material: Redbeech wood
-Price: 8000.0
+Normalized Material: wood
 Similarity Score: 0.8520
-Relevant: True
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
 
 Rank: 4
 ID: 974
 Name: Timber Chair-AK75_1
 Category: chairs
+Normalized Category: chair
 Style: Scandinavian
 Material: Red beechwood
-Price: 9091.0
+Normalized Material: wood
 Similarity Score: 0.8482
-Relevant: True
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
 
 Rank: 5
 ID: 1772
 Name: Chair M01041
 Category: chairs-2
+Normalized Category: chair
 Style: Modern
 Material: High-quality red beech wood
-Price: 2664.0
+Normalized Material: wood
 Similarity Score: 0.8465
-Relevant: False
+Category Match: True
+Style Match: False
+Material Match: True
+Matched Features: 2/3
+Feature Relevance Score: 0.6667
+Fully Relevant: False
 
 Rank: 6
 ID: 957
 Name: Traves Chair-RF51_1
 Category: chairs
+Normalized Category: chair
 Style: Scandinavian
 Material: Red beechwood
-Price: 9818.0
+Normalized Material: wood
 Similarity Score: 0.8460
-Relevant: True
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
 
 Rank: 7
 ID: 1042
 Name: Arm Chair-CCode2_1
 Category: chairs
+Normalized Category: chair
 Style: Modern
 Material: Redbeech wood
-Price: 8000.0
+Normalized Material: wood
 Similarity Score: 0.8450
-Relevant: False
+Category Match: True
+Style Match: False
+Material Match: True
+Matched Features: 2/3
+Feature Relevance Score: 0.6667
+Fully Relevant: False
 
 Rank: 8
 ID: 1252
 Name: Modern chair MG157
 Category: sofa-and-armchair
+Normalized Category: sofa
 Style: Scandinavian
 Material: High-quality red beech wood
-Price: 6215.0
+Normalized Material: wood
 Similarity Score: 0.8442
-Relevant: True
+Category Match: False
+Style Match: True
+Material Match: True
+Matched Features: 2/3
+Feature Relevance Score: 0.6667
+Fully Relevant: False
 
 Rank: 9
 ID: 970
 Name: Vistal Chair-RF200_1
 Category: chairs
+Normalized Category: chair
 Style: Scandinavian
 Material: Beechwood
-Price: 10909.0
+Normalized Material: wood
 Similarity Score: 0.8441
-Relevant: True
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
 
 Rank: 10
 ID: 1292
 Name: Modern Armchair M01021
 Category: sofa-and-armchair
+Normalized Category: sofa
 Style: Scandinavian
 Material: High-quality red beech wood
-Price: 7056.0
+Normalized Material: wood
 Similarity Score: 0.8427
-Relevant: True
+Category Match: False
+Style Match: True
+Material Match: True
+Matched Features: 2/3
+Feature Relevance Score: 0.6667
+Fully Relevant: False
 
-======================================================================
+==========================================================================================
 TEST CASE 2
-======================================================================
-Query: Minimalist wooden office desk
-Relevant IDs in DB (0 total): []
+==========================================================================================
+Original Query: Modern leather office chair
+Query Category: office-chairs
+Normalized Category: chair
+Query Style: Modern
+Normalized Style: modern
+Query Material: leather
+Normalized Material: leather
+Search Query: Modern leather office chair
 
-Retrieved IDs:
-['2073', '2065', '2070', '2080', '2092', '2057', '2059', '2076', '2071', '2085']
-
-----------------------------------------------------------------------
-METRICS
-----------------------------------------------------------------------
-
-K = 1
-Precision@1: 0.0000
-Recall@1:    0.0000
-Hit@1:       0.0000
-Items returned that were relevant (0 of 1 retrieved): []
-
-K = 3
-Precision@3: 0.0000
-Recall@3:    0.0000
-Hit@3:       0.0000
-Items returned that were relevant (0 of 3 retrieved): []
-
-K = 5
-Precision@5: 0.0000
-Recall@5:    0.0000
-Hit@5:       0.0000
-Items returned that were relevant (0 of 5 retrieved): []
-
-K = 10
-Precision@10: 0.0000
-Recall@10:    0.0000
-Hit@10:       0.0000
-Items returned that were relevant (0 of 10 retrieved): []
-
-----------------------------------------------------------------------
-TOP RETRIEVED RESULTS
-----------------------------------------------------------------------
-
-Rank: 1
-ID: 2073
-Name: Modern Desk M02218
-Category: staff-desk
-Style: Modern
-Material: High quality imported mdf
-Price: 5370.0
-Similarity Score: 0.8831
-Relevant: False
-
-Rank: 2
-ID: 2065
-Name: Modern Desk M02226
-Category: staff-desk
-Style: Modern
-Material: High quality imported mdf
-Price: 5688.0
-Similarity Score: 0.8828
-Relevant: False
-
-Rank: 3
-ID: 2070
-Name: Modern Desk M02221
-Category: staff-desk
-Style: Modern
-Material: High quality imported mdf
-Price: 5476.0
-Similarity Score: 0.8825
-Relevant: False
-
-Rank: 4
-ID: 2080
-Name: Modern Desk M02211
-Category: staff-desk
-Style: Modern
-Material: High quality imported mdf
-Price: 4850.0
-Similarity Score: 0.8814
-Relevant: False
-
-Rank: 5
-ID: 2092
-Name: Office Desk M0380
-Category: staff-desk
-Style: Modern
-Material: High quality imported mdf
-Price: 5616.0
-Similarity Score: 0.8814
-Relevant: False
-
-Rank: 6
-ID: 2057
-Name: Modern Desk M02234
-Category: staff-desk
-Style: Modern
-Material: High quality imported mdf
-Price: 2812.0
-Similarity Score: 0.8813
-Relevant: False
-
-Rank: 7
-ID: 2059
-Name: Modern Desk M02232
-Category: staff-desk
-Style: Modern
-Material: High quality imported mdf
-Price: 5868.0
-Similarity Score: 0.8811
-Relevant: False
-
-Rank: 8
-ID: 2076
-Name: Modern Desk M02215
-Category: staff-desk
-Style: Modern
-Material: High quality imported mdf
-Price: 2756.0
-Similarity Score: 0.8809
-Relevant: False
-
-Rank: 9
-ID: 2071
-Name: Modern Desk M02220
-Category: staff-desk
-Style: Modern
-Material: High quality imported mdf
-Price: 3470.0
-Similarity Score: 0.8803
-Relevant: False
-
-Rank: 10
-ID: 2085
-Name: Modern Desk M02206
-Category: staff-desk
-Style: Modern
-Material: High quality imported mdf
-Price: 4065.0
-Similarity Score: 0.8803
-Relevant: False
-
-======================================================================
-TEST CASE 3
-======================================================================
-Query: Industrial metal chair
-Relevant IDs in DB (8 total): ['1013', '1014', '1016', '1019', '1024', '1865', '1870', '1886']
-
-Retrieved IDs:
-['1024', '1013', '1865', '1016', '1018', '1908', '564', '1870', '585', '622']
-
-----------------------------------------------------------------------
-METRICS
-----------------------------------------------------------------------
+------------------------------------------------------------------------------------------
+FEATURE-BASED METRICS
+------------------------------------------------------------------------------------------
 
 K = 1
-Precision@1: 1.0000
-Recall@1:    0.1250
-Hit@1:       1.0000
-Items returned that were relevant (1 of 1 retrieved): ['1024']
+Feature Precision@1: 1.0000
+Feature Recall@1:    0.0175
+Feature Hit@1:       1.0000
 
 K = 3
-Precision@3: 1.0000
-Recall@3:    0.3750
-Hit@3:       1.0000
-Items returned that were relevant (3 of 3 retrieved): ['1024', '1013', '1865']
+Feature Precision@3: 1.0000
+Feature Recall@3:    0.0526
+Feature Hit@3:       1.0000
 
 K = 5
-Precision@5: 0.8000
-Recall@5:    0.5000
-Hit@5:       1.0000
-Items returned that were relevant (4 of 5 retrieved): ['1024', '1013', '1865', '1016']
+Feature Precision@5: 1.0000
+Feature Recall@5:    0.0877
+Feature Hit@5:       1.0000
 
 K = 10
-Precision@10: 0.5000
-Recall@10:    0.6250
-Hit@10:       1.0000
-Items returned that were relevant (5 of 10 retrieved): ['1024', '1013', '1865', '1016', '1870']
+Feature Precision@10: 0.9000
+Feature Recall@10:    0.1228
+Feature Hit@10:       1.0000
 
-----------------------------------------------------------------------
+------------------------------------------------------------------------------------------
 TOP RETRIEVED RESULTS
-----------------------------------------------------------------------
-
-Rank: 1
-ID: 1024
-Name: Joshua Chair-Chair.1_1
-Category: chairs
-Style: Industrial
-Material: Steel
-Price: 6089.0
-Similarity Score: 0.8317
-Relevant: True
-
-Rank: 2
-ID: 1013
-Name: Rijad Chair-cal.sch.09_1
-Category: chairs
-Style: Industrial
-Material: Iron
-Price: 11314.0
-Similarity Score: 0.8293
-Relevant: True
-
-Rank: 3
-ID: 1865
-Name: Office chair na0252
-Category: office-chairs
-Style: Industrial
-Material: Basic material: steel legs
-Price: 5684.0
-Similarity Score: 0.8102
-Relevant: True
-
-Rank: 4
-ID: 1016
-Name: Cruz Chair-cal.sch.05_1
-Category: chairs
-Style: Industrial
-Material: Iron
-Price: 7763.0
-Similarity Score: 0.8038
-Relevant: True
-
-Rank: 5
-ID: 1018
-Name: Arian Chair-Chair.11_1
-Category: chairs
-Style: Modern
-Material: Steel
-Price: 7181.0
-Similarity Score: 0.8013
-Relevant: False
-
-Rank: 6
-ID: 1908
-Name: Chair NA0071
-Category: office-chairs
-Style: Modern
-Material: Iron
-Price: 6291.0
-Similarity Score: 0.8011
-Relevant: False
-
-Rank: 7
-ID: 564
-Name: Ieuan Office Chair-mch05mi_1
-Category: office chairs
-Style: Modern
-Material: Metal+ mesh
-Price: 5420.0
-Similarity Score: 0.7960
-Relevant: False
-
-Rank: 8
-ID: 1870
-Name: Bar Chair NA0172
-Category: office-chairs
-Style: Industrial
-Material: S: steel
-Price: 9720.0
-Similarity Score: 0.7901
-Relevant: True
-
-Rank: 9
-ID: 585
-Name: Niaa Office Chair-mch0044_1
-Category: office chairs
-Style: Modern
-Material: Mesh + metal
-Price: 33675.0
-Similarity Score: 0.7862
-Relevant: False
-
-Rank: 10
-ID: 622
-Name: Ware Office Chair-mch114mi_1
-Category: office chairs
-Style: Modern
-Material: Metal+ mesh
-Price: 9592.0
-Similarity Score: 0.7848
-Relevant: False
-
-======================================================================
-TEST CASE 4
-======================================================================
-Query: Modern metal coffee table
-Relevant IDs in DB (0 total): []
-
-Retrieved IDs:
-['1325', '1328', '745', '870', '1338', '1327', '699', '1326', '868', '1401']
-
-----------------------------------------------------------------------
-METRICS
-----------------------------------------------------------------------
-
-K = 1
-Precision@1: 0.0000
-Recall@1:    0.0000
-Hit@1:       0.0000
-Items returned that were relevant (0 of 1 retrieved): []
-
-K = 3
-Precision@3: 0.0000
-Recall@3:    0.0000
-Hit@3:       0.0000
-Items returned that were relevant (0 of 3 retrieved): []
-
-K = 5
-Precision@5: 0.0000
-Recall@5:    0.0000
-Hit@5:       0.0000
-Items returned that were relevant (0 of 5 retrieved): []
-
-K = 10
-Precision@10: 0.0000
-Recall@10:    0.0000
-Hit@10:       0.0000
-Items returned that were relevant (0 of 10 retrieved): []
-
-----------------------------------------------------------------------
-TOP RETRIEVED RESULTS
-----------------------------------------------------------------------
-
-Rank: 1
-ID: 1325
-Name: Coffee Table NA0236
-Category: tables-living-room
-Style: Modern
-Material: Steel
-Price: 7175.0
-Similarity Score: 0.8816
-Relevant: False
-
-Rank: 2
-ID: 1328
-Name: Modern Table NA0078
-Category: tables-living-room
-Style: Modern
-Material: Steel
-Price: 4410.0
-Similarity Score: 0.8610
-Relevant: False
-
-Rank: 3
-ID: 745
-Name: ARANZA COFFEE TABLE-RT1026
-Category: table
-Style: Modern
-Material: Steel
-Price: 12454.0
-Similarity Score: 0.8531
-Relevant: False
-
-Rank: 4
-ID: 870
-Name: Quorin Coffee Table-H034_1
-Category: table
-Style: Modern
-Material: Iron + marble
-Price: 6271.0
-Similarity Score: 0.8524
-Relevant: False
-
-Rank: 5
-ID: 1338
-Name: Modern Steel Table TAJ033
-Category: tables-living-room
-Style: Modern
-Material: Steel
-Price: 2654.0
-Similarity Score: 0.8520
-Relevant: False
-
-Rank: 6
-ID: 1327
-Name: Coffee Table NA0230
-Category: tables-living-room
-Style: Modern
-Material: Basic material: mdf with steel
-Price: 5685.0
-Similarity Score: 0.8430
-Relevant: False
-
-Rank: 7
-ID: 699
-Name: Skylah Coffee Table-Znn5
-Category: table
-Style: Modern
-Material: Steel*white turkish marble
-Price: 4073.0
-Similarity Score: 0.8425
-Relevant: False
-
-Rank: 8
-ID: 1326
-Name: Coffee Table NA0234
-Category: tables-living-room
-Style: Modern
-Material: Mdf with steel
-Price: 6664.0
-Similarity Score: 0.8389
-Relevant: False
-
-Rank: 9
-ID: 868
-Name: Trovian Coffee Table-H032_1
-Category: table
-Style: Modern
-Material: Iron + marble
-Price: 6271.0
-Similarity Score: 0.8312
-Relevant: False
-
-Rank: 10
-ID: 1401
-Name: Wooden Coffee  Table M0229
-Category: tables-living-room
-Style: Modern
-Material: High quality imported mdf
-Price: 2457.0
-Similarity Score: 0.8305
-Relevant: False
-
-======================================================================
-TEST CASE 5
-======================================================================
-Query: Modern wooden coffee table
-Relevant IDs in DB (0 total): []
-
-Retrieved IDs:
-['1401', '1400', '1402', '1394', '1403', '1357', '1351', '641', '704', '1980']
-
-----------------------------------------------------------------------
-METRICS
-----------------------------------------------------------------------
-
-K = 1
-Precision@1: 0.0000
-Recall@1:    0.0000
-Hit@1:       0.0000
-Items returned that were relevant (0 of 1 retrieved): []
-
-K = 3
-Precision@3: 0.0000
-Recall@3:    0.0000
-Hit@3:       0.0000
-Items returned that were relevant (0 of 3 retrieved): []
-
-K = 5
-Precision@5: 0.0000
-Recall@5:    0.0000
-Hit@5:       0.0000
-Items returned that were relevant (0 of 5 retrieved): []
-
-K = 10
-Precision@10: 0.0000
-Recall@10:    0.0000
-Hit@10:       0.0000
-Items returned that were relevant (0 of 10 retrieved): []
-
-----------------------------------------------------------------------
-TOP RETRIEVED RESULTS
-----------------------------------------------------------------------
-
-Rank: 1
-ID: 1401
-Name: Wooden Coffee  Table M0229
-Category: tables-living-room
-Style: Modern
-Material: High quality imported mdf
-Price: 2457.0
-Similarity Score: 0.9129
-Relevant: False
-
-Rank: 2
-ID: 1400
-Name: Wooden modern Table  M0230
-Category: tables-living-room
-Style: Modern
-Material: High quality imported mdf
-Price: 3532.0
-Similarity Score: 0.8898
-Relevant: False
-
-Rank: 3
-ID: 1402
-Name: Wooden Table M0226
-Category: tables-living-room
-Style: Modern
-Material: High quality imported mdf
-Price: 4199.0
-Similarity Score: 0.8881
-Relevant: False
-
-Rank: 4
-ID: 1394
-Name: Wooden Table M0350
-Category: tables-living-room
-Style: Modern
-Material: High quality imported mdf
-Price: 1161.0
-Similarity Score: 0.8860
-Relevant: False
-
-Rank: 5
-ID: 1403
-Name: Wooden side table M0223
-Category: tables-living-room
-Style: Modern
-Material: High quality imported mdf
-Price: 2456.0
-Similarity Score: 0.8847
-Relevant: False
-
-Rank: 6
-ID: 1357
-Name: Center Table-Brown M0671
-Category: tables-living-room
-Style: Modern
-Material: High quality imported mdf
-Price: 1933.0
-Similarity Score: 0.8764
-Relevant: False
-
-Rank: 7
-ID: 1351
-Name: Center Table M02330
-Category: tables-living-room
-Style: Scandinavian
-Material: High quality imported mdf
-Price: 5787.0
-Similarity Score: 0.8726
-Relevant: False
-
-Rank: 8
-ID: 641
-Name: Sears Coffee Table-BUB3_1
-Category: table
-Style: Modern
-Material: Spanish mdf wood
-Price: 5182.0
-Similarity Score: 0.8725
-Relevant: False
-
-Rank: 9
-ID: 704
-Name: Kain Coffee Table-ST 911_1
-Category: table
-Style: Modern
-Material: Counter wood
-Price: 4616.0
-Similarity Score: 0.8718
-Relevant: False
-
-Rank: 10
-ID: 1980
-Name: Coffee Table NA0136
-Category: coffee-tables
-Style: Modern
-Material: Mdf wood
-Price: 2645.0
-Similarity Score: 0.8711
-Relevant: False
-
-======================================================================
-TEST CASE 6
-======================================================================
-Query: Scandinavian wooden coffee table
-Relevant IDs in DB (0 total): []
-
-Retrieved IDs:
-['1306', '1305', '1976', '1351', '1304', '1303', '1344', '1348', '1320', '1307']
-
-----------------------------------------------------------------------
-METRICS
-----------------------------------------------------------------------
-
-K = 1
-Precision@1: 0.0000
-Recall@1:    0.0000
-Hit@1:       0.0000
-Items returned that were relevant (0 of 1 retrieved): []
-
-K = 3
-Precision@3: 0.0000
-Recall@3:    0.0000
-Hit@3:       0.0000
-Items returned that were relevant (0 of 3 retrieved): []
-
-K = 5
-Precision@5: 0.0000
-Recall@5:    0.0000
-Hit@5:       0.0000
-Items returned that were relevant (0 of 5 retrieved): []
-
-K = 10
-Precision@10: 0.0000
-Recall@10:    0.0000
-Hit@10:       0.0000
-Items returned that were relevant (0 of 10 retrieved): []
-
-----------------------------------------------------------------------
-TOP RETRIEVED RESULTS
-----------------------------------------------------------------------
-
-Rank: 1
-ID: 1306
-Name: Coffee Table MON485
-Category: tables-living-room
-Style: Scandinavian
-Material: Natural wood
-Price: 6450.0
-Similarity Score: 0.8965
-Relevant: False
-
-Rank: 2
-ID: 1305
-Name: Coffee Table MON490
-Category: tables-living-room
-Style: Scandinavian
-Material: Natural wood
-Price: 6800.0
-Similarity Score: 0.8902
-Relevant: False
-
-Rank: 3
-ID: 1976
-Name: Modern coffee table MG012
-Category: coffee-tables
-Style: Scandinavian
-Material: High quality imported mdf
-Price: 2735.0
-Similarity Score: 0.8897
-Relevant: False
-
-Rank: 4
-ID: 1351
-Name: Center Table M02330
-Category: tables-living-room
-Style: Scandinavian
-Material: High quality imported mdf
-Price: 5787.0
-Similarity Score: 0.8897
-Relevant: False
-
-Rank: 5
-ID: 1304
-Name: Coffee Table MON493
-Category: tables-living-room
-Style: Scandinavian
-Material: Natural wood
-Price: 6350.0
-Similarity Score: 0.8883
-Relevant: False
-
-Rank: 6
-ID: 1303
-Name: Coffee Table MON494
-Category: tables-living-room
-Style: Scandinavian
-Material: Natural wood
-Price: 6400.0
-Similarity Score: 0.8859
-Relevant: False
-
-Rank: 7
-ID: 1344
-Name: Center Table M02337
-Category: tables-living-room
-Style: Scandinavian
-Material: High quality imported mdf
-Price: 3947.0
-Similarity Score: 0.8839
-Relevant: False
-
-Rank: 8
-ID: 1348
-Name: Center Table M02333
-Category: tables-living-room
-Style: Scandinavian
-Material: High quality imported mdf
-Price: 5670.0
-Similarity Score: 0.8838
-Relevant: False
-
-Rank: 9
-ID: 1320
-Name: Modern coffee table MG025
-Category: tables-living-room
-Style: Scandinavian
-Material: High quality imported mdf
-Price: 2453.0
-Similarity Score: 0.8837
-Relevant: False
-
-Rank: 10
-ID: 1307
-Name: Coffee Table MON483
-Category: tables-living-room
-Style: Scandinavian
-Material: Natural wood
-Price: 8690.0
-Similarity Score: 0.8836
-Relevant: False
-
-======================================================================
-TEST CASE 7
-======================================================================
-Query: Minimalist leather sofa
-Relevant IDs in DB (0 total): []
-
-Retrieved IDs:
-['1881', '1880', '1877', '1233', '1867', '1876', '1237', '1205', '1213', '1229']
-
-----------------------------------------------------------------------
-METRICS
-----------------------------------------------------------------------
-
-K = 1
-Precision@1: 0.0000
-Recall@1:    0.0000
-Hit@1:       0.0000
-Items returned that were relevant (0 of 1 retrieved): []
-
-K = 3
-Precision@3: 0.0000
-Recall@3:    0.0000
-Hit@3:       0.0000
-Items returned that were relevant (0 of 3 retrieved): []
-
-K = 5
-Precision@5: 0.0000
-Recall@5:    0.0000
-Hit@5:       0.0000
-Items returned that were relevant (0 of 5 retrieved): []
-
-K = 10
-Precision@10: 0.0000
-Recall@10:    0.0000
-Hit@10:       0.0000
-Items returned that were relevant (0 of 10 retrieved): []
-
-----------------------------------------------------------------------
-TOP RETRIEVED RESULTS
-----------------------------------------------------------------------
-
-Rank: 1
-ID: 1881
-Name: Office Sofa NA0149
-Category: office-chairs
-Style: Modern
-Material: Leather
-Price: 12055.0
-Similarity Score: 0.8164
-Relevant: False
-
-Rank: 2
-ID: 1880
-Name: Office Leather Sofa Set NA0150
-Category: office-chairs
-Style: Modern
-Material: Leather
-Price: 22385.0
-Similarity Score: 0.8106
-Relevant: False
-
-Rank: 3
-ID: 1877
-Name: Office Leather Sofa NA0155
-Category: office-chairs
-Style: Classic
-Material: Leather
-Price: 16647.0
-Similarity Score: 0.8062
-Relevant: False
-
-Rank: 4
-ID: 1233
-Name: Modern Sofa MON053
-Category: sofa-and-armchair
-Style: Scandinavian
-Material: High-quality red beech wood
-Price: 17940.0
-Similarity Score: 0.7967
-Relevant: False
-
-Rank: 5
-ID: 1867
-Name: Office Sofa Set NA0247
-Category: office-chairs
-Style: Modern
-Material: Leather
-Price: 21123.0
-Similarity Score: 0.7955
-Relevant: False
-
-Rank: 6
-ID: 1876
-Name: Office Sofa Set NA0152
-Category: office-chairs
-Style: Modern
-Material: Leather
-Price: 19344.0
-Similarity Score: 0.7945
-Relevant: False
-
-Rank: 7
-ID: 1237
-Name: Modern Sofa MON049
-Category: sofa-and-armchair
-Style: Scandinavian
-Material: High-quality red beech wood
-Price: 19300.0
-Similarity Score: 0.7944
-Relevant: False
-
-Rank: 8
-ID: 1205
-Name: Modern Sofa MON081
-Category: sofa-and-armchair
-Style: Classic
-Material: High-quality red beech wood
-Price: 20690.0
-Similarity Score: 0.7943
-Relevant: False
-
-Rank: 9
-ID: 1213
-Name: Modern Sofa MON073
-Category: sofa-and-armchair
-Style: Scandinavian
-Material: High-quality red beech wood
-Price: 18100.0
-Similarity Score: 0.7941
-Relevant: False
-
-Rank: 10
-ID: 1229
-Name: Modern Sofa MON057
-Category: sofa-and-armchair
-Style: Scandinavian
-Material: High-quality red beech wood
-Price: 21050.0
-Similarity Score: 0.7937
-Relevant: False
-
-======================================================================
-TEST CASE 8
-======================================================================
-Query: Modern office desk
-Relevant IDs in DB (98 total): ['1', '10', '11', '12', '15', '16', '17', '18', '19', '1988', '1989', '1991', '1992', '1993', '1994', '1995', '1996', '1997', '1998', '1999', '2', '20', '2002', '2003', '2004', '2005', '2006', '2007', '2008', '2009', '2010', '2024', '2027', '2032', '2051', '2052', '2053', '2057', '2059', '2061', '2062', '2063', '2064', '2065', '2066', '2067', '2068', '2069', '2070', '2071', '2072', '2073', '2076', '2078', '2079', '2080', '2081', '2082', '2083', '2084', '2085', '2086', '2087', '2088', '2089', '2091', '2092', '2097', '2098', '2099', '21', '2100', '2101', '2103', '2104', '2105', '2106', '2108', '2109', '2110', '2111', '2113', '2114', '2117', '2119', '2120', '22', '23', '24', '25', '26', '3', '4', '5', '6', '7', '8', '9']
-
-Retrieved IDs:
-['2057', '2065', '2070', '2071', '2073', '2076', '2059', '2084', '2067', '2083']
-
-----------------------------------------------------------------------
-METRICS
-----------------------------------------------------------------------
-
-K = 1
-Precision@1: 1.0000
-Recall@1:    0.0102
-Hit@1:       1.0000
-Items returned that were relevant (1 of 1 retrieved): ['2057']
-
-K = 3
-Precision@3: 1.0000
-Recall@3:    0.0306
-Hit@3:       1.0000
-Items returned that were relevant (3 of 3 retrieved): ['2057', '2065', '2070']
-
-K = 5
-Precision@5: 1.0000
-Recall@5:    0.0510
-Hit@5:       1.0000
-Items returned that were relevant (5 of 5 retrieved): ['2057', '2065', '2070', '2071', '2073']
-
-K = 10
-Precision@10: 1.0000
-Recall@10:    0.1020
-Hit@10:       1.0000
-Items returned that were relevant (10 of 10 retrieved): ['2057', '2065', '2070', '2071', '2073', '2076', '2059', '2084', '2067', '2083']
-
-----------------------------------------------------------------------
-TOP RETRIEVED RESULTS
-----------------------------------------------------------------------
-
-Rank: 1
-ID: 2057
-Name: Modern Desk M02234
-Category: staff-desk
-Style: Modern
-Material: High quality imported mdf
-Price: 2812.0
-Similarity Score: 0.8735
-Relevant: True
-
-Rank: 2
-ID: 2065
-Name: Modern Desk M02226
-Category: staff-desk
-Style: Modern
-Material: High quality imported mdf
-Price: 5688.0
-Similarity Score: 0.8732
-Relevant: True
-
-Rank: 3
-ID: 2070
-Name: Modern Desk M02221
-Category: staff-desk
-Style: Modern
-Material: High quality imported mdf
-Price: 5476.0
-Similarity Score: 0.8728
-Relevant: True
-
-Rank: 4
-ID: 2071
-Name: Modern Desk M02220
-Category: staff-desk
-Style: Modern
-Material: High quality imported mdf
-Price: 3470.0
-Similarity Score: 0.8726
-Relevant: True
-
-Rank: 5
-ID: 2073
-Name: Modern Desk M02218
-Category: staff-desk
-Style: Modern
-Material: High quality imported mdf
-Price: 5370.0
-Similarity Score: 0.8717
-Relevant: True
-
-Rank: 6
-ID: 2076
-Name: Modern Desk M02215
-Category: staff-desk
-Style: Modern
-Material: High quality imported mdf
-Price: 2756.0
-Similarity Score: 0.8716
-Relevant: True
-
-Rank: 7
-ID: 2059
-Name: Modern Desk M02232
-Category: staff-desk
-Style: Modern
-Material: High quality imported mdf
-Price: 5868.0
-Similarity Score: 0.8714
-Relevant: True
-
-Rank: 8
-ID: 2084
-Name: Modern Desk M02207
-Category: staff-desk
-Style: Modern
-Material: High quality imported mdf
-Price: 2804.0
-Similarity Score: 0.8708
-Relevant: True
-
-Rank: 9
-ID: 2067
-Name: Modern Desk M02224
-Category: staff-desk
-Style: Modern
-Material: High quality imported mdf
-Price: 2744.0
-Similarity Score: 0.8702
-Relevant: True
-
-Rank: 10
-ID: 2083
-Name: Modern Desk M02208
-Category: staff-desk
-Style: Modern
-Material: High quality imported mdf
-Price: 5673.0
-Similarity Score: 0.8701
-Relevant: True
-
-======================================================================
-TEST CASE 9
-======================================================================
-Query: Classic dining table
-Relevant IDs in DB (2 total): ['1052', '1059']
-
-Retrieved IDs:
-['1052', '1723', '1742', '1053', '1740', '1059', '1739', '1733', '1400', '1716']
-
-----------------------------------------------------------------------
-METRICS
-----------------------------------------------------------------------
-
-K = 1
-Precision@1: 1.0000
-Recall@1:    0.5000
-Hit@1:       1.0000
-Items returned that were relevant (1 of 1 retrieved): ['1052']
-
-K = 3
-Precision@3: 0.3333
-Recall@3:    0.5000
-Hit@3:       1.0000
-Items returned that were relevant (1 of 3 retrieved): ['1052']
-
-K = 5
-Precision@5: 0.2000
-Recall@5:    0.5000
-Hit@5:       1.0000
-Items returned that were relevant (1 of 5 retrieved): ['1052']
-
-K = 10
-Precision@10: 0.2000
-Recall@10:    1.0000
-Hit@10:       1.0000
-Items returned that were relevant (2 of 10 retrieved): ['1052', '1059']
-
-----------------------------------------------------------------------
-TOP RETRIEVED RESULTS
-----------------------------------------------------------------------
-
-Rank: 1
-ID: 1052
-Name: Strivel Dining Room-KYN-164_1
-Category: dining tables
-Style: Classic
-Material: Red beechwood
-Price: 28181.0
-Similarity Score: 0.8565
-Relevant: True
-
-Rank: 2
-ID: 1723
-Name: Dining table MON415
-Category: dining-tables
-Style: Classic
-Material: Beech wood
-Price: 34000.0
-Similarity Score: 0.8313
-Relevant: False
-
-Rank: 3
-ID: 1742
-Name: Dining table MON396
-Category: dining-tables
-Style: Modern
-Material: Beech wood
-Price: 15650.0
-Similarity Score: 0.8133
-Relevant: False
-
-Rank: 4
-ID: 1053
-Name: Olster Dining Room-MUB3_1
-Category: dining tables
-Style: Scandinavian
-Material: S:
-Price: 25399.0
-Similarity Score: 0.8124
-Relevant: False
-
-Rank: 5
-ID: 1740
-Name: Dining table MON398
-Category: dining-tables
-Style: Modern
-Material: Beech wood
-Price: 63800.0
-Similarity Score: 0.8118
-Relevant: False
-
-Rank: 6
-ID: 1059
-Name: Bravel Dining Room with 4 Chairs-FH3_1
-Category: dining tables
-Style: Classic
-Material: Beechwood + mdf laminated with melamine.
-Price: 27635.0
-Similarity Score: 0.8117
-Relevant: True
-
-Rank: 7
-ID: 1739
-Name: Dining table MON399
-Category: dining-tables
-Style: Classic
-Material: Beech wood
-Price: 28950.0
-Similarity Score: 0.8103
-Relevant: False
-
-Rank: 8
-ID: 1733
-Name: Dining table MON405
-Category: dining-tables
-Style: Modern
-Material: Beech wood
-Price: 66980.0
-Similarity Score: 0.8042
-Relevant: False
-
-Rank: 9
-ID: 1400
-Name: Wooden modern Table  M0230
-Category: tables-living-room
-Style: Modern
-Material: High quality imported mdf
-Price: 3532.0
-Similarity Score: 0.8007
-Relevant: False
-
-Rank: 10
-ID: 1716
-Name: Dining table Ro2ya 419
-Category: dining-tables
-Style: Scandinavian
-Material: Beech wood
-Price: 21200.0
-Similarity Score: 0.8006
-Relevant: False
-
-======================================================================
-TEST CASE 10
-======================================================================
-Query: Scandinavian office chair
-Relevant IDs in DB (121 total): ['1000', '1002', '1004', '1005', '1010', '1015', '1025', '1034', '1035', '1038', '1041', '1043', '1044', '1048', '1201', '1202', '1203', '1204', '1209', '1213', '1216', '1219', '1220', '1229', '1233', '1237', '1238', '1239', '1243', '1244', '1245', '1247', '1249', '1252', '1253', '1255', '1262', '1263', '1264', '1267', '1268', '1269', '1271', '1272', '1273', '1274', '1275', '1279', '1281', '1282', '1287', '1291', '1292', '1298', '1301', '1759', '1762', '1764', '1767', '1768', '1769', '1770', '1803', '1866', '1898', '1905', '1922', '1923', '1925', '1926', '1927', '1935', '1936', '1940', '1941', '1949', '1951', '1952', '1955', '1957', '1959', '1961', '1964', '566', '567', '568', '569', '573', '922', '923', '925', '926', '929', '935', '936', '937', '938', '942', '943', '944', '948', '949', '951', '953', '956', '957', '960', '963', '964', '965', '966', '968', '969', '970', '974', '975', '976', '984', '986', '987', '990']
-
-Retrieved IDs:
-['1902', '1901', '1909', '564', '1917', '585', '1916', '1871', '1883', '1904']
-
-----------------------------------------------------------------------
-METRICS
-----------------------------------------------------------------------
-
-K = 1
-Precision@1: 0.0000
-Recall@1:    0.0000
-Hit@1:       0.0000
-Items returned that were relevant (0 of 1 retrieved): []
-
-K = 3
-Precision@3: 0.0000
-Recall@3:    0.0000
-Hit@3:       0.0000
-Items returned that were relevant (0 of 3 retrieved): []
-
-K = 5
-Precision@5: 0.0000
-Recall@5:    0.0000
-Hit@5:       0.0000
-Items returned that were relevant (0 of 5 retrieved): []
-
-K = 10
-Precision@10: 0.0000
-Recall@10:    0.0000
-Hit@10:       0.0000
-Items returned that were relevant (0 of 10 retrieved): []
-
-----------------------------------------------------------------------
-TOP RETRIEVED RESULTS
-----------------------------------------------------------------------
+------------------------------------------------------------------------------------------
 
 Rank: 1
 ID: 1902
 Name: Office Chair NA0061
 Category: office-chairs
+Normalized Category: chair
 Style: Modern
 Material: Imported leather
-Price: 5175.0
-Similarity Score: 0.8287
-Relevant: False
+Normalized Material: leather
+Similarity Score: 0.8972
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
 
 Rank: 2
 ID: 1901
 Name: Office Chair NA0062
 Category: office-chairs
+Normalized Category: chair
 Style: Modern
 Material: Imported leather
-Price: 12570.0
-Similarity Score: 0.8250
-Relevant: False
+Normalized Material: leather
+Similarity Score: 0.8945
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
 
 Rank: 3
 ID: 1909
 Name: Office Chair NA0069
 Category: office-chairs
+Normalized Category: chair
 Style: Modern
 Material: Imported leather
-Price: 6685.0
-Similarity Score: 0.8239
-Relevant: False
+Normalized Material: leather
+Similarity Score: 0.8941
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
 
 Rank: 4
-ID: 564
-Name: Ieuan Office Chair-mch05mi_1
-Category: office chairs
-Style: Modern
-Material: Metal+ mesh
-Price: 5420.0
-Similarity Score: 0.8171
-Relevant: False
-
-Rank: 5
-ID: 1917
-Name: Office Chair NA0054
-Category: office-chairs
-Style: Modern
-Material: S: wood counter layers + sponge density 30 + high-quality medical mesh
-Price: 2989.0
-Similarity Score: 0.8073
-Relevant: False
-
-Rank: 6
-ID: 585
-Name: Niaa Office Chair-mch0044_1
-Category: office chairs
-Style: Modern
-Material: Mesh + metal
-Price: 33675.0
-Similarity Score: 0.8068
-Relevant: False
-
-Rank: 7
-ID: 1916
-Name: Office Chair NA0055
-Category: office-chairs
-Style: Modern
-Material: S: wood counter layers + sponge density 30 + high-quality medical mesh
-Price: 8135.0
-Similarity Score: 0.8056
-Relevant: False
-
-Rank: 8
 ID: 1871
 Name: Chair NA0166
 Category: office-chairs
+Normalized Category: chair
 Style: Modern
 Material: Leather
-Price: 10368.0
-Similarity Score: 0.8042
-Relevant: False
+Normalized Material: leather
+Similarity Score: 0.8821
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
 
-Rank: 9
+Rank: 5
 ID: 1883
 Name: Chair NA0144
 Category: office-chairs
+Normalized Category: chair
 Style: Modern
 Material: Leather
-Price: 4037.0
-Similarity Score: 0.8035
-Relevant: False
+Normalized Material: leather
+Similarity Score: 0.8804
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
+
+Rank: 6
+ID: 1907
+Name: Chair NA0073
+Category: office-chairs
+Normalized Category: chair
+Style: Modern
+Material: Imported leather
+Normalized Material: leather
+Similarity Score: 0.8732
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
+
+Rank: 7
+ID: 580
+Name: Bianco Manager Chair_1
+Category: office chairs
+Normalized Category: chair
+Style: Modern
+Material: Leather + metal
+Normalized Material: metal, leather
+Similarity Score: 0.8629
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
+
+Rank: 8
+ID: 1903
+Name: Office Chair NA0060
+Category: office-chairs
+Normalized Category: chair
+Style: Classic
+Material: Imported leather
+Normalized Material: leather
+Similarity Score: 0.8569
+Category Match: True
+Style Match: False
+Material Match: True
+Matched Features: 2/3
+Feature Relevance Score: 0.6667
+Fully Relevant: False
+
+Rank: 9
+ID: 1873
+Name: Chair NA0158
+Category: office-chairs
+Normalized Category: chair
+Style: Classic
+Material: Leather
+Normalized Material: leather
+Similarity Score: 0.8539
+Category Match: True
+Style Match: False
+Material Match: True
+Matched Features: 2/3
+Feature Relevance Score: 0.6667
+Fully Relevant: False
 
 Rank: 10
-ID: 1904
-Name: Office Chair NA0059
+ID: 1872
+Name: Chair NA0159
 Category: office-chairs
-Style: Modern
-Material: S: wood counter layers + sponge density 30 + high-quality medical mesh
-Price: 5528.0
-Similarity Score: 0.8027
-Relevant: False
+Normalized Category: chair
+Style: Classic
+Material: Leather
+Normalized Material: leather
+Similarity Score: 0.8493
+Category Match: True
+Style Match: False
+Material Match: True
+Matched Features: 2/3
+Feature Relevance Score: 0.6667
+Fully Relevant: False
 
+==========================================================================================
+TEST CASE 3
+==========================================================================================
+Original Query: Classic wooden dining table
+Query Category: dining-tables
+Normalized Category: table
+Query Style: Classic
+Normalized Style: classic
+Query Material: wood
+Normalized Material: wood
+Search Query: Classic wooden dining table
 
-======================================================================
-FINAL SIGLIP EVALUATION
-======================================================================
+------------------------------------------------------------------------------------------
+FEATURE-BASED METRICS
+------------------------------------------------------------------------------------------
 
-Total Test Cases: 10
-
-----------------------------------------------------------------------
 K = 1
-Average Precision@1: 0.4000
-Average Recall@1:    0.0645
-Average Hit@1:       0.4000
+Feature Precision@1: 1.0000
+Feature Recall@1:    0.0714
+Feature Hit@1:       1.0000
 
-----------------------------------------------------------------------
 K = 3
-Average Precision@3: 0.3333
-Average Recall@3:    0.0934
-Average Hit@3:       0.4000
+Feature Precision@3: 0.8889
+Feature Recall@3:    0.1429
+Feature Hit@3:       1.0000
 
-----------------------------------------------------------------------
 K = 5
-Average Precision@5: 0.2800
-Average Recall@5:    0.1089
-Average Hit@5:       0.4000
+Feature Precision@5: 0.8000
+Feature Recall@5:    0.1429
+Feature Hit@5:       1.0000
 
-----------------------------------------------------------------------
 K = 10
-Average Precision@10: 0.2500
-Average Recall@10:    0.1804
-Average Hit@10:       0.4000
+Feature Precision@10: 0.8000
+Feature Recall@10:    0.2857
+Feature Hit@10:       1.0000
 
-======================================================================
+------------------------------------------------------------------------------------------
+TOP RETRIEVED RESULTS
+------------------------------------------------------------------------------------------
+
+Rank: 1
+ID: 1052
+Name: Strivel Dining Room-KYN-164_1
+Category: dining tables
+Normalized Category: table
+Style: Classic
+Material: Red beechwood
+Normalized Material: wood
+Similarity Score: 0.8735
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
+
+Rank: 2
+ID: 1723
+Name: Dining table MON415
+Category: dining-tables
+Normalized Category: table
+Style: Classic
+Material: Beech wood
+Normalized Material: wood
+Similarity Score: 0.8518
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
+
+Rank: 3
+ID: 1394
+Name: Wooden Table M0350
+Category: tables-living-room
+Normalized Category: table
+Style: Modern
+Material: High quality imported mdf
+Normalized Material: wood
+Similarity Score: 0.8419
+Category Match: True
+Style Match: False
+Material Match: True
+Matched Features: 2/3
+Feature Relevance Score: 0.6667
+Fully Relevant: False
+
+Rank: 4
+ID: 1402
+Name: Wooden Table M0226
+Category: tables-living-room
+Normalized Category: table
+Style: Modern
+Material: High quality imported mdf
+Normalized Material: wood
+Similarity Score: 0.8416
+Category Match: True
+Style Match: False
+Material Match: True
+Matched Features: 2/3
+Feature Relevance Score: 0.6667
+Fully Relevant: False
+
+Rank: 5
+ID: 1400
+Name: Wooden modern Table  M0230
+Category: tables-living-room
+Normalized Category: table
+Style: Modern
+Material: High quality imported mdf
+Normalized Material: wood
+Similarity Score: 0.8395
+Category Match: True
+Style Match: False
+Material Match: True
+Matched Features: 2/3
+Feature Relevance Score: 0.6667
+Fully Relevant: False
+
+Rank: 6
+ID: 1740
+Name: Dining table MON398
+Category: dining-tables
+Normalized Category: table
+Style: Modern
+Material: Beech wood
+Normalized Material: wood
+Similarity Score: 0.8357
+Category Match: True
+Style Match: False
+Material Match: True
+Matched Features: 2/3
+Feature Relevance Score: 0.6667
+Fully Relevant: False
+
+Rank: 7
+ID: 1742
+Name: Dining table MON396
+Category: dining-tables
+Normalized Category: table
+Style: Modern
+Material: Beech wood
+Normalized Material: wood
+Similarity Score: 0.8356
+Category Match: True
+Style Match: False
+Material Match: True
+Matched Features: 2/3
+Feature Relevance Score: 0.6667
+Fully Relevant: False
+
+Rank: 8
+ID: 1059
+Name: Bravel Dining Room with 4 Chairs-FH3_1
+Category: dining tables
+Normalized Category: table
+Style: Classic
+Material: Beechwood + mdf laminated with melamine.
+Normalized Material: wood
+Similarity Score: 0.8331
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
+
+Rank: 9
+ID: 1739
+Name: Dining table MON399
+Category: dining-tables
+Normalized Category: table
+Style: Classic
+Material: Beech wood
+Normalized Material: wood
+Similarity Score: 0.8317
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
+
+Rank: 10
+ID: 1716
+Name: Dining table Ro2ya 419
+Category: dining-tables
+Normalized Category: table
+Style: Scandinavian
+Material: Beech wood
+Normalized Material: wood
+Similarity Score: 0.8288
+Category Match: True
+Style Match: False
+Material Match: True
+Matched Features: 2/3
+Feature Relevance Score: 0.6667
+Fully Relevant: False
+
+==========================================================================================
+TEST CASE 4
+==========================================================================================
+Original Query: Modern wooden staff desk
+Query Category: staff-desk
+Normalized Category: desk
+Query Style: Modern
+Normalized Style: modern
+Query Material: wood
+Normalized Material: wood
+Search Query: Modern wooden staff desk
+
+------------------------------------------------------------------------------------------
+FEATURE-BASED METRICS
+------------------------------------------------------------------------------------------
+
+K = 1
+Feature Precision@1: 1.0000
+Feature Recall@1:    0.0103
+Feature Hit@1:       1.0000
+
+K = 3
+Feature Precision@3: 1.0000
+Feature Recall@3:    0.0309
+Feature Hit@3:       1.0000
+
+K = 5
+Feature Precision@5: 1.0000
+Feature Recall@5:    0.0515
+Feature Hit@5:       1.0000
+
+K = 10
+Feature Precision@10: 0.9667
+Feature Recall@10:    0.0928
+Feature Hit@10:       1.0000
+
+------------------------------------------------------------------------------------------
+TOP RETRIEVED RESULTS
+------------------------------------------------------------------------------------------
+
+Rank: 1
+ID: 2092
+Name: Office Desk M0380
+Category: staff-desk
+Normalized Category: desk
+Style: Modern
+Material: High quality imported mdf
+Normalized Material: wood
+Similarity Score: 0.9064
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
+
+Rank: 2
+ID: 2097
+Name: Office Desk M0355
+Category: staff-desk
+Normalized Category: desk
+Style: Modern
+Material: High quality imported mdf
+Normalized Material: wood
+Similarity Score: 0.9052
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
+
+Rank: 3
+ID: 2063
+Name: Modern Desk M02228
+Category: staff-desk
+Normalized Category: desk
+Style: Modern
+Material: High quality imported mdf
+Normalized Material: wood
+Similarity Score: 0.8971
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
+
+Rank: 4
+ID: 2070
+Name: Modern Desk M02221
+Category: staff-desk
+Normalized Category: desk
+Style: Modern
+Material: High quality imported mdf
+Normalized Material: wood
+Similarity Score: 0.8957
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
+
+Rank: 5
+ID: 2067
+Name: Modern Desk M02224
+Category: staff-desk
+Normalized Category: desk
+Style: Modern
+Material: High quality imported mdf
+Normalized Material: wood
+Similarity Score: 0.8956
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
+
+Rank: 6
+ID: 2071
+Name: Modern Desk M02220
+Category: staff-desk
+Normalized Category: desk
+Style: Modern
+Material: High quality imported mdf
+Normalized Material: wood
+Similarity Score: 0.8955
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
+
+Rank: 7
+ID: 2073
+Name: Modern Desk M02218
+Category: staff-desk
+Normalized Category: desk
+Style: Modern
+Material: High quality imported mdf
+Normalized Material: wood
+Similarity Score: 0.8953
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
+
+Rank: 8
+ID: 2057
+Name: Modern Desk M02234
+Category: staff-desk
+Normalized Category: desk
+Style: Modern
+Material: High quality imported mdf
+Normalized Material: wood
+Similarity Score: 0.8942
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
+
+Rank: 9
+ID: 2093
+Name: Office Desk M0379
+Category: staff-desk
+Normalized Category: desk
+Style: Classic
+Material: High quality imported mdf
+Normalized Material: wood
+Similarity Score: 0.8939
+Category Match: True
+Style Match: False
+Material Match: True
+Matched Features: 2/3
+Feature Relevance Score: 0.6667
+Fully Relevant: False
+
+Rank: 10
+ID: 2081
+Name: Modern Desk M02210
+Category: staff-desk
+Normalized Category: desk
+Style: Modern
+Material: High quality imported mdf
+Normalized Material: wood
+Similarity Score: 0.8933
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
+
+==========================================================================================
+TEST CASE 5
+==========================================================================================
+Original Query: Industrial steel table
+Query Category: table
+Normalized Category: table
+Query Style: Industrial
+Normalized Style: industrial
+Query Material: steel
+Normalized Material: metal
+Search Query: Industrial metal table
+
+------------------------------------------------------------------------------------------
+FEATURE-BASED METRICS
+------------------------------------------------------------------------------------------
+
+K = 1
+Feature Precision@1: 1.0000
+Feature Recall@1:    0.0159
+Feature Hit@1:       1.0000
+
+K = 3
+Feature Precision@3: 0.8889
+Feature Recall@3:    0.0317
+Feature Hit@3:       1.0000
+
+K = 5
+Feature Precision@5: 0.8667
+Feature Recall@5:    0.0476
+Feature Hit@5:       1.0000
+
+K = 10
+Feature Precision@10: 0.9333
+Feature Recall@10:    0.1270
+Feature Hit@10:       1.0000
+
+------------------------------------------------------------------------------------------
+TOP RETRIEVED RESULTS
+------------------------------------------------------------------------------------------
+
+Rank: 1
+ID: 750
+Name: HICKEN SIDE TABLE-RT1036_1
+Category: table
+Normalized Category: table
+Style: Industrial
+Material: Steel
+Normalized Material: metal
+Similarity Score: 0.8291
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
+
+Rank: 2
+ID: 748
+Name: FRATES COFFEE TABLE-RT1033_1
+Category: table
+Normalized Category: table
+Style: Industrial
+Material: Steel
+Normalized Material: metal
+Similarity Score: 0.8098
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
+
+Rank: 3
+ID: 1328
+Name: Modern Table NA0078
+Category: tables-living-room
+Normalized Category: table
+Style: Modern
+Material: Steel
+Normalized Material: metal
+Similarity Score: 0.8074
+Category Match: True
+Style Match: False
+Material Match: True
+Matched Features: 2/3
+Feature Relevance Score: 0.6667
+Fully Relevant: False
+
+Rank: 4
+ID: 1338
+Name: Modern Steel Table TAJ033
+Category: tables-living-room
+Normalized Category: table
+Style: Modern
+Material: Steel
+Normalized Material: metal
+Similarity Score: 0.8040
+Category Match: True
+Style Match: False
+Material Match: True
+Matched Features: 2/3
+Feature Relevance Score: 0.6667
+Fully Relevant: False
+
+Rank: 5
+ID: 713
+Name: Ravians Coffee Table-STY 80_1
+Category: table
+Normalized Category: table
+Style: Industrial
+Material: Counter wood + iron
+Normalized Material: wood, metal
+Similarity Score: 0.7953
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
+
+Rank: 6
+ID: 1335
+Name: Modern Steel Table TAJ037
+Category: tables-living-room
+Normalized Category: table
+Style: Industrial
+Material: Steel with blockboard
+Normalized Material: wood, metal
+Similarity Score: 0.7951
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
+
+Rank: 7
+ID: 1332
+Name: Modern Steel Table TAJ040
+Category: tables-living-room
+Normalized Category: table
+Style: Industrial
+Material: Steel with blockboard
+Normalized Material: wood, metal
+Similarity Score: 0.7937
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
+
+Rank: 8
+ID: 1329
+Name: Modern Steel Table TAJ035
+Category: tables-living-room
+Normalized Category: table
+Style: Industrial
+Material: Steel with blockboard
+Normalized Material: wood, metal
+Similarity Score: 0.7934
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
+
+Rank: 9
+ID: 1341
+Name: Modern Steel Table TAJ030
+Category: tables-living-room
+Normalized Category: table
+Style: Industrial
+Material: Steel with blockboard
+Normalized Material: wood, metal
+Similarity Score: 0.7924
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
+
+Rank: 10
+ID: 1342
+Name: Modern Steel Table TAJ029
+Category: tables-living-room
+Normalized Category: table
+Style: Industrial
+Material: Steel with  blockboard
+Normalized Material: wood, metal
+Similarity Score: 0.7922
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
+
+==========================================================================================
+TEST CASE 6
+==========================================================================================
+Original Query: Modern wooden bed
+Query Category: beds
+Normalized Category: bed
+Query Style: Modern
+Normalized Style: modern
+Query Material: wood
+Normalized Material: wood
+Search Query: Modern wooden bed
+
+------------------------------------------------------------------------------------------
+FEATURE-BASED METRICS
+------------------------------------------------------------------------------------------
+
+K = 1
+Feature Precision@1: 1.0000
+Feature Recall@1:    0.0054
+Feature Hit@1:       1.0000
+
+K = 3
+Feature Precision@3: 1.0000
+Feature Recall@3:    0.0163
+Feature Hit@3:       1.0000
+
+K = 5
+Feature Precision@5: 1.0000
+Feature Recall@5:    0.0272
+Feature Hit@5:       1.0000
+
+K = 10
+Feature Precision@10: 1.0000
+Feature Recall@10:    0.0543
+Feature Hit@10:       1.0000
+
+------------------------------------------------------------------------------------------
+TOP RETRIEVED RESULTS
+------------------------------------------------------------------------------------------
+
+Rank: 1
+ID: 333
+Name: Malcon Bed-Hippo163_1
+Category: beds
+Normalized Category: bed
+Style: Modern
+Material: High-quality natural wood
+Normalized Material: wood
+Similarity Score: 0.8994
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
+
+Rank: 2
+ID: 284
+Name: Joann Bed-BCode8_1
+Category: beds
+Normalized Category: bed
+Style: Modern
+Material: Mdf wood + beechwood
+Normalized Material: wood
+Similarity Score: 0.8957
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
+
+Rank: 3
+ID: 285
+Name: Joann Bed-BCode8_2
+Category: beds
+Normalized Category: bed
+Style: Modern
+Material: Mdf wood + beechwood
+Normalized Material: wood
+Similarity Score: 0.8946
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
+
+Rank: 4
+ID: 396
+Name: Chang Bed-XZ54_1
+Category: beds
+Normalized Category: bed
+Style: Modern
+Material: Counter wood
+Normalized Material: wood
+Similarity Score: 0.8862
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
+
+Rank: 5
+ID: 324
+Name: Brenz Bed-ms84_1
+Category: beds
+Normalized Category: bed
+Style: Modern
+Material: Red beech wood + counter wood
+Normalized Material: wood
+Similarity Score: 0.8860
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
+
+Rank: 6
+ID: 495
+Name: Tammy Bed-Hippo233_1
+Category: beds
+Normalized Category: bed
+Style: Modern
+Material: High-quality natural wood
+Normalized Material: wood
+Similarity Score: 0.8838
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
+
+Rank: 7
+ID: 325
+Name: Brenz Bed-ms84_2
+Category: beds
+Normalized Category: bed
+Style: Modern
+Material: Red beech wood + counter wood
+Normalized Material: wood
+Similarity Score: 0.8833
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
+
+Rank: 8
+ID: 332
+Name: Waly Bed-Hippo162_1
+Category: beds
+Normalized Category: bed
+Style: Modern
+Material: High-quality natural wood
+Normalized Material: wood
+Similarity Score: 0.8810
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
+
+Rank: 9
+ID: 424
+Name: Gave Bed-SHLMG_1
+Category: beds
+Normalized Category: bed
+Style: Modern
+Material: Counter wood * beechwood
+Normalized Material: wood
+Similarity Score: 0.8793
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
+
+Rank: 10
+ID: 257
+Name: Gaya Bed-Hippo47_1
+Category: beds
+Normalized Category: bed
+Style: Modern
+Material: High-quality natural wood
+Normalized Material: wood
+Similarity Score: 0.8768
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
+
+==========================================================================================
+TEST CASE 7
+==========================================================================================
+Original Query: Scandinavian wooden wardrobe
+Query Category: wardrobes-bedroom
+Normalized Category: wardrobe
+Query Style: Scandinavian
+Normalized Style: scandinavian
+Query Material: wood
+Normalized Material: wood
+Search Query: Scandinavian wooden wardrobe
+
+------------------------------------------------------------------------------------------
+FEATURE-BASED METRICS
+------------------------------------------------------------------------------------------
+
+K = 1
+Feature Precision@1: 1.0000
+Feature Recall@1:    0.0054
+Feature Hit@1:       1.0000
+
+K = 3
+Feature Precision@3: 1.0000
+Feature Recall@3:    0.0162
+Feature Hit@3:       1.0000
+
+K = 5
+Feature Precision@5: 1.0000
+Feature Recall@5:    0.0270
+Feature Hit@5:       1.0000
+
+K = 10
+Feature Precision@10: 1.0000
+Feature Recall@10:    0.0541
+Feature Hit@10:       1.0000
+
+------------------------------------------------------------------------------------------
+TOP RETRIEVED RESULTS
+------------------------------------------------------------------------------------------
+
+Rank: 1
+ID: 1712
+Name: Wooden Wardrobe M08
+Category: wardrobes-bedroom
+Normalized Category: wardrobe
+Style: Scandinavian
+Material: High quality imported mdf
+Normalized Material: wood
+Similarity Score: 0.9126
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
+
+Rank: 2
+ID: 1657
+Name: Wooden Wardrobe M0270
+Category: wardrobes-bedroom
+Normalized Category: wardrobe
+Style: Scandinavian
+Material: High quality imported mdf
+Normalized Material: wood
+Similarity Score: 0.9010
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
+
+Rank: 3
+ID: 1706
+Name: Wooden Wardrobe M041
+Category: wardrobes-bedroom
+Normalized Category: wardrobe
+Style: Scandinavian
+Material: High quality imported mdf
+Normalized Material: wood
+Similarity Score: 0.8987
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
+
+Rank: 4
+ID: 1709
+Name: Wooden Wardrobe M019
+Category: wardrobes-bedroom
+Normalized Category: wardrobe
+Style: Scandinavian
+Material: High quality imported mdf
+Normalized Material: wood
+Similarity Score: 0.8979
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
+
+Rank: 5
+ID: 1710
+Name: Wooden Wardrobe M016
+Category: wardrobes-bedroom
+Normalized Category: wardrobe
+Style: Scandinavian
+Material: High quality imported mdf
+Normalized Material: wood
+Similarity Score: 0.8950
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
+
+Rank: 6
+ID: 1689
+Name: Wooden Wardrobe M0206
+Category: wardrobes-bedroom
+Normalized Category: wardrobe
+Style: Scandinavian
+Material: High quality imported mdf
+Normalized Material: wood
+Similarity Score: 0.8933
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
+
+Rank: 7
+ID: 1704
+Name: Wooden Wardrobe M052
+Category: wardrobes-bedroom
+Normalized Category: wardrobe
+Style: Scandinavian
+Material: High quality imported mdf
+Normalized Material: wood
+Similarity Score: 0.8933
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
+
+Rank: 8
+ID: 1633
+Name: Wooden Wardrobe M0342
+Category: wardrobes-bedroom
+Normalized Category: wardrobe
+Style: Scandinavian
+Material: High quality imported mdf
+Normalized Material: wood
+Similarity Score: 0.8932
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
+
+Rank: 9
+ID: 1703
+Name: Wooden Wardrobe M064
+Category: wardrobes-bedroom
+Normalized Category: wardrobe
+Style: Scandinavian
+Material: High quality imported mdf
+Normalized Material: wood
+Similarity Score: 0.8917
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
+
+Rank: 10
+ID: 1705
+Name: Wooden Wardrobe M043
+Category: wardrobes-bedroom
+Normalized Category: wardrobe
+Style: Scandinavian
+Material: High quality imported mdf
+Normalized Material: wood
+Similarity Score: 0.8911
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
+
+==========================================================================================
+TEST CASE 8
+==========================================================================================
+Original Query: Modern wooden office desk
+Query Category: office desks
+Normalized Category: desk
+Query Style: Modern
+Normalized Style: modern
+Query Material: wood
+Normalized Material: wood
+Search Query: Modern wooden office desk
+
+------------------------------------------------------------------------------------------
+FEATURE-BASED METRICS
+------------------------------------------------------------------------------------------
+
+K = 1
+Feature Precision@1: 1.0000
+Feature Recall@1:    0.0103
+Feature Hit@1:       1.0000
+
+K = 3
+Feature Precision@3: 1.0000
+Feature Recall@3:    0.0309
+Feature Hit@3:       1.0000
+
+K = 5
+Feature Precision@5: 1.0000
+Feature Recall@5:    0.0515
+Feature Hit@5:       1.0000
+
+K = 10
+Feature Precision@10: 1.0000
+Feature Recall@10:    0.1031
+Feature Hit@10:       1.0000
+
+------------------------------------------------------------------------------------------
+TOP RETRIEVED RESULTS
+------------------------------------------------------------------------------------------
+
+Rank: 1
+ID: 2065
+Name: Modern Desk M02226
+Category: staff-desk
+Normalized Category: desk
+Style: Modern
+Material: High quality imported mdf
+Normalized Material: wood
+Similarity Score: 0.9043
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
+
+Rank: 2
+ID: 2057
+Name: Modern Desk M02234
+Category: staff-desk
+Normalized Category: desk
+Style: Modern
+Material: High quality imported mdf
+Normalized Material: wood
+Similarity Score: 0.9032
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
+
+Rank: 3
+ID: 2070
+Name: Modern Desk M02221
+Category: staff-desk
+Normalized Category: desk
+Style: Modern
+Material: High quality imported mdf
+Normalized Material: wood
+Similarity Score: 0.9025
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
+
+Rank: 4
+ID: 2071
+Name: Modern Desk M02220
+Category: staff-desk
+Normalized Category: desk
+Style: Modern
+Material: High quality imported mdf
+Normalized Material: wood
+Similarity Score: 0.9024
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
+
+Rank: 5
+ID: 2073
+Name: Modern Desk M02218
+Category: staff-desk
+Normalized Category: desk
+Style: Modern
+Material: High quality imported mdf
+Normalized Material: wood
+Similarity Score: 0.9023
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
+
+Rank: 6
+ID: 2092
+Name: Office Desk M0380
+Category: staff-desk
+Normalized Category: desk
+Style: Modern
+Material: High quality imported mdf
+Normalized Material: wood
+Similarity Score: 0.9022
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
+
+Rank: 7
+ID: 2085
+Name: Modern Desk M02206
+Category: staff-desk
+Normalized Category: desk
+Style: Modern
+Material: High quality imported mdf
+Normalized Material: wood
+Similarity Score: 0.9017
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
+
+Rank: 8
+ID: 2067
+Name: Modern Desk M02224
+Category: staff-desk
+Normalized Category: desk
+Style: Modern
+Material: High quality imported mdf
+Normalized Material: wood
+Similarity Score: 0.9016
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
+
+Rank: 9
+ID: 2063
+Name: Modern Desk M02228
+Category: staff-desk
+Normalized Category: desk
+Style: Modern
+Material: High quality imported mdf
+Normalized Material: wood
+Similarity Score: 0.9016
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
+
+Rank: 10
+ID: 2080
+Name: Modern Desk M02211
+Category: staff-desk
+Normalized Category: desk
+Style: Modern
+Material: High quality imported mdf
+Normalized Material: wood
+Similarity Score: 0.9015
+Category Match: True
+Style Match: True
+Material Match: True
+Matched Features: 3/3
+Feature Relevance Score: 1.0000
+Fully Relevant: True
+
+
+==========================================================================================
+FINAL SIGLIP EVALUATION
+==========================================================================================
+
+------------------------------------------------------------------------------------------
+K = 1
+Average Feature Precision@1: 1.0000
+Average Feature Recall@1: 0.0190
+Average Feature Hit@1: 1.0000
+
+------------------------------------------------------------------------------------------
+K = 3
+Average Feature Precision@3: 0.9722
+Average Feature Recall@3: 0.0460
+Average Feature Hit@3: 1.0000
+
+------------------------------------------------------------------------------------------
+K = 5
+Average Feature Precision@5: 0.9500
+Average Feature Recall@5: 0.0621
+Average Feature Hit@5: 1.0000
+
+------------------------------------------------------------------------------------------
+K = 10
+Average Feature Precision@10: 0.9333
+Average Feature Recall@10: 0.1165
+Average Feature Hit@10: 1.0000
+
+==========================================================================================
 END OF EVALUATION
-======================================================================
+==========================================================================================

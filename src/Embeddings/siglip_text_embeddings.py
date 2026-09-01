@@ -74,6 +74,7 @@ async def add_siglip_text_embeddings(force: bool = False):
                 "style": item.style,
                 "material": item.material,
                 "normalized_material" : item.normalized_material,
+                "normalized_category" : item.normalized_category,
                 "price": item.price,
                 "width": item.width,
                 "height": item.height,

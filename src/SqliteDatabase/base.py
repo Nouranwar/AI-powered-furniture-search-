@@ -52,6 +52,7 @@ try:
         processed = Column(Boolean, nullable=False , default=False)  #is used to indicate whether the product has been processed or not
         product_image= Column(String , nullable=False) #is the path to the image of the product
         normalized_material = Column(String , nullable=False)
+        normalized_category = Column(String , nullable=False)
 except Exception as e:
     logger.error("Error occurred while creating the furniture table: %s", e)
 
