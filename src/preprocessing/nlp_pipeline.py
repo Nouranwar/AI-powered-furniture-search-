@@ -44,13 +44,11 @@ class FurnitureNLPPipeline:
             preprocessed_text, 
             self.candidate_labels)
                 
-        label = result["labels"]
-        score =  result["scores"]
-        if label == "furniture and home decor":
-            if score >= self.relevance_threshold:
-                return True
+        top_label = result["labels"][0]
+        top_score = result["scores"][0]
+        if top_label == "furniture and home decor" and top_score >= self.relevance_threshold:
+            return True
             
-                
         return False
 
     def process_query(self, query: str):
@@ -59,7 +57,7 @@ class FurnitureNLPPipeline:
         relevant = self.is_relevant(cleaned_text)
         
         if not relevant:
-            logger.warning(f"Query deemed IRRELEVANT. Skipping LLM to save tokens: '{query}'")
+            logger.warning(f"Query is IRRELEVANT. Skipping LLM to save tokens: '{query}'")
             return {
                 "is_relevant": False,
                 "original_query": query,

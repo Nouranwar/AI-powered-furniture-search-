@@ -5,7 +5,7 @@ from src.preprocessing.nlp_pipeline import FurnitureNLPPipeline
 from src.database.qdrant.connection import QdrantConnection
 from src.database.qdrant.qdrant_repo import QdrantRepo
 from src.LLM.LLM_providers.cohere_provider import CohereProvider
-from src.config.settings import settings
+import json
 
 class FurnitureCohereRetriever:
     def __init__(self, load_nlp: bool = False):
@@ -15,7 +15,7 @@ class FurnitureCohereRetriever:
      
             
         logger.info("Initializing Cohere Retriever and vector database")
-        self.embedder = CohereProvider(api_key=settings.COHERE_API_KEY)
+        self.embedder = CohereProvider(api_key="XHZkNYmZdTMi8J7oRr6KLHJSB2mW8d3wrsbRTNa9")
         self.connection = QdrantConnection(host="localhost", port=6333)
         self.repo = QdrantRepo(client=self.connection.get_client(), collection_name="furniture-text-vector-db")
 
@@ -29,24 +29,14 @@ class FurnitureCohereRetriever:
 
         pipeline_result = self.nlp.process_query(query)
         if not pipeline_result["is_relevant"]:
-            logger.warning(f"Query is IRRELEVANT. No results returned")
-            return []
+            return json.dumps([])
+
         cleaned_query = pipeline_result["processed_text"]
 
-        
+            
         logger.info(f"Cohere searching for: '{cleaned_query}'")
         
-        try:
-            loop = asyncio.get_event_loop()
-        except RuntimeError:
-            loop = asyncio.new_event_loop()
-            asyncio.set_event_loop(loop)
-            
-        if loop.is_running():
-            import nest_asyncio
-            nest_asyncio.apply()
-            
-        search_results = loop.run_until_complete(self.search_async(cleaned_query, top_k))
+        search_results = asyncio.run(self.search_async(cleaned_query, top_k))
         
         results = []
         for res in search_results:
@@ -63,10 +53,10 @@ class FurnitureCohereRetriever:
             })
             
         logger.info(f"Cohere returned {len(results)} results for query: '{query}'")
-        return results
+        return json.dumps(results, indent=4)
 
 if __name__ == "__main__":
-    import json
+
     
     retriever = FurnitureCohereRetriever(load_nlp=False)
     test_query = "Scandinavian wooden chair"
@@ -74,5 +64,5 @@ if __name__ == "__main__":
     print(f"Testing query: '{test_query}'...\n")
     results = retriever.search(test_query, top_k=3)
     
-    print("\n" + "="*40 + "\nRESULTS\n" + "="*40)
-    print(json.dumps(results, indent=4))
+    print("\nRESULTS\n")
+    print(results)
