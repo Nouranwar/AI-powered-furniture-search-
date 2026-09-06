@@ -8,7 +8,7 @@ from src.LLM.LLM_providers.cohere_provider import CohereProvider
 import json
 
 class FurnitureCohereRetriever:
-    def __init__(self, load_nlp: bool = False):
+    def __init__(self):
         self.crud = furnitureCRUD()
         self.records = self.crud.get_all_furniture()
         self.nlp = FurnitureNLPPipeline()
@@ -41,28 +41,53 @@ class FurnitureCohereRetriever:
         results = []
         for res in search_results:
             payload = res.payload
+
+            # Price is stored directly in the Qdrant payload as 'price'
+            # 'furniture_id' is the SQLite id (payload key set during ingestion)
+            price = payload.get("price")
+            furniture_id = payload.get("furniture_id")
+
+            # Fallback to SQLite if payload price is missing
+            if price is None and furniture_id is not None:
+                db_item = self.crud.get_furniture_by_id(furniture_id)
+                price = db_item.price if db_item else None
+
             results.append({
-                "id": payload.get("id"),
+                "id": furniture_id,
                 "name": payload.get("name"),
                 "category": payload.get("category"),
                 "material": payload.get("material"),
                 "style": payload.get("style"),
-                "price": payload.get("price", 0.0),
+                "price": price,
                 "product_image": payload.get("product_image", ""),
                 "cohere_score": round(float(res.score), 4),
             })
             
         logger.info(f"Cohere returned {len(results)} results for query: '{query}'")
         return json.dumps(results, indent=4)
-
+    def get_options(self, item_id: str):
+        pass
+        
 if __name__ == "__main__":
 
     
-    retriever = FurnitureCohereRetriever(load_nlp=False)
+    retriever = FurnitureCohereRetriever()
+
     test_query = "Scandinavian wooden chair"
-    
-    print(f"Testing query: '{test_query}'...\n")
+    print(f"Testing query: {test_query}'\n")
     results = retriever.search(test_query, top_k=3)
+    print("\nRESULTS\n")
+    print(results)
+
     
+    test_query = "\nModern wooden staff desk"
+    print(f"Testing query: {test_query}'\n")
+    results = retriever.search(test_query, top_k=3) 
+    print("\nRESULTS\n")
+    print(results)
+     
+    test_query = "\nModern leather office chair"
+    print(f"Testing query: {test_query}'\n")
+    results = retriever.search(test_query, top_k=3)
     print("\nRESULTS\n")
     print(results)
