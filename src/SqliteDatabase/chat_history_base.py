@@ -20,6 +20,7 @@ class ChatHistory(ChatBase):
     __tablename__ = 'chat_history'
 
     id = Column(Integer, primary_key=True, autoincrement=True)
+    user_id = Column(String, nullable=True)
     session_id = Column(String, nullable=False)
     role = Column(String, nullable=False)
     content = Column(String, nullable=False)
