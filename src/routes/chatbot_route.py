@@ -11,7 +11,7 @@ chat_history_db = ChatHistoryDB()
 @chatbot_route.route("/chat/<user_id>/<session_id>", methods=["POST"])
 def chat(user_id, session_id):
     try:
-        data = request.get_json() or {}
+        data = request.get_json() 
         message = data["message"]
 
         if not message:
@@ -19,14 +19,12 @@ def chat(user_id, session_id):
                 "error": "message is required in the JSON body"
             }), 400
 
-        # Get previous conversation from database
         db_history = chat_history_db.get_messages(
             user_id=user_id,
             session_id=session_id
         )
 
         langchain_history = []
-
         for msg in db_history:
             if msg["role"] == "user":
                 langchain_history.append(
@@ -37,15 +35,9 @@ def chat(user_id, session_id):
                     AIMessage(content=msg["content"])
                 )
 
-        # Keep the original system message
-        chatbot.chat_history = (
-            chatbot.chat_history[:1] + langchain_history
-        )
+        current_history = chatbot.chat_history[:1] + langchain_history
+        response = chatbot.chat(user_message=message, chat_history=current_history)
 
-        # Send new message to chatbot
-        response = chatbot.chat(message)
-
-        # Save user message
         chat_history_db.add_message(
             user_id=user_id,
             session_id=session_id,
@@ -53,7 +45,6 @@ def chat(user_id, session_id):
             content=message
         )
 
-        # Save assistant response
         chat_history_db.add_message(
             user_id=user_id,
             session_id=session_id,
@@ -67,6 +58,7 @@ def chat(user_id, session_id):
             "message": message,
             "response": response
         }), 200
+
 
     except Exception as e:
         return jsonify({
