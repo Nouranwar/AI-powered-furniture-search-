@@ -12,7 +12,7 @@ from src.routes.update_route import update_and_delete_route
 from src.routes.chatbot_route import chatbot_route
 
 app = Flask(__name__)
-# initialize_dependencies()  # not needed for chatbot-only mode
+initialize_dependencies()
 app.config["MAX_CONTENT_LENGTH"] = config.MAX_CONTENT_LENGTH
 
 
