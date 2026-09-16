@@ -2,10 +2,9 @@ import asyncio
 import io
 import json
 import PIL
-from flask import Blueprint, jsonify, request
+from flask import Blueprint, jsonify, request, current_app
 from PIL import Image
 from werkzeug.utils import secure_filename
-from src.api.dependencies import crud, device, model, qdrant_repo
 from src.config import api_config as config
 from src.config.logs import logger
 from src.retrieval.cohere_retriever import FurnitureCohereRetriever
@@ -28,6 +27,8 @@ def load_uploaded_image(file_storage):
 
 @search_route.route("/health", methods=["GET"])
 def health_check():
+    model = current_app.config["MODEL"]
+    device = current_app.config["DEVICE"]
     return jsonify(
         {
             "status": "healthy",
@@ -48,6 +49,11 @@ def reciprocal_rank_fusion(rankings, k=60):
 
 @search_route.route("/search", methods=["POST"])
 def search():
+    model = current_app.config["MODEL"]
+    device = current_app.config["DEVICE"]
+    crud = current_app.config["CRUD"]
+    qdrant_repo = current_app.config["QDRANT_REPO"]
+
     try:
         raw = request.form.get("top_k") or request.args.get("top_k") or config.DEFAULT_TOP_K
         top_k = int(raw)

@@ -12,7 +12,7 @@ from src.routes.update_route import update_and_delete_route
 from src.routes.chatbot_route import chatbot_route
 
 app = Flask(__name__)
-initialize_dependencies()
+initialize_dependencies(app)
 app.config["MAX_CONTENT_LENGTH"] = config.MAX_CONTENT_LENGTH
 
 
@@ -24,4 +24,5 @@ app.register_blueprint(ingestion_route_bulk)
 app.register_blueprint(chatbot_route)
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", debug=True, port=5000)
+    debug = os.environ.get("FLASK_DEBUG", "false").lower() == "true"
+    app.run(host="0.0.0.0", debug=debug, port=5000)

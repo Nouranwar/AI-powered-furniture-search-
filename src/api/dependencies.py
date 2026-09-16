@@ -41,6 +41,7 @@ def initialize_dependencies(app):
         logger.info("SigLIP model loaded successfully.")
 
         app.config["MODEL"] = model
+        app.config["DEVICE"] = device
 
     except (OSError, RuntimeError) as exc:
         logger.exception(

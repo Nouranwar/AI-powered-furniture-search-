@@ -22,7 +22,8 @@ class FurnitureCohereRetriever:
             
         logger.info("Initializing Cohere Retriever and vector database")
         self.embedder = CohereProvider(api_key=api_key)
-        self.connection = QdrantConnection(host="localhost", port=6333)
+        qdrant_host = os.getenv("QDRANT_HOST", "localhost")
+        self.connection = QdrantConnection(host=qdrant_host, port=6333)
         self.repo = QdrantRepo(client=self.connection.get_client(), collection_name="furniture-text-vector-db")
 
     async def search_async(self, query: str, top_k: int):

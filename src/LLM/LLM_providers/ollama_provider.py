@@ -18,7 +18,7 @@ class OllamaProvider(BaseLLMProvider):
                 raise ValueError("OLLAMA_API_KEY is required when using Ollama Cloud")
 
         else:
-            self.host = os.getenv("LOCAL_URL")
+            self.host = os.getenv("LOCAL_URL", "http://localhost:11434")
             self.api_key = None
 
     def headers(self):
