@@ -17,15 +17,19 @@ class ChatHistoryDB:
             logger.error("Error adding message to chat history: %s", e)
             self.session.rollback()
 
-    def get_messages(self, session_id: str, user_id: str = None):
+    def get_messages(self, session_id: str, user_id: str):
         try:
-            query = self.session.query(ChatHistory).filter_by(session_id=session_id)
-            if user_id:
-                query = query.filter_by(user_id=user_id)
-            messages = query.all()
-
-            return [{"role": msg.role, "content": msg.content} for msg in messages]
-        
+            messages = self.session.query(ChatHistory).filter_by( session_id=session_id, user_id=user_id).all()
+            return [
+                {
+                    "id": msg.id,
+                    "role": msg.role,
+                    "content": msg.content,
+                    "timestamp": msg.timestamp.isoformat() if msg.timestamp else None,
+                }
+                for msg in messages
+            ]
         except SQLAlchemyError as e:
             logger.error("Error retrieving chat history: %s", e)
             return []
+

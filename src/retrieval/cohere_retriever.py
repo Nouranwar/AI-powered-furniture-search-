@@ -1,4 +1,5 @@
 import asyncio
+import os
 from src.config.logs import logger
 from src.SqliteDatabase.sqliteDatabase import furnitureCRUD
 from src.preprocessing.nlp_pipeline import FurnitureNLPPipeline
@@ -6,17 +7,23 @@ from src.database.qdrant.connection import QdrantConnection
 from src.database.qdrant.qdrant_repo import QdrantRepo
 from src.LLM.LLM_providers.cohere_provider import CohereProvider
 import json
+from dotenv import load_dotenv
+
+load_dotenv()
 
 class FurnitureCohereRetriever:
     def __init__(self):
         self.crud = furnitureCRUD()
         self.records = self.crud.get_all_furniture()
         self.nlp = FurnitureNLPPipeline()
-     
+
+        api_key = os.getenv("COHERE_API_KEY")
+
             
         logger.info("Initializing Cohere Retriever and vector database")
-        self.embedder = CohereProvider(api_key="XHZkNYmZdTMi8J7oRr6KLHJSB2mW8d3wrsbRTNa9")
-        self.connection = QdrantConnection(host="localhost", port=6333)
+        self.embedder = CohereProvider(api_key=api_key)
+        qdrant_host = os.getenv("QDRANT_HOST", "localhost")
+        self.connection = QdrantConnection(host=qdrant_host, port=6333)
         self.repo = QdrantRepo(client=self.connection.get_client(), collection_name="furniture-text-vector-db")
 
     async def search_async(self, query: str, top_k: int):

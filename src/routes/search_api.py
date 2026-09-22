@@ -1,16 +1,17 @@
 import asyncio
 import io
+import json
 import PIL
-from flask import Blueprint, jsonify, request
+from flask import Blueprint, jsonify, request, current_app
 from PIL import Image
 from werkzeug.utils import secure_filename
-from src.preprocessing.nlp_pipeline import FurnitureNLPPipeline
-from src.api.dependencies import crud, device, model, qdrant_repo
 from src.config import api_config as config
 from src.config.logs import logger
-from src.retrieval.bm25_retriever import FurnitureBM25Retriever
+from src.retrieval.cohere_retriever import FurnitureCohereRetriever
 
 search_route = Blueprint("search_route", __name__)
+
+cohere_retriever = FurnitureCohereRetriever()
 
 def load_uploaded_image(file_storage):
     filename = secure_filename(file_storage.filename or "")
@@ -24,9 +25,10 @@ def load_uploaded_image(file_storage):
         return None, None
 
 
-
 @search_route.route("/health", methods=["GET"])
 def health_check():
+    model = current_app.config["MODEL"]
+    device = current_app.config["DEVICE"]
     return jsonify(
         {
             "status": "healthy",
@@ -47,6 +49,11 @@ def reciprocal_rank_fusion(rankings, k=60):
 
 @search_route.route("/search", methods=["POST"])
 def search():
+    model = current_app.config["MODEL"]
+    device = current_app.config["DEVICE"]
+    crud = current_app.config["CRUD"]
+    qdrant_repo = current_app.config["QDRANT_REPO"]
+
     try:
         raw = request.form.get("top_k") or request.args.get("top_k") or config.DEFAULT_TOP_K
         top_k = int(raw)
@@ -55,7 +62,7 @@ def search():
 
     file = request.files.get("image")
     query = request.form.get("query")
-  
+
     if not file and not query:
         return jsonify({"error": "Must provide either 'image', 'query', or both."}), 400
 
@@ -66,15 +73,12 @@ def search():
         search_results = asyncio.run(qdrant_repo.search_vectors(query_embedding, top_k))
 
     if query:
-        query_info = FurnitureNLPPipeline().process_query(query)
-        top_scores = FurnitureBM25Retriever().search(query, top_k)
+        top_scores = json.loads(cohere_retriever.search(query, top_k))
 
     if file and query:
-
         rank_1_ids = [point.payload.get("external_id") for point in search_results]
         rank_2_ids = [record["id"] for record in top_scores]
         fused_ids = reciprocal_rank_fusion([rank_1_ids, rank_2_ids])
-
 
     if file and not query:
         results = []
@@ -108,10 +112,11 @@ def search():
     if query and not file:
         return jsonify({
             "status": "success",
-            "query": query_info,
+            "query": query,
             "top_k": top_k,
             "results": top_scores,
         })
+
 
     if file and query:
         results = []
