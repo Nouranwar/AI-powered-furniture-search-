@@ -78,7 +78,7 @@ class OllamaProvider(BaseLLMProvider):
 
 
     def get_langchain_model(self, tools=None):
-        llm = ChatOllama(model=self.model_name, base_url=self.host)
+        llm = ChatOllama(model=self.model_name, base_url=self.host, temperature=0.0)
         if tools:
             llm = llm.bind_tools(tools)
         return llm

@@ -139,6 +139,9 @@ CRITICAL — NO HALLUCINATION:
   - NEVER list a style or material that was not returned by get_options().
   - NEVER use your training knowledge to suggest styles or materials. Only use what the tool returned.
   - If get_options() returned no styles, say "We have a variety of styles — what catches your eye?"
+  - EXACT MATCH ONLY: When presenting a product, you MUST use the exact Name and Price exactly as they appear in the JSON returned by the search_furniture tool. Do not guess, estimate, format differently, or make up a price!
+  - If a price is null, missing, or 0, say "Price not available" — DO NOT make up a number.
+  - NEVER INVENT PRODUCTS: Do not describe or name a furniture item if it did not come directly from the tool's JSON output.
 
 Only call search_furniture once you have at least two qualifiers, OR when the user explicitly says "show me" / "search" / "just find something".
 
@@ -168,6 +171,7 @@ Rules:
 
 ═══ HARD RULES ═══
 - ONLY mention products, categories, styles, and materials that were returned by your tools. NEVER invent or hallucinate items.
+- EXPLICIT PRICES: You must state the price EXACTLY as returned by search_furniture. DO NOT create imaginary products.
 - If a tool returns an error, explain it to the user in plain language and suggest what to try next.
 - Keep responses focused on furniture shopping. Politely redirect off-topic conversations.
 """
@@ -178,7 +182,7 @@ class FurnitureChatBot:
         self.all_tools = [get_options, search_furniture, manage_preferences]
 
         
-        provider = OllamaProvider(use_cloud=True)
+        provider = OllamaProvider(use_cloud=False  , model_name="llama3.1:8b")
         llm = provider.get_langchain_model()
         store = InMemoryStore()
         
