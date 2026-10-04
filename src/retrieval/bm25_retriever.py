@@ -45,16 +45,19 @@ class FurnitureBM25Retriever:
     def search(self, query: str, top_k: int = 5):
 
 
-        pipeline_result = self.nlp.process_query(query)
+        if self.nlp:
+            pipeline_result = self.nlp.process_query(query)
 
-        if not pipeline_result["is_relevant"]:
-            logger.warning(f"Query is IRRELEVANT. No results returned")
-            return []
+            if not pipeline_result["is_relevant"]:
+                logger.warning("Query is IRRELEVANT. No results returned")
+                return []
 
-        cleaned_query = pipeline_result["processed_text"]
+            cleaned_query = pipeline_result["processed_text"]
+        else:
+            cleaned_query = query
         logger.info(f"BM25 searching for: '{cleaned_query}'")
 
-        query_tokens = cleaned_query.split()
+        query_tokens = tokenize(cleaned_query)
         scores = self.bm25.get_scores(query_tokens)
 
         valid_results = []

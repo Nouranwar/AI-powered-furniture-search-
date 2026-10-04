@@ -14,8 +14,17 @@ from .prompt_guard import NLPGuard
 from src.retrieval.bm25_retriever import FurnitureBM25Retriever, tokenize
 from src.retrieval.cohere_retriever import FurnitureCohereRetriever
 
-bm25_retriever = FurnitureBM25Retriever()
+bm25_retriever = FurnitureBM25Retriever()   
 cohere_retriever = FurnitureCohereRetriever()
+
+
+def reciprocal_rank_fusion(rankings, k=60):
+    """Combine ranked result IDs using reciprocal rank fusion."""
+    scores = {}
+    for ranking in rankings:
+        for rank, item_id in enumerate(ranking, start=1):
+            scores[item_id] = scores.get(item_id, 0) + 1 / (k + rank)
+    return sorted(scores, key=scores.get, reverse=True)
 
 @tool
 def get_options(category: str = None, style: str = None, material: str = None):
@@ -83,20 +92,35 @@ def search_furniture(name: str = None, category: str = None, style: str = None, 
     if not query_parts:
         return json.dumps({"error": "No text filters provided. Specify at least one of: name, category, style, material, or query."})
 
-    raw_results_json = cohere_retriever.search(" ".join(query_parts), top_k=5)
-
+    search_query = " ".join(query_parts)
+    bm25_results = bm25_retriever.search(search_query, top_k=10)
     try:
-        results = json.loads(raw_results_json)
-        if not isinstance(results, list):
-            results = []
-    except Exception:
-        results = []
+        cohere_results = json.loads(cohere_retriever.search(search_query, top_k=10))
+    except (TypeError, json.JSONDecodeError):
+        cohere_results = []
+
+    bm25_by_id = {item["id"]: item for item in bm25_results}
+    cohere_by_id = {item["id"]: item for item in cohere_results}
+    bm25_ids = list(bm25_by_id)
+    cohere_ids = list(cohere_by_id)
+    fused_ids = reciprocal_rank_fusion([bm25_ids, cohere_ids])
+    results = []
+    for item_id in fused_ids[:5]:
+        item = (cohere_by_id.get(item_id) or bm25_by_id[item_id]).copy()
+        item["fusion_score"] = round(
+            (1 / (60 + bm25_ids.index(item_id) + 1) if item_id in bm25_by_id else 0)
+            + (1 / (60 + cohere_ids.index(item_id) + 1) if item_id in cohere_by_id else 0),
+            6,
+        )
+        results.append(item)
 
 
     if min_price is not None or max_price is not None:
         filtered = []
         for item in results:
-            price = item.get("price") 
+            price = item.get("price")
+            if price is None:
+                continue
             if min_price is not None and price < min_price:
                 continue
             if max_price is not None and price > max_price:
